@@ -1,0 +1,12 @@
+﻿using OGLH.Domain.Entities;
+using System.Threading.Tasks;
+
+namespace OGLH.Application.Interfaces
+{
+    public interface IUserRepository
+    {
+        Task AddAsync(User user, CancellationToken cancellationToken = default);
+        Task<User?> GetByEmailAsync(string email);
+        Task SaveChangesAsync(CancellationToken cancellationToken = default);
+    }
+}
