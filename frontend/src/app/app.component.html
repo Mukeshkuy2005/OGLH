@@ -1,0 +1,11 @@
+<!-- src/app/app.component.html -->
+<ng-container *ngIf="isPublicRoute(); else schoolLayout">
+  <!-- Public Interface Layout -->
+  <app-navbar></app-navbar>
+  <router-outlet></router-outlet>
+</ng-container>
+
+<ng-template #schoolLayout>
+  <!-- School Interface Layout -->
+  <router-outlet></router-outlet>
+</ng-template>

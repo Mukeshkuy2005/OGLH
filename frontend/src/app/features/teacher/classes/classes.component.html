@@ -1,0 +1,54 @@
+<div class="teacher-classes">
+  <h1>My Classes</h1>
+
+  <button class="add-btn" (click)="openForm()">+ Create Class</button>
+
+  <div class="modal" *ngIf="showForm">
+    <div class="modal-content">
+      <h2>Create Class</h2>
+      <form (ngSubmit)="createClass()">
+        <label>Class Name</label>
+        <input type="text" [(ngModel)]="form.name" name="name" placeholder="e.g. 5A" required>
+
+        <label>Grade</label>
+        <input type="number" [(ngModel)]="form.grade" name="grade" min="1" max="12">
+
+        <label>Subject</label>
+        <input type="text" [(ngModel)]="form.subject" name="subject" placeholder="e.g. Math">
+
+        <label>School</label>
+        <select [(ngModel)]="form.schoolId" name="schoolId" required>
+          <option [value]="0">Select school</option>
+          <option *ngFor="let s of schools" [value]="s.id">{{ s.name }}</option>
+        </select>
+
+        <p class="message" [class.error]="error">{{ message }}</p>
+        <div class="modal-actions">
+          <button type="button" (click)="closeForm()">Cancel</button>
+          <button type="submit">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">Loading...</div>
+
+  <div class="class-list" *ngIf="!loading && classes.length > 0">
+    <div class="class-card" *ngFor="let c of classes">
+      <div class="class-info">
+        <h4>{{ c.name }}</h4>
+        <p>Grade {{ c.grade }} · {{ c.subject }}</p>
+        <p *ngIf="c.students != null">{{ c.students }} students</p>
+      </div>
+      <div class="class-actions">
+        <a [routerLink]="['/teacher/progress', c.classId]" class="btn">Progress</a>
+        <button (click)="copyJoinCode(c.classId)">
+          {{ copiedCode ? 'Copied!' : '📋 Join Code' }}
+        </button>
+        <button class="delete-btn" (click)="deleteClass(c)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="empty" *ngIf="!loading && classes.length === 0">No classes yet. Create one to get started.</p>
+</div>

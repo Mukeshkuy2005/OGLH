@@ -1,0 +1,34 @@
+<div class="form-page">
+  <h2>Add Class</h2>
+  <p class="text-muted">Create a new class and assign a teacher.</p>
+
+  <form (ngSubmit)="submit()" class="class-form">
+    <p *ngIf="error" class="error-msg">{{ error }}</p>
+
+    <label>Class Name</label>
+    <input type="text" [(ngModel)]="classData.name" name="name" placeholder="e.g. 5A" required />
+
+    <label>Grade</label>
+    <input type="number" [(ngModel)]="classData.grade" name="grade" min="1" max="12" />
+
+    <label>Subject</label>
+    <input type="text" [(ngModel)]="classData.subject" name="subject" placeholder="e.g. Math" />
+
+    <label>School</label>
+    <select [(ngModel)]="classData.schoolId" name="schoolId" required>
+      <option [value]="0">Select school</option>
+      <option *ngFor="let s of schools" [value]="s.id">{{ s.name }}</option>
+    </select>
+
+    <label>Teacher</label>
+    <select [(ngModel)]="classData.teacherId" name="teacherId" required>
+      <option [value]="0">Select teacher</option>
+      <option *ngFor="let t of teachers" [value]="t.id">{{ t.name }} ({{ t.email }})</option>
+    </select>
+
+    <div class="actions">
+      <button type="button" (click)="cancel()">Cancel</button>
+      <button type="submit" [disabled]="loading">{{ loading ? 'Creating...' : 'Create Class' }}</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,74 @@
+<div class="teacher-assignments">
+  <h1>Assignments</h1>
+
+  <button class="add-btn" (click)="openAssignModal()">+ Assign Lesson</button>
+
+  <div class="modal" *ngIf="showAssignModal">
+    <div class="modal-content">
+      <h2>Assign Lesson to Class</h2>
+      <form (ngSubmit)="assignLesson()">
+        <label>Lesson</label>
+        <select [(ngModel)]="assignForm.lessonId" name="lessonId" required>
+          <option [value]="0">Select lesson</option>
+          <option *ngFor="let l of lessons" [value]="l.id">{{ l.title || l.name }}</option>
+        </select>
+
+        <label>Class</label>
+        <select [(ngModel)]="assignForm.classId" name="classId" required>
+          <option [value]="0">Select class</option>
+          <option *ngFor="let c of classes" [value]="c.classId ?? c.id">{{ c.name }}</option>
+        </select>
+
+        <p class="message" [class.error]="error">{{ message }}</p>
+        <div class="modal-actions">
+          <button type="button" (click)="closeAssignModal()">Cancel</button>
+          <button type="submit">Assign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" *ngIf="showStatusModal">
+    <div class="modal-content wide">
+      <h2>Submission Status</h2>
+      <table *ngIf="statuses.length > 0">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Status</th>
+            <th>Score</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of statuses">
+            <td>{{ s.studentId }}</td>
+            <td>{{ s.status }}</td>
+            <td>{{ s.score ?? '—' }}</td>
+            <td *ngIf="statusAssignmentId">
+              <input type="number" #scoreInput min="0" max="100" placeholder="0-100" style="width:60px">
+              <button (click)="gradeStudent(statusAssignmentId, s.studentId, scoreInput.value ? +scoreInput.value : 0)">Save</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="statuses.length === 0">No submissions yet.</p>
+      <button (click)="closeStatusModal()">Close</button>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">Loading...</div>
+
+  <div class="assignment-list" *ngIf="!loading && assignments.length > 0">
+    <div class="assignment-card" *ngFor="let a of assignments">
+      <div class="assignment-info">
+        <h4>{{ a.lessonTitle || 'Lesson' }}</h4>
+        <p>→ {{ a.className || 'Class' }}</p>
+        <p class="date">{{ a.assignedAt | date:'short' }}</p>
+      </div>
+      <button (click)="openStatusModal(a.assignmentId)">View Status</button>
+    </div>
+  </div>
+
+  <p class="empty" *ngIf="!loading && assignments.length === 0">No assignments yet. Assign a lesson to a class.</p>
+</div>

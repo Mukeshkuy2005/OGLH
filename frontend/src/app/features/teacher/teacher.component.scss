@@ -1,0 +1,46 @@
+.teacher-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.teacher-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: white;
+  box-shadow: var(--shadow);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.teacher-nav a {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  color: var(--text);
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.teacher-nav a:hover {
+  background: rgba(99, 102, 241, 0.08);
+  color: var(--primary);
+}
+
+.teacher-nav a.active {
+  background: var(--primary);
+  color: white;
+}
+
+.teacher-content {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}

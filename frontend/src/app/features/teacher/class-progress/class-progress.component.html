@@ -1,0 +1,25 @@
+<div class="class-progress">
+  <a routerLink="/teacher/classes">← Back to Classes</a>
+  <h1>Class Progress {{ classId ? '(#' + classId + ')' : '' }}</h1>
+
+  <div class="loading" *ngIf="loading">Loading...</div>
+
+  <div *ngIf="!loading && progress">
+    <div class="students" *ngIf="progress.students?.length > 0">
+      <h3>Students</h3>
+      <table>
+        <thead>
+          <tr><th>User ID</th><th>Lessons Completed</th><th>Avg Score</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of progress.students">
+            <td>{{ s.userId }}</td>
+            <td>{{ s.lessonsCompleted ?? 0 }}</td>
+            <td>{{ s.averageScore ?? '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p *ngIf="!progress.students?.length">No student data yet.</p>
+  </div>
+</div>

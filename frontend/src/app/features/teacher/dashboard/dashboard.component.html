@@ -1,0 +1,45 @@
+<div class="teacher-dashboard">
+  <h1>Teacher Dashboard</h1>
+
+  <div class="stats-row" *ngIf="!loading">
+    <div class="stat-card">
+      <h3>{{ stats.totalClasses }}</h3>
+      <p>My Classes</p>
+      <a routerLink="/teacher/classes">View All</a>
+    </div>
+    <div class="stat-card">
+      <h3>{{ stats.totalAssignments }}</h3>
+      <p>Assignments</p>
+      <a routerLink="/teacher/assignments">View All</a>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">Loading...</div>
+
+  <div class="quick-actions">
+    <h3>Quick Actions</h3>
+    <div class="actions">
+      <a routerLink="/teacher/classes" class="btn">Create Class</a>
+      <a routerLink="/teacher/assignments" class="btn">Assign Lesson</a>
+    </div>
+  </div>
+
+  <div class="recent-section" *ngIf="recentClasses.length > 0">
+    <h3>Recent Classes</h3>
+    <ul>
+      <li *ngFor="let c of recentClasses">
+        <a [routerLink]="['/teacher/classes']">{{ c.name || c.className || 'Class' }}</a>
+        <span *ngIf="c.students != null">({{ c.students }} students)</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="recent-section" *ngIf="recentAssignments.length > 0">
+    <h3>Recent Assignments</h3>
+    <ul>
+      <li *ngFor="let a of recentAssignments">
+        {{ a.lessonTitle || 'Lesson' }} → {{ a.className || 'Class' }}
+      </li>
+    </ul>
+  </div>
+</div>

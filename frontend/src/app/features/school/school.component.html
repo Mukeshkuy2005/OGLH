@@ -1,0 +1,24 @@
+<div class="school-layout">
+  <nav class="school-nav">
+    <a routerLink="/school/dashboard" class="logo" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <span class="logo-icon">🏫</span>
+      <span>OGLH School</span>
+    </a>
+    <div class="nav-links">
+      <a routerLink="/school/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/school/user-management" routerLinkActive="active">User Management</a>
+      <a routerLink="/school/manage-classes" routerLinkActive="active">Manage Classes</a>
+      <a routerLink="/school/analytics-reports" routerLinkActive="active">Analytics</a>
+      <a routerLink="/school/settings" routerLinkActive="active">Settings</a>
+    </div>
+    <div class="nav-actions">
+      <a routerLink="/home" class="btn-out">Home</a>
+    </div>
+  </nav>
+  <main class="school-content">
+    <router-outlet></router-outlet>
+  </main>
+  <footer class="school-footer">
+    © 2025 OGLH Learning Platform | <a routerLink="/school/settings">Settings</a> | <a href="mailto:support&#64;oglh.in">support&#64;oglh.in</a>
+  </footer>
+</div>

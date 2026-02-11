@@ -1,0 +1,138 @@
+.about-container {
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  color: #222;
+}
+
+.about-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.about-hero h2 {
+  font-size: 2rem;
+  color: #2a5bd7;
+}
+
+.about-hero p {
+  max-width: 700px;
+  margin: 1rem auto;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* Vision / Mission Section */
+.about-vision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.vision-card {
+  flex: 1 1 300px;
+  background: #f8f9fd;
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Story Section */
+.about-story {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.about-story p {
+  max-width: 800px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+/* Impact Section */
+.about-impact {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.impact-card {
+  background: #eef3ff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+
+.impact-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Team Section */
+.about-team {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.team-card {
+  background: #fdfdfd;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 1.2rem;
+  max-width: 260px;
+  transition: transform 0.3s;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+}
+
+.team-card img {
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.team-quote {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 0.5rem;
+}
+
+/* CTA Section */
+.about-cta {
+  text-align: center;
+  background: linear-gradient(135deg, #2a5bd7, #4e9efc);
+  color: white;
+  padding: 3rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
+
+.about-cta h3 {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.about-cta p {
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+}

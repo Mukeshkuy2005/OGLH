@@ -1,0 +1,44 @@
+<div class="teacher-lessons">
+  <h1>Lessons</h1>
+  <button class="add-btn" (click)="openForm()">+ Create Lesson</button>
+
+  <div class="modal" *ngIf="showForm">
+    <div class="modal-content">
+      <h2>Create Lesson</h2>
+      <form (ngSubmit)="createLesson()">
+        <label>Title</label>
+        <input type="text" [(ngModel)]="form.title" name="title" required>
+
+        <label>Grade</label>
+        <input type="number" [(ngModel)]="form.grade" name="grade" min="1" max="12">
+
+        <label>Subject</label>
+        <input type="text" [(ngModel)]="form.subject" name="subject">
+
+        <label>Language</label>
+        <input type="text" [(ngModel)]="form.language" name="language">
+
+        <label>Description</label>
+        <textarea [(ngModel)]="form.description" name="description" rows="3"></textarea>
+
+        <label>File Path (optional)</label>
+        <input type="text" [(ngModel)]="form.filePath" name="filePath" placeholder="/assets/...">
+
+        <p class="message" [class.error]="error">{{ message }}</p>
+        <div class="modal-actions">
+          <button type="button" (click)="closeForm()">Cancel</button>
+          <button type="submit">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">Loading...</div>
+  <div class="lesson-list" *ngIf="!loading && lessons.length > 0">
+    <div class="lesson-card" *ngFor="let l of lessons">
+      <h4>{{ l.title }}</h4>
+      <p>Grade {{ l.grade }} · {{ l.subject }} · {{ l.language }}</p>
+    </div>
+  </div>
+  <p class="empty" *ngIf="!loading && lessons.length === 0">No lessons yet. Create one.</p>
+</div>

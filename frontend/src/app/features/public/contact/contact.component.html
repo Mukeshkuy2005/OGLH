@@ -1,0 +1,56 @@
+<main class="contact-container">
+  <section class="contact-hero">
+    <h2>Let’s Connect</h2>
+    <p>
+      Have questions about OGLH? Want to bring gamified learning to your school?  
+      We’d love to hear from you!
+    </p>
+  </section>
+
+  <section class="contact-content">
+    <!-- Contact Form -->
+    <form (ngSubmit)="onSubmit()" class="contact-form">
+      <input
+        type="text"
+        [(ngModel)]="name"
+        name="name"
+        placeholder="Your Name"
+        required
+      />
+      <input
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        placeholder="Your Email"
+        required
+      />
+      <textarea
+        [(ngModel)]="message"
+        name="message"
+        placeholder="Your Message"
+        rows="5"
+        required
+      ></textarea>
+
+      <button type="submit" class="btn-primary" [disabled]="isSending">
+        {{ isSending ? 'Sending...' : 'Send Message' }}
+      </button>
+
+      <p class="form-message" [ngStyle]="{ color: messageColor }">
+        {{ formMessage }}
+      </p>
+    </form>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <h3>Contact Details</h3>
+      <p>📧 Email: <a href="mailto:support&#64;oglh.com">support&#64;oglh.com</a></p>
+      <p>📍 Location: Bengaluru, India</p>
+      <p>📞 Phone: +91 98765 43210</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2025 OGLH. All rights reserved.</p>
+</footer>

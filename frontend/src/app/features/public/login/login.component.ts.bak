@@ -1,0 +1,102 @@
+import { Component, ElementRef, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterModule, Router } from '@angular/router';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule],
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss']
+})
+export class LoginComponent {
+  isFlipped = false;
+  showSuggestions = false;
+  filteredSchools: string[] = [];
+  selectedRole = '';
+
+  schoolNames: string[] = [
+    'Green Valley Public School',
+    'Sunrise International School',
+    'Global Academy',
+    'Mount Carmel School',
+    'Modern Public School',
+    'St. Xavier’s High School',
+    'Delhi Public School',
+    'Oxford International',
+    'Cambridge Academy',
+    'Blue Ridge High',
+    'Silver Oak School'
+  ];
+
+  constructor(private router: Router) {}
+
+  // 🔄 Flip Login/Register card
+  flipCard(toRegister: boolean) {
+    this.isFlipped = toRegister;
+  }
+
+  // 🎓 School Autocomplete
+  onSchoolInput(value: string) {
+    const query = value.toLowerCase();
+    this.filteredSchools = this.schoolNames.filter(s =>
+      s.toLowerCase().includes(query)
+    );
+    this.showSuggestions = this.filteredSchools.length > 0;
+  }
+
+  selectSchool(school: string, schoolInput: HTMLInputElement) {
+    schoolInput.value = school;
+    this.showSuggestions = false;
+  }
+
+  // ✅ Handle Login
+  onLoginSubmit(emailInput: HTMLInputElement, passwordInput: HTMLInputElement) {
+    const email = emailInput.value;
+    const password = passwordInput.value;
+
+    if (email && password) {
+      alert(`Login Successful (Demo): ${email}`);
+      this.router.navigate(['/school/dashboard']);
+    } else {
+      alert('Please fill in all fields');
+    }
+  }
+
+  // ✅ Handle Register + Redirect by Role
+  onRegisterSubmit(
+    nameInput: HTMLInputElement,
+    emailInput: HTMLInputElement,
+    passwordInput: HTMLInputElement,
+    schoolInput: HTMLInputElement
+  ) {
+    const name = nameInput.value;
+    const email = emailInput.value;
+    const password = passwordInput.value;
+    const school = schoolInput.value;
+
+    if (!name || !email || !password || !school || !this.selectedRole) {
+      alert('Please fill all fields and select a role');
+      return;
+    }
+
+    alert(`Account Created (Demo): ${name} as ${this.selectedRole}`);
+
+    switch (this.selectedRole) {
+      case 'school':
+        this.router.navigate(['/school/dashboard']);
+        break;
+      case 'teacher':
+        this.router.navigate(['/teacher/dashboard']);
+        break;
+      case 'student':
+        this.router.navigate(['/student/dashboard']);
+        break;
+    }
+  }
+
+  onRoleSelect(role: string) {
+    this.selectedRole = role;
+  }
+}

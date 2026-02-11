@@ -1,0 +1,65 @@
+.form-page {
+  max-width: 480px;
+}
+
+.form-page h2 { margin: 0 0 0.25rem; }
+.text-muted { color: var(--text-muted, #64748b); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+.class-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.class-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.class-form input,
+.class-form select {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--border, #e2e8f0);
+  border-radius: var(--radius-sm, 8px);
+}
+.class-form input:focus,
+.class-form select:focus {
+  outline: none;
+  border-color: var(--primary, #6366f1);
+}
+
+.error-msg {
+  color: var(--accent-red, #ef4444);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.actions button {
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-sm, 8px);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.actions button[type="button"] {
+  background: var(--bg, #f8fafc);
+  color: var(--text-muted, #64748b);
+}
+.actions button[type="submit"] {
+  background: var(--primary, #6366f1);
+  color: white;
+}
+.actions button[type="submit"]:hover:not(:disabled) {
+  background: var(--primary-dark, #4f46e5);
+}
+.actions button:disabled { opacity: 0.7; cursor: not-allowed; }

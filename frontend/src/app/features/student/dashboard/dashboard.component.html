@@ -1,0 +1,95 @@
+<nav class="navbar">
+  <div class="logo">OGLH</div>
+
+  <ul class="nav-links">
+    <li class="active"><a routerLink="/student/dashboard"  routerLinkActive="active">Dashboard</a></li>
+    <li><a routerLink="/student/my-classes"  routerLinkActive="active">My Downloads</a></li>
+    <li><a routerLink="/student/lessons-assignments"  routerLinkActive="active">Assignments</a></li>
+    <li><a routerLink="/student/quiz"  routerLinkActive="active">Quiz</a></li>
+    <li><a routerLink="/student/progress-badges"  routerLinkActive="active">Progress</a></li>
+  </ul>
+
+  <div class="user-info">
+    <button class="logout-btn" (click)="logout()">Logout</button>
+    <div class="user-icon">{{ studentName[0] }}</div>
+    <div class="user-details">
+      <p class="name">{{ studentName }}</p>
+      <p class="role">Student</p>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="welcome">
+    <h2>Welcome back, {{ studentName }}!</h2>
+    <p>Here's your learning for today.</p>
+    <a routerLink="/student/join-class" class="join-link">➕ Join a class with a code</a>
+  </section>
+
+  <section class="main-grid">
+    <!-- Lessons -->
+    <div class="lessons card">
+      <h3>Upcoming Lessons</h3>
+      <div *ngFor="let lesson of lessons" class="lesson-item">
+        <div>
+          <h4>{{ lesson.title }}</h4>
+          <p>{{ lesson.subject }}</p>
+        </div>
+        <button class="start-btn" [routerLink]="['/student/lessons-assignments']">Start Lesson</button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress card">
+      <h3>Your Progress</h3>
+      <div class="progress-circle">
+        <svg viewBox="0 0 36 36" class="circular-chart">
+          <path class="circle-bg"
+                d="M18 2.0845
+                   a 15.9155 15.9155 0 0 1 0 31.831
+                   a 15.9155 15.9155 0 0 1 0 -31.831"/>
+          <path class="circle"
+                [attr.stroke-dasharray]="progress + ', 100'"
+                d="M18 2.0845
+                   a 15.9155 15.9155 0 0 1 0 31.831
+                   a 15.9155 15.9155 0 0 1 0 -31.831"/>
+          <text x="18" y="20.35" class="percentage">{{ progress }}%</text>
+        </svg>
+        <p>Keep up the great work!</p>
+      </div>
+      <button class="view-more-btn" routerLink="/student/progress-badges">View More</button>
+    </div>
+
+    <!-- Badges -->
+    <div class="badges card">
+      <h3>Earned Badges</h3>
+      <div class="badge-icons">
+        <span *ngFor="let badge of badges" class="badge">{{ badge }}</span>
+      </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="leaderboard card">
+      <h3>Leaderboard</h3>
+      <ol>
+        <li *ngFor="let player of leaderboard" [class.highlight]="player.highlight">
+          <span class="rank-name">{{ player.name }}</span>
+          <span>{{ player.points }} pts</span>
+        </li>
+      </ol>
+      <button class="view-more-btn" routerLink="/student/progress-badges">View More</button>
+    </div>
+
+    <!-- Downloads -->
+    <div class="downloads card">
+      <h3>Offline Downloads</h3>
+      <div class="download-info">
+        <span class="download-icon">⬇️</span>
+        <div>
+          <p><strong>{{ downloads }} Lessons Downloaded</strong></p>
+          <a routerLink="/student/my-downloads">Manage & Sync</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

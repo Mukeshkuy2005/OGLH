@@ -1,0 +1,115 @@
+<section class="hero">
+  <h1>Online Gamified Learning for Every Student</h1>
+  <p>Empowering schools to deliver engaging lessons anytime — even without internet.</p>
+  <a routerLink="/courses" class="btn-primary">Explore Courses</a>
+</section>
+
+<section class="features">
+  <h2>Why Choose OGLH?</h2>
+  <div class="feature-grid">
+    <div class="feature-card">🎮 Gamified Lessons</div>
+    <div class="feature-card">📶 Offline Access</div>
+    <div class="feature-card">📊 Real-Time Tracking</div>
+    <div class="feature-card">🌍 Multilingual Support</div>
+  </div>
+</section>
+
+<main class="game-hub">
+  <h2>🎮 Grade-Based Quiz Zone</h2>
+  <p>Select your grade to begin your interactive quiz challenge!</p>
+
+  <div class="grade-selector">
+    <label for="gradeSelector">Choose Your Grade:</label>
+    <select id="gradeSelector" (change)="onGradeChange($event)">
+      <option value="">Select Grade</option>
+      <option *ngFor="let grade of grades" [value]="grade">Grade {{ grade }}</option>
+    </select>
+  </div>
+
+  <section id="gameContainer" class="grade-quiz">
+    <p *ngIf="!currentQuiz">Select a grade to start the quiz!</p>
+    <div *ngIf="currentQuiz" class="quiz-card">
+      <div class="quiz-question">{{ currentQuestion.q }}</div>
+
+      <div
+        *ngFor="let opt of currentQuestion.options"
+        class="quiz-option"
+        [ngClass]="getOptionClass(opt)"
+        (click)="selectOption(opt)"
+      >
+        {{ opt }}
+      </div>
+
+      <div class="quiz-progress">
+        Question {{ currentIndex + 1 }} of {{ currentQuiz.length }}
+      </div>
+    </div>
+
+   <div class="quiz-progress">
+  Question {{ currentIndex + 1 }} of {{ currentQuiz?.length || 0 }}
+</div>
+
+<div *ngIf="quizEnded" class="quiz-result">
+  🎉 You scored {{ score }} / {{ currentQuiz?.length || 0 }}!
+</div>
+   
+  </section>
+  <section class="auth-section">
+  <div class="auth-container" [class.flipped]="isFlipped">
+    
+    <!-- Login Form -->
+    <div class="auth-card front">
+      <h2>Login</h2>
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+        <input formControlName="email" type="email" placeholder="Email" />
+        <input formControlName="password" type="password" placeholder="Password" />
+        <button type="submit" [disabled]="loginForm.invalid">Login</button>
+      </form>
+      <p>Don't have an account? 
+        <a (click)="flipCard()">Register</a>
+      </p>
+    </div>
+
+    <!-- Register Form -->
+    <div class="auth-card back">
+      <h2>Register</h2>
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+        <input formControlName="name" type="text" placeholder="Full Name" />
+        <input formControlName="email" type="email" placeholder="Email" />
+        <input formControlName="password" type="password" placeholder="Password" />
+        <input formControlName="confirmPassword" type="password" placeholder="Confirm Password" />
+       
+        
+        <input formControlName="schoolName" type="text" placeholder="School Name (optional)" />
+        <button type="submit" [disabled]="registerForm.invalid">Register</button>
+      </form>
+      <p>Already have an account? 
+        <a (click)="flipCard()">Login</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="testimonials">
+  <h2>What Our Students Say</h2>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <p>“The lessons are fun and easy to understand. I’ve improved so much!”</p>
+      <span>- Aditi, Grade 8</span>
+    </div>
+    <div class="testimonial-card">
+      <p>“The offline feature is a lifesaver in our village. Excellent idea!”</p>
+      <span>- Rahul, Teacher</span>
+    </div>
+    <div class="testimonial-card">
+      <p>“Feels like playing a game while learning. 10/10!”</p>
+      <span>- Sneha, Student</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>&copy; 2025 Our School. All rights reserved.</p>
+</footer>

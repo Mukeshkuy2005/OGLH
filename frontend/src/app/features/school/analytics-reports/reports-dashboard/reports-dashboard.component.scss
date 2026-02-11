@@ -1,0 +1,90 @@
+/* src/app/features/school/analytics-reports/reports-dashboard.component.scss */
+
+:host { display: block; }
+
+* {
+	box-sizing: border-box;
+	font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+body, :host { background: #0c1117; color: #333; }
+
+.navbar {
+	background: rgb(242, 124, 27);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 28px;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.nav-left { display:flex; align-items:center; gap:12px }
+.nav-left .dot { width:10px; height:10px; background:#4a6cf7; border-radius:50% }
+
+.nav-links button {
+	background: none;
+	border: none;
+	margin: 0 8px;
+	font-size: 14px;
+	color: #555;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.nav-links button.active {
+	background: #e8ebff;
+	color: #4a6cf7;
+	padding: 8px 14px;
+	border-radius: 8px;
+	font-weight: 600;
+}
+
+.nav-right { display:flex; align-items:center; gap:8px }
+.admin-circle { width: thirtypx; height:30px; border-radius:50%; background:#fff; color:#333; display:inline-flex; align-items:center; justify-content:center }
+
+.analytics-header {
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	padding: 26px 40px;
+}
+
+.analytics-header h1 { margin:0; font-size:20px }
+.analytics-header .controls { display:flex; gap:12px; align-items:center }
+.btn-primary { background:#4a6cf7; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer }
+
+.stats-container { padding: 0 40px 22px 40px; display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:16px }
+.stat-card { background:white; padding:12px; border-radius:10px }
+.stat-card .value { font-size:20px; margin-top:6px }
+
+.trend-section, .class-summary, .top-students { padding: 0 40px 22px 40px; margin-top:12px }
+.trend-section h3, .class-summary h3, .top-students h3 { margin:0 0 12px 0 }
+
+.class-row { display:flex; gap:12px; align-items:center; padding:10px 12px; background:#fff; border-radius:8px; margin-bottom:8px }
+.class-row .class-name { font-weight:600 }
+.class-row .attendance.low { color:#e74c3c }
+.class-row .attendance.high { color:#28a745 }
+
+.student-badges { display:flex; gap:8px; flex-wrap:wrap }
+.student-badges .badge { background:#fff; padding:8px 12px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.04) }
+
+footer {
+	background: white;
+	padding: 12px;
+	text-align: center;
+	font-size: 13px;
+	color: #777;
+	border-top: 1px solid #eee;
+	margin-top: 18px;
+}
+
+/* small responsive tweaks */
+@media (max-width: 800px) {
+	.analytics-header { flex-direction:column; align-items:flex-start; gap:12px }
+	.analytics { grid-template-columns: 1fr }
+}

@@ -1,0 +1,18 @@
+<div class="join-class-card">
+  <h2>Join a Class</h2>
+  <p>Enter the class code shared by your teacher to join.</p>
+  <form (ngSubmit)="joinClass()">
+    <input
+      type="text"
+      [(ngModel)]="code"
+      name="code"
+      placeholder="Enter class code (e.g. ABC12345)"
+      maxlength="20"
+      class="code-input"
+    />
+    <button type="submit" [disabled]="loading || !code.trim()">
+      {{ loading ? 'Joining...' : 'Join Class' }}
+    </button>
+  </form>
+  <p *ngIf="message" [class.error]="error" class="message">{{ message }}</p>
+</div>

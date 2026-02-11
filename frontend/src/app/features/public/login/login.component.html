@@ -1,0 +1,45 @@
+<div class="auth-container">
+  <div class="auth-card" [class.flipped]="!isLoginMode">
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <!-- LOGIN SIDE -->
+    <div class="auth-side front">
+      <h2>Login</h2>
+      <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()">
+        <input type="email" formControlName="email" placeholder="Email" />
+        <input type="password" formControlName="password" placeholder="Password" />
+        <button type="submit" [disabled]="!loginForm.valid || loading">{{ loading ? 'Signing in...' : 'Login' }}</button>
+      </form>
+      <p>
+        Don't have an account?
+        <a (click)="toggleMode()">Register</a>
+      </p>
+    </div>
+
+    <!-- REGISTER SIDE -->
+    <div class="auth-side back">
+      <h2>Register</h2>
+      <form [formGroup]="registerForm" (ngSubmit)="onRegisterSubmit()">
+        <input type="text" formControlName="name" placeholder="Full Name" />
+        <input type="email" formControlName="email" placeholder="Email" />
+        <input type="password" formControlName="password" placeholder="Password" />
+        <small *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">8+ chars, upper, lower, number, special</small>
+        <input type="text" formControlName="code" placeholder="School Code (optional)" />
+
+        <select formControlName="role">
+          <option value="Student">Student</option>
+          <option value="Teacher">Teacher</option>
+          <option value="School">School</option>
+        </select>
+
+        <button type="submit" [disabled]="!registerForm.valid || loading">{{ loading ? 'Creating account...' : 'Register' }}</button>
+      </form>
+      <p>
+        Already have an account?
+        <a (click)="toggleMode()">Login</a>
+      </p>
+    </div>
+
+  </div>
+</div>

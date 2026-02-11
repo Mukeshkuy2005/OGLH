@@ -1,0 +1,45 @@
+<nav class="navbar">
+  <div class="nav-brand">OGLH Dashboard</div>
+  <button class="menu-btn" (click)="toggleMenu()">☰</button>
+
+  <ul class="nav-links" [class.active]="menuOpen">
+    <li><a routerLink="/student/dashboard">Dashboard</a></li>
+    <li><a routerLink="/student/lessons-assignments">Assignments</a></li>
+    <li><a routerLink="/student/quiz">Quiz</a></li>
+    <li><a routerLink="/student/my-downloads" class="active">My Downloads</a></li>
+    <li><a routerLink="/student/progress-badges">Progress</a></li>
+  </ul>
+
+  <div class="nav-profile">
+    <div class="profile-icon">R</div>
+    <div class="profile-info">
+      <p class="profile-name">Rohan</p>
+      <p class="profile-role">Student</p>
+    </div>
+    <button class="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<main class="dashboard-container">
+  <h1>📚 Lesson Download Center</h1>
+  <p class="subtitle">Download offline lesson packs and study anytime.</p>
+
+  <section class="lesson-grid">
+    <div class="lesson-card" *ngFor="let lesson of lessons">
+      <h3>{{ lesson.title }}</h3>
+      <p>Grade: {{ lesson.grade }}</p>
+      <p>Size: {{ lesson.size }}</p>
+      <button
+        class="download-btn"
+        [disabled]="lesson.downloaded"
+        [ngClass]="{ completed: lesson.downloaded }"
+        (click)="downloadLesson(lesson.id)">
+        {{ lesson.downloaded ? '✅ COMPLETED' : 'START' }}
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 OGLH — Offline Gamified Learning Hub</p>
+</footer>

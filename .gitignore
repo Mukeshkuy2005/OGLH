@@ -1,0 +1,32 @@
+# -----------------------------
+# Root .gitignore (OGLH)
+# -----------------------------
+
+# .NET / Visual Studio
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.log
+
+# Rider / JetBrains
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Node / Angular (monorepo-safe)
+**/node_modules/
+**/dist/
+**/.angular/cache/
+npm-debug.log*
+yarn-error.log*
+
+# Local env files (never commit)
+.env
+.env.*
+

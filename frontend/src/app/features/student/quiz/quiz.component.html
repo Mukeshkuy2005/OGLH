@@ -1,0 +1,95 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">OGLH</div>
+  <ul class="nav-links">
+    <li><a routerLink="/student/dashboard">Dashboard</a></li>
+    <li><a routerLink="/student/lessons-assignments">My Classes</a></li>
+    <li><a routerLink="/student/assignments">Assignments</a></li>
+    <li class="active"><a routerLink="/student/quiz">Quiz</a></li>
+    <li><a routerLink="/student/progress-badges">Progress</a></li>
+  </ul>
+
+  <div class="user-section">
+    <div class="user-circle">R</div>
+    <span>Rohan<br><small>Student</small></span>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- Quiz Section -->
+<main class="quiz-container">
+  <div class="quiz-card">
+    <h2>🧠 Quiz – {{ quizTitle }}</h2>
+    <p class="question">🌻 {{ currentQuestion.text }}</p>
+
+    <form>
+      <label
+        class="option"
+        *ngFor="let opt of currentQuestion.options; let i = index"
+      >
+        <input
+          type="radio"
+          name="question"
+          [value]="i"
+          [ngModel]="selectedOptionIndex"
+          (ngModelChange)="selectedOptionIndex = $event"
+        />
+        {{ opt }}
+      </label>
+
+      <button
+        type="button"
+        id="nextBtn"
+        class="next-btn"
+        (click)="nextQuestion()"
+      >
+        ▶ Next Question
+      </button>
+    </form>
+
+    <div class="quiz-info">
+      <span>⭐ Score: {{ score }} / {{ total }}</span>
+      <span>🔁 Attempts: {{ attempts }}</span>
+      <span>⏰ Time Left: {{ timerDisplay }}</span>
+      <span>⚙️ Difficulty: <b>{{ difficulty }}</b></span>
+    </div>
+
+    <div class="info-section">
+      <div class="info-box">
+        <h4>📶 Offline Mode Enabled ✅</h4>
+        <p>
+          Your answers are stored locally in
+          <code>OfflineEvents</code>. They’ll sync automatically when online.
+        </p>
+      </div>
+      <div class="info-box">
+        <h4>🧩 Adaptive Difficulty (Future)</h4>
+        <p>
+          ML.NET model analyzes past quiz results to adjust difficulty
+          dynamically.
+        </p>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button id="submitQuiz" class="submit-btn" (click)="submitQuiz()">
+        🎯 SUBMIT QUIZ
+      </button>
+      <button id="retryQuiz" class="retry-btn" (click)="retryQuiz()">
+        🔁 RETRY QUIZ
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <p>
+    © 2025 OGLH Learning Platform | Version 1.0.0 |
+    <a href="#">Privacy Policy</a> | <a href="#">Terms</a>
+  </p>
+  <p>
+    Contact:
+    <a href="mailto:support&#64;oglh.in">support&#64;oglh.in</a>
+  </p>
+</footer>

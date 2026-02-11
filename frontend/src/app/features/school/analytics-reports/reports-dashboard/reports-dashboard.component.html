@@ -1,0 +1,41 @@
+<div class="analytics-page">
+  <h1>School Analytics</h1>
+  <p *ngIf="loading" class="loading">Loading analytics...</p>
+
+  <section class="controls">
+    <button class="btn-primary" (click)="exportReport()">Export Report</button>
+  </section>
+
+  <section class="stats-container">
+    <div class="stat-card" *ngFor="let stat of quickStats">
+      <h4>{{ stat.title }}</h4>
+      <p class="value">{{ stat.value }}</p>
+    </div>
+  </section>
+
+  <section class="trend-section">
+    <h3>Attendance Trend</h3>
+    <app-performance-chart></app-performance-chart>
+    <p class="note">Last 6 months trend (placeholder)</p>
+  </section>
+
+  <section class="class-summary">
+    <h3>Classes Summary</h3>
+    <div class="class-row" *ngFor="let cls of classSummary">
+      <span class="class-name">{{ cls.name }}</span>
+      <span>{{ cls.teacher }}</span>
+      <span>{{ cls.students }} students</span>
+      <span [ngClass]="['attendance', cls.status]">{{ cls.attendance }} attendance</span>
+      <span>Grade: {{ cls.grade }}</span>
+    </div>
+  </section>
+
+  <section class="top-students">
+    <h3>Top Students</h3>
+    <div class="student-badges">
+      <span class="badge" [ngClass]="student.color" *ngFor="let student of topStudents">
+        {{ student.rank }} {{ student.name }} ({{ student.class }}) — {{ student.score }}
+      </span>
+    </div>
+  </section>
+</div>

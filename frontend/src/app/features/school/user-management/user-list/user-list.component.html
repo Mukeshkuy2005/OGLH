@@ -1,0 +1,107 @@
+<div class="user-management-page">
+  <h2>User Management</h2>
+
+  <p *ngIf="errorSignal()" class="error-msg">{{ errorSignal() }}</p>
+  <p *ngIf="loadingSignal()" class="loading-msg">Loading users...</p>
+
+  <div class="top-bar">
+  <input [ngModel]="search()" (ngModelChange)="search.set($event); onSearchChange($event)" placeholder="Search user..." />
+  <select [ngModel]="roleFilter()" (ngModelChange)="roleFilter.set($event); onRoleChange($event)">
+    <option>All Roles</option>
+    <option>Teacher</option>
+    <option>Student</option>
+    <option>Admin</option>
+  </select>
+</div>
+
+<!-- 🆕 Add User Form -->
+
+<div class="top-bar">
+  <input [(ngModel)]="newUser.name" placeholder="Enter name..." />
+
+  <select [(ngModel)]="newUser.role">
+    <option value="Student">Student</option>
+    <option value="Teacher">Teacher</option>
+    
+  </select>
+
+  <!-- 🧠 If student, show single class input -->
+  <input
+    *ngIf="newUser.role === 'Student'"
+    [(ngModel)]="newUser.class"
+    placeholder="Class (e.g., 5A)"
+  />
+
+  <!-- 🧠 If teacher, show multiple class input -->
+  <input
+    *ngIf="newUser.role === 'Teacher'"
+    [(ngModel)]="newUser.classesString"
+    placeholder="Classes (e.g., 1A, 2B, 3C)"
+  />
+
+  <button class="add-btn" (click)="addUser()">Add user (read-only: contact admin)</button>
+</div>
+
+
+  <!-- Stats Cards -->
+  <div class="stats">
+    <div class="stat-card">
+      <p>Teachers</p>
+      <h3>{{ stats().teachers }}</h3>
+    </div>
+    <div class="stat-card">
+      <p>Students</p>
+      <h3>{{ stats().students }}</h3>
+    </div>
+    <div class="stat-card">
+      <p>Total Users</p>
+      <h3>{{ stats().total }}</h3>
+    </div>
+  </div>
+
+  <!-- User Table -->
+  <div class="table-section">
+    <h3>User List</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Class</th>
+          <th style="width:120px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of pagedUsers()">
+          <td>
+            <span class="avatar" [ngClass]="{'teacher': u.role==='Teacher','student': u.role==='Student'}"></span>
+            {{ u.name }}
+          </td>
+          <td><span class="badge" [ngClass]="{'teacher': u.role==='Teacher','student': u.role==='Student'}">{{ u.role }}</span></td>
+          <td>{{ u.class || '-' }}</td>
+          <td>
+            <button class="icon-btn" title="Edit" (click)="editUser(u)"><i class="ri-edit-2-line"></i></button>
+            <button class="icon-btn" title="Delete" (click)="deleteUser(u.id)"><i class="ri-delete-bin-6-line"></i></button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredUsers().length === 0">
+          <td colspan="4" class="empty">No users found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="page()===1">Previous</button>
+
+      <button *ngFor="let n of pageNumbers()"
+              class="page-btn"
+              [class.active]="page()=== n"
+              (click)="goToPage(n)">{{ n }}</button>
+
+      <button (click)="nextPage()" [disabled]="page()=== totalPages()">Next</button>
+    </div>
+  </div>
+</div>

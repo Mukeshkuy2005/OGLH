@@ -1,0 +1,85 @@
+<div class="dashboard-page">
+  <div class="search-bar">
+    <input [(ngModel)]="query" type="text" placeholder="Search Student, Teacher, Class..." />
+    <button class="sync-btn" (click)="onSyncNow()">Sync Now</button>
+  </div>
+
+  <div class="cards" *ngIf="stats$ | async as stats">
+    <div class="card blue">
+      <div>
+        <h3>{{ stats.totalStudents | number }}</h3>
+        <p>Total Students</p>
+        <small>Total number of students in your school.</small>
+      </div>
+    </div>
+    <div class="card green">
+      <div>
+        <h3>{{ stats.totalTeachers }}</h3>
+        <p>Total Teachers</p>
+        <small>Total number of teachers in your school.</small>
+      </div>
+    </div>
+    <div class="card yellow">
+      <div>
+        <h3>{{ stats.totalClasses }}</h3>
+        <p>Total Classes</p>
+        <small>Total classes created on the platform.</small>
+      </div>
+    </div>
+    <div class="card red">
+      <div>
+        <h3>{{ stats.pendingSyncs }}</h3>
+        <p>Pending Syncs</p>
+        <small>Devices that have not synced their offline data.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="analytics">
+    <div class="chart">
+      <h4>Weekly Activity</h4>
+      <p>Student engagement and activity throughout the week.</p>
+      <div class="chart-box">Chart Placeholder</div>
+    </div>
+    <div class="chart">
+      <h4>Subject Scores</h4>
+      <p>Average scores across different subjects.</p>
+      <div class="chart-box">Chart Placeholder</div>
+    </div>
+  </div>
+
+  <div class="tables">
+    <div class="table-box">
+      <h4>Top Performing Students</h4>
+      <p>A list of students with the highest scores.</p>
+      <table *ngIf="topStudents$ | async as students">
+        <thead>
+          <tr><th>NAME</th><th>CLASS</th><th>SCORE</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of students">
+            <td>{{ s.name }}</td>
+            <td>{{ s.className }}</td>
+            <td>{{ s.score }}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-box">
+      <h4>Pending Sync Logs</h4>
+      <p>List of devices that have not synced their data.</p>
+      <table *ngIf="pendingSyncs$ | async as logs">
+        <thead>
+          <tr><th>DEVICE ID</th><th>USER</th><th>LAST ATTEMPT</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let l of logs">
+            <td>{{ l.deviceId }}</td>
+            <td>{{ l.user }}</td>
+            <td>{{ l.lastAttempt }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

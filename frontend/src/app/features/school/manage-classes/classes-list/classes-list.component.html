@@ -1,0 +1,42 @@
+<div class="manage-classes-page">
+  <h2>Manage Classes</h2>
+
+  <div class="top-bar">
+    <input type="text" placeholder="Search classes...">
+    <button class="refresh-btn" (click)="refreshList()">Refresh</button>
+    <button class="add-btn" (click)="addClass()">Add Class</button>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="stats-container">
+    <div class="stat-card">
+      <h4>Classes</h4>
+      <h2>{{ classes.length }}</h2>
+    </div>
+    <div class="stat-card">
+      <h4>Teachers</h4>
+      <h2>10</h2>
+    </div>
+    <div class="stat-card">
+      <h4>Students</h4>
+      <h2>235</h2>
+    </div>
+  </div>
+
+  <!-- Class List -->
+  <div class="class-list">
+    <h3>Class List</h3>
+    <div *ngFor="let c of classes" class="class-card">
+      <div class="class-info">
+        <h4>🏫 {{ c.name }}</h4>
+        <p>👩‍🏫 {{ c.teacher }} • 🎓 {{ c.students }} Students</p>
+        <p>📅 Created: {{ c.created }}</p>
+      </div>
+      <div class="class-actions">
+        <button class="edit-btn" (click)="editClass(c)">Edit</button>
+        <button class="delete-btn" (click)="deleteClass(c)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+</div>
