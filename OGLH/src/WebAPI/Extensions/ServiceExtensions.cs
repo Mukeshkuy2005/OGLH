@@ -10,45 +10,24 @@ using OGLH.Infrastructure.Services;
 using System.Text;
 using Microsoft.Extensions.Configuration;
 using FluentValidation.AspNetCore;
-using System;
 using FluentValidation;
 
 namespace OGLH.Api.Extensions
 {
     public static class ServiceExtensions
     {
-        public static IServiceCollection AddApplication(this IServiceCollection services)
+        public static IServiceCollection AddJwtAuth(this IServiceCollection services, IConfiguration config, bool isProduction)
         {
-            services.AddScoped<IUserService, UserService>();
-            return services;
-        }
-
-        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration config)
-        {
-            // DB - InMemory for demo; swap UseSqlServer for production
-            services.AddDbContext<AppDbContext>(opts =>
-                opts.UseInMemoryDatabase("OGLH_Db"));
-
-            // Repositories
-            services.AddScoped<IUserRepository, UserRepository>();
-
-            // JWT implementation
-            services.AddSingleton<IJwtService, JwtService>();
-
-            return services;
-        }
-
-        public static IServiceCollection AddJwtAuth(this IServiceCollection services, IConfiguration config)
-        {
-            var key = config["Jwt:Key"];
+            var key = config["Jwt:Key"] ?? Environment.GetEnvironmentVariable("JWT_KEY");
             if (string.IsNullOrWhiteSpace(key))
             {
-                // Fall back to a development key when not configured to allow local runs.
-                // IMPORTANT: replace with a secret or environment variable in production.
-                key = "dev-ReplaceThisWithAStrongKey";
-                Console.WriteLine("Warning: Jwt:Key not configured. Using development fallback key.");
+                if (isProduction)
+                    throw new InvalidOperationException("Jwt:Key must be configured in production. Set JWT_KEY env var or Jwt:Key in config.");
+                key = "dev-ReplaceThisWithAStrongKeyAtLeast32Chars!";
             }
 
+            var issuer = config["Jwt:Issuer"] ?? "OGLH";
+            var audience = config["Jwt:Audience"] ?? "OGLH";
             var keyBytes = Encoding.UTF8.GetBytes(key);
 
             services.AddAuthentication(options =>
@@ -57,30 +36,47 @@ namespace OGLH.Api.Extensions
                 options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
             }).AddJwtBearer(options =>
             {
-                options.RequireHttpsMetadata = false;
+                options.RequireHttpsMetadata = isProduction;
                 options.SaveToken = true;
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
-                    ValidateIssuer = false, // enable and configure in production
-                    ValidateAudience = false,
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidIssuer = issuer,
+                    ValidAudience = audience,
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(keyBytes),
-                    ClockSkew = TimeSpan.Zero
+                    ValidateLifetime = true,
+                    ClockSkew = TimeSpan.FromSeconds(30)
                 };
             });
 
             return services;
         }
 
-         public static IServiceCollection AddFluentValidationServices(this IServiceCollection services)
+        public static IServiceCollection AddCorsPolicy(this IServiceCollection services, IConfiguration config)
         {
-            // Register validators from the assembly containing Program
-            services.AddValidatorsFromAssemblyContaining<Program>();
+            var origins = config.GetSection("Cors:AllowedOrigins").Get<string[]>()
+                ?? new[] { "http://localhost:4200", "http://127.0.0.1:4200" };
 
-            // Enable automatic validation and client-side adapters
+            services.AddCors(options =>
+            {
+                options.AddPolicy("CorsPolicy", policy =>
+                {
+                    policy.WithOrigins(origins)
+                        .AllowAnyHeader()
+                        .AllowAnyMethod()
+                        .AllowCredentials();
+                });
+            });
+            return services;
+        }
+
+        public static IServiceCollection AddFluentValidationServices(this IServiceCollection services)
+        {
+            services.AddValidatorsFromAssemblyContaining<Program>();
             services.AddFluentValidationAutoValidation();
             services.AddFluentValidationClientsideAdapters();
-
             return services;
         }
     }

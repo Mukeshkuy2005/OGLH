@@ -15,5 +15,7 @@ namespace OGLH.Application.Interfaces
         Task<User?> GetByIdAsync(int id);
         Task<IEnumerable<User>> GetAllAsync();
         Task<IEnumerable<User>> GetByIdsAsync(IEnumerable<int> ids);
+        /// <summary>Returns all users associated with a school: school admin (SchoolId), teachers of classes, students enrolled in classes.</summary>
+        Task<IEnumerable<User>> GetUsersForSchoolAsync(int schoolId);
     }
 }

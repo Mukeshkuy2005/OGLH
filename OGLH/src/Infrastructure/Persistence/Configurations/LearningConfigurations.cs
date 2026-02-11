@@ -72,7 +72,7 @@ namespace OGLH.Infrastructure.Persistence.Configurations
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(a => a.Class)
-                .WithMany()
+                .WithMany(c => c.Assignments)
                 .HasForeignKey(a => a.ClassId)
                 .OnDelete(DeleteBehavior.Cascade);
 
@@ -99,12 +99,12 @@ namespace OGLH.Infrastructure.Persistence.Configurations
             builder.Property(s => s.CompletedAt);
 
             // Relationships
-            builder.HasOne<Assignment>()
+            builder.HasOne(s => s.Assignment)
                 .WithMany()
                 .HasForeignKey(s => s.AssignmentId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.HasOne<User>()
+            builder.HasOne(s => s.Student)
                 .WithMany()
                 .HasForeignKey(s => s.StudentId)
                 .OnDelete(DeleteBehavior.Cascade);

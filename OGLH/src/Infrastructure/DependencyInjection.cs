@@ -4,6 +4,7 @@ using OGLH.Infrastructure.Persistence;
 using OGLH.Infrastructure.Persistence.Repositories;
 using OGLH.Infrastructure.Persistence.Seed;
 using OGLH.Infrastructure.Repositories;
+using OGLH.Infrastructure.Services;
 using OGLH.Application.Interfaces;
 
 namespace OGLH.Infrastructure;
@@ -39,8 +40,13 @@ public static class DependencyInjection
         services.AddScoped<ISchoolRepository, SchoolRepository>();
         services.AddScoped<IAuditLogRepository, AuditLogRepository>();
         services.AddScoped<IDashboardRepository, DashboardRepository>();
+        services.AddScoped<IClassJoinCodeRepository, ClassJoinCodeRepository>();
+        services.AddScoped<IEnrollmentRepository, EnrollmentRepository>();
         services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         services.AddScoped<DataSeeder>();
+
+        // JWT token generation (AuthController uses Application.Interfaces.IJwtService)
+        services.AddSingleton<OGLH.Application.Interfaces.IJwtService, JwtService>();
 
         return services;
     }

@@ -24,17 +24,26 @@ namespace OGLH.Application.Interfaces
     {
         Task<Class?> GetByIdAsync(int id);
         Task<IEnumerable<Class>> GetByTeacherIdAsync(int teacherId);
+        Task<IEnumerable<Class>> GetBySchoolIdAsync(int schoolId);
+        Task<IEnumerable<Class>> GetAllAsync();
+        Task<IEnumerable<Class>> GetBySchoolIdWithDetailsAsync(int schoolId);
+        Task<IEnumerable<Class>> GetByTeacherIdWithDetailsAsync(int teacherId);
+        Task<IEnumerable<Class>> GetAllWithDetailsAsync();
         Task<int> AssignTeacherAsync(int classId, int teacherId);
         Task<IEnumerable<User>> GetTeachersAsync(int classId);
         Task AddAsync(Class class_);
+        Task DeleteAsync(int id);
         Task SaveChangesAsync();
     }
 
     public interface IAssignmentRepository
     {
         Task<Assignment?> GetByIdAsync(int id);
+        Task<IEnumerable<Assignment>> GetByTeacherIdAsync(int teacherId);
         Task<IEnumerable<AssignmentStatus>> GetStudentStatusesAsync(int assignmentId);
+        Task<AssignmentStatus?> GetStatusAsync(int assignmentId, int studentId);
         Task AddAsync(Assignment assignment);
+        Task AddAsync(AssignmentStatus status);
         Task SaveChangesAsync();
     }
 
@@ -65,6 +74,7 @@ namespace OGLH.Application.Interfaces
     {
         Task<IEnumerable<Leaderboard>> GetClassLeaderboardAsync(int classId);
         Task UpdateScoreAsync(int userId, int score);
+        Task AddOrUpdateScoreAsync(int userId, int classId, int score);
         Task SaveChangesAsync();
     }
 
@@ -73,6 +83,7 @@ namespace OGLH.Application.Interfaces
         Task<School?> GetByIdAsync(int id);
         Task<IEnumerable<School.Subscription>> GetAllSubscriptionsAsync();
         Task UpsertSubscriptionAsync(School.Subscription subscription);
+        Task<IEnumerable<School>> GetAllAsync();
         Task SaveChangesAsync();
     }
 
@@ -86,11 +97,30 @@ namespace OGLH.Application.Interfaces
     public interface IDashboardRepository
     {
         Task<DashboardSummary> GetSummaryAsync();
+        Task<SchoolDashboardStats> GetSchoolStatsAsync(int schoolId);
+        Task<IEnumerable<SchoolTopStudentDto>> GetSchoolTopStudentsAsync(int schoolId, int limit = 10);
+    }
+
+    public class SchoolDashboardStats
+    {
+        public int TotalStudents { get; set; }
+        public int TotalTeachers { get; set; }
+        public int TotalClasses { get; set; }
+        public int PendingSyncs { get; set; }
+    }
+
+    public class SchoolTopStudentDto
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = null!;
+        public string ClassName { get; set; } = null!;
+        public int Score { get; set; }
     }
 
     public interface IClassJoinCodeRepository
     {
         Task<ClassJoinCode?> GetByCodeAsync(string code);
+        Task<ClassJoinCode?> GetByClassIdAsync(int classId);
         Task AddAsync(ClassJoinCode joinCode);
         Task SaveChangesAsync();
     }

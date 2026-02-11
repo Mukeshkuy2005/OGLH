@@ -23,7 +23,7 @@ namespace OGLH.Infrastructure.Persistence.Configurations
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(l => l.Class)
-                .WithMany()
+                .WithMany(c => c.LeaderboardEntries)
                 .HasForeignKey(l => l.ClassId)
                 .OnDelete(DeleteBehavior.Cascade);
 
@@ -80,7 +80,7 @@ namespace OGLH.Infrastructure.Persistence.Configurations
                 .IsRequired();
 
             // Relationships
-            builder.HasOne<User>()
+            builder.HasOne(a => a.User)
                 .WithMany()
                 .HasForeignKey(a => a.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
@@ -103,18 +103,18 @@ namespace OGLH.Infrastructure.Persistence.Configurations
             // Enrollment.Status was removed from the domain model; keep minimal enrollment mapping
 
             // Relationships
-            builder.HasOne<User>()
+            builder.HasOne(e => e.Student)
                 .WithMany()
-                .HasForeignKey("StudentId")
+                .HasForeignKey(e => e.StudentId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.HasOne<Class>()
-                .WithMany()
-                .HasForeignKey("ClassId")
+            builder.HasOne(e => e.Class)
+                .WithMany(c => c.Enrollments)
+                .HasForeignKey(e => e.ClassId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             // Indexes
-            builder.HasIndex("StudentId", "ClassId")
+            builder.HasIndex(e => new { e.StudentId, e.ClassId })
                 .IsUnique();
         }
     }

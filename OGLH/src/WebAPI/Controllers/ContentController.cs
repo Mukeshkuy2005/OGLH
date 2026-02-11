@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using OGLH.Domain.Entities;
 using OGLH.Infrastructure.Persistence.Repositories;
 using OGLH.Application.Interfaces;
+using OGLH.Api.Extensions;
 
 namespace OGLH.WebAPI.Controllers
 {
@@ -71,11 +72,10 @@ namespace OGLH.WebAPI.Controllers
         [Authorize(Roles = "Teacher,Admin")]
         public async Task<IActionResult> CreateLesson([FromBody] CreateLessonRequest request)
         {
-            var creator = await _userRepository.GetByIdAsync(request.CreatedBy);
+            var creatorId = this.GetCurrentUserIdOrThrow();
+            var creator = await _userRepository.GetByIdAsync(creatorId);
             if (creator == null)
-            {
-                return BadRequest(new { message = "Invalid creator ID" });
-            }
+                return BadRequest(new { message = "Invalid creator" });
 
             var lesson = new Lesson
             {
@@ -84,8 +84,8 @@ namespace OGLH.WebAPI.Controllers
                 Subject = request.Subject,
                 Language = request.Language,
                 Description = request.Description,
-                FilePath = request.FilePath,
-                CreatedBy = request.CreatedBy,
+                FilePath = request.FilePath ?? "",
+                CreatedBy = creatorId,
                 CreatedAt = DateTime.UtcNow
             };
 
@@ -110,7 +110,6 @@ namespace OGLH.WebAPI.Controllers
         public string Subject { get; set; } = null!;
         public string Language { get; set; } = null!;
         public string Description { get; set; } = null!;
-        public string FilePath { get; set; } = null!;
-        public int CreatedBy { get; set; }
+        public string? FilePath { get; set; }
     }
 }

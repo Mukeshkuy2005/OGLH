@@ -74,9 +74,9 @@ namespace OGLH.Infrastructure.Persistence.Configurations
                 .IsRequired();
 
             // Relationships
-            builder.HasOne<Class>()
+            builder.HasOne(c => c.Class)
                 .WithMany()
-                .HasForeignKey("ClassId")
+                .HasForeignKey(c => c.ClassId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             // Indexes

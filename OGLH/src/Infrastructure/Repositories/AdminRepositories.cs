@@ -6,6 +6,37 @@ using OGLH.Application.DTOs;
 
 namespace OGLH.Infrastructure.Repositories
 {
+    public class ClassJoinCodeRepository : IClassJoinCodeRepository
+    {
+        private readonly AppDbContext _context;
+
+        public ClassJoinCodeRepository(AppDbContext context) => _context = context;
+
+        public async Task<ClassJoinCode?> GetByCodeAsync(string code) =>
+            await _context.ClassJoinCodes.FirstOrDefaultAsync(c => c.Code == code);
+
+        public async Task<ClassJoinCode?> GetByClassIdAsync(int classId) =>
+            await _context.ClassJoinCodes.FirstOrDefaultAsync(c => c.ClassId == classId && (c.ExpiresAt == null || c.ExpiresAt > DateTime.UtcNow));
+
+        public async Task AddAsync(ClassJoinCode joinCode) => await _context.ClassJoinCodes.AddAsync(joinCode);
+
+        public async Task SaveChangesAsync() => await _context.SaveChangesAsync();
+    }
+
+    public class EnrollmentRepository : IEnrollmentRepository
+    {
+        private readonly AppDbContext _context;
+
+        public EnrollmentRepository(AppDbContext context) => _context = context;
+
+        public async Task<Enrollment?> GetByStudentAndClassAsync(int studentId, int classId) =>
+            await _context.Enrollments.FirstOrDefaultAsync(e => e.StudentId == studentId && e.ClassId == classId);
+
+        public async Task AddAsync(Enrollment enrollment) => await _context.Enrollments.AddAsync(enrollment);
+
+        public async Task SaveChangesAsync() => await _context.SaveChangesAsync();
+    }
+
     public class ClassRepository : IClassRepository
     {
         private readonly AppDbContext _context;
@@ -22,9 +53,12 @@ namespace OGLH.Infrastructure.Repositories
 
         public async Task<IEnumerable<Class>> GetByTeacherIdAsync(int teacherId)
         {
-            return await _context.Classes
-                .Where(c => c.TeacherId == teacherId)
-                .ToListAsync();
+            return await _context.Classes.Where(c => c.TeacherId == teacherId).ToListAsync();
+        }
+
+        public async Task<IEnumerable<Class>> GetBySchoolIdAsync(int schoolId)
+        {
+            return await _context.Classes.Where(c => c.SchoolId == schoolId).ToListAsync();
         }
 
         public async Task<int> AssignTeacherAsync(int classId, int teacherId)
@@ -60,6 +94,46 @@ namespace OGLH.Infrastructure.Repositories
             await _context.Classes.AddAsync(class_);
         }
 
+        public async Task<IEnumerable<Class>> GetAllAsync()
+        {
+            return await _context.Classes.ToListAsync();
+        }
+
+        public async Task<IEnumerable<Class>> GetBySchoolIdWithDetailsAsync(int schoolId)
+        {
+            return await _context.Classes
+                .Include(c => c.Teacher)
+                .Include(c => c.Enrollments)
+                .Where(c => c.SchoolId == schoolId)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Class>> GetByTeacherIdWithDetailsAsync(int teacherId)
+        {
+            return await _context.Classes
+                .Include(c => c.Teacher)
+                .Include(c => c.Enrollments)
+                .Where(c => c.TeacherId == teacherId)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Class>> GetAllWithDetailsAsync()
+        {
+            return await _context.Classes
+                .Include(c => c.Teacher)
+                .Include(c => c.Enrollments)
+                .ToListAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var class_ = await _context.Classes.FindAsync(id);
+            if (class_ != null)
+            {
+                _context.Classes.Remove(class_);
+            }
+        }
+
         public async Task SaveChangesAsync()
         {
             await _context.SaveChangesAsync();
@@ -77,19 +151,40 @@ namespace OGLH.Infrastructure.Repositories
 
         public async Task<Assignment?> GetByIdAsync(int id)
         {
-            return await _context.Assignments.FindAsync(id);
+            return await _context.Assignments
+                .Include(a => a.Lesson)
+                .Include(a => a.Class)
+                .FirstOrDefaultAsync(a => a.Id == id);
+        }
+
+        public async Task<IEnumerable<Assignment>> GetByTeacherIdAsync(int teacherId)
+        {
+            return await _context.Assignments
+                .Include(a => a.Lesson)
+                .Include(a => a.Class)
+                .Where(a => a.AssignedBy == teacherId)
+                .OrderByDescending(a => a.AssignedAt)
+                .ToListAsync();
         }
 
         public async Task<IEnumerable<AssignmentStatus>> GetStudentStatusesAsync(int assignmentId)
         {
-            return await _context.AssignmentStatuses
-                .Where(s => s.AssignmentId == assignmentId)
-                .ToListAsync();
+            return await _context.AssignmentStatuses.Where(s => s.AssignmentId == assignmentId).ToListAsync();
+        }
+
+        public async Task<AssignmentStatus?> GetStatusAsync(int assignmentId, int studentId)
+        {
+            return await _context.AssignmentStatuses.FirstOrDefaultAsync(s => s.AssignmentId == assignmentId && s.StudentId == studentId);
         }
 
         public async Task AddAsync(Assignment assignment)
         {
             await _context.Assignments.AddAsync(assignment);
+        }
+
+        public async Task AddAsync(AssignmentStatus status)
+        {
+            await _context.AssignmentStatuses.AddAsync(status);
         }
 
         public async Task SaveChangesAsync()
@@ -204,6 +299,20 @@ namespace OGLH.Infrastructure.Repositories
             }
         }
 
+        public async Task AddOrUpdateScoreAsync(int userId, int classId, int score)
+        {
+            var entry = await _context.Leaderboard.FirstOrDefaultAsync(l => l.UserId == userId && l.ClassId == classId);
+            if (entry != null)
+            {
+                entry.Score = Math.Max(entry.Score, score);
+                entry.UpdatedAt = DateTime.UtcNow;
+            }
+            else
+            {
+                await _context.Leaderboard.AddAsync(new Leaderboard { UserId = userId, ClassId = classId, Score = score, Rank = 0, UpdatedAt = DateTime.UtcNow });
+            }
+        }
+
         public async Task SaveChangesAsync()
         {
             await _context.SaveChangesAsync();
@@ -222,6 +331,11 @@ namespace OGLH.Infrastructure.Repositories
         public async Task<School?> GetByIdAsync(int id)
         {
             return await _context.Schools.FindAsync(id);
+        }
+
+        public async Task<IEnumerable<School>> GetAllAsync()
+        {
+            return await _context.Schools.ToListAsync();
         }
 
         public async Task<IEnumerable<School.Subscription>> GetAllSubscriptionsAsync()
@@ -297,6 +411,50 @@ namespace OGLH.Infrastructure.Repositories
                 LessonsCreated = await _context.Lessons.CountAsync(),
                 Assignments = await _context.Assignments.CountAsync()
             };
+        }
+
+        public async Task<SchoolDashboardStats> GetSchoolStatsAsync(int schoolId)
+        {
+            var classIds = await _context.Classes.Where(c => c.SchoolId == schoolId).Select(c => c.Id).ToListAsync();
+            var teacherIds = await _context.Classes.Where(c => c.SchoolId == schoolId).Select(c => c.TeacherId).Distinct().ToListAsync();
+            var studentIds = await _context.Enrollments.Where(e => classIds.Contains(e.ClassId)).Select(e => e.StudentId).Distinct().ToListAsync();
+
+            return new SchoolDashboardStats
+            {
+                TotalStudents = studentIds.Count,
+                TotalTeachers = teacherIds.Count,
+                TotalClasses = classIds.Count,
+                PendingSyncs = 0 // Placeholder until device sync model exists
+            };
+        }
+
+        public async Task<IEnumerable<SchoolTopStudentDto>> GetSchoolTopStudentsAsync(int schoolId, int limit = 10)
+        {
+            var classIds = await _context.Classes.Where(c => c.SchoolId == schoolId).Select(c => c.Id).ToListAsync();
+            var leaderboards = await _context.Leaderboard
+                .Where(l => classIds.Contains(l.ClassId))
+                .OrderByDescending(l => l.Score)
+                .Take(limit)
+                .ToListAsync();
+
+            var userIds = leaderboards.Select(l => l.UserId).Distinct().ToList();
+            var users = await _context.Users.Where(u => userIds.Contains(u.Id)).ToDictionaryAsync(u => u.Id);
+            var classes = await _context.Classes.Where(c => classIds.Contains(c.Id)).ToDictionaryAsync(c => c.Id);
+            var enrollments = await _context.Enrollments.Where(e => classIds.Contains(e.ClassId)).ToListAsync();
+            var studentToClass = enrollments.Where(e => userIds.Contains(e.StudentId)).GroupBy(e => e.StudentId).ToDictionary(g => g.Key, g => g.First().ClassId);
+
+            return leaderboards.Select(l =>
+            {
+                var firstClassId = studentToClass.GetValueOrDefault(l.UserId, 0);
+                var className = firstClassId != 0 && classes.TryGetValue(firstClassId, out var cls) ? cls.Name : "—";
+                return new SchoolTopStudentDto
+                {
+                    Id = l.UserId,
+                    Name = users.GetValueOrDefault(l.UserId)?.Username ?? "Unknown",
+                    ClassName = className,
+                    Score = l.Score
+                };
+            }).ToList();
         }
     }
 }

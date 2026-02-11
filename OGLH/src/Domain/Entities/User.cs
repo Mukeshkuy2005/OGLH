@@ -14,6 +14,7 @@ namespace OGLH.Domain.Entities
         public string PasswordHash { get; private set; } = null!;
         public string PasswordSalt { get; private set; } = null!;
         public Role Role { get; private set; } = Role.Student;
+        public int? SchoolId { get; private set; }
         public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
         public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
 
@@ -25,14 +26,21 @@ namespace OGLH.Domain.Entities
         // For ORM
         public User() { }
 
-        public User(string username, string email, string passwordHash, string passwordSalt, Role role = Role.Student)
+        public User(string username, string email, string passwordHash, string passwordSalt, Role role = Role.Student, int? schoolId = null)
         {
             Username = username;
             Email = email;
             PasswordHash = passwordHash;
             PasswordSalt = passwordSalt;
             Role = role;
+            SchoolId = schoolId;
             CreatedAt = DateTime.UtcNow;
+            UpdatedAt = DateTime.UtcNow;
+        }
+
+        public void SetSchoolId(int? schoolId)
+        {
+            SchoolId = schoolId;
             UpdatedAt = DateTime.UtcNow;
         }
 

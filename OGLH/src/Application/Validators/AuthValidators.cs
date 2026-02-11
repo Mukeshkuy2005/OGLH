@@ -29,8 +29,8 @@ namespace OGLH.Application.Validators
 
             RuleFor(x => x.Role)
                 .NotEmpty().WithMessage("Role is required")
-                .Must(role => role == "Student" || role == "Teacher")
-                .WithMessage("Role must be either Student or Teacher");
+                .Must(role => role == "Student" || role == "Teacher" || role == "School")
+                .WithMessage("Role must be Student, Teacher, or School");
         }
     }
 

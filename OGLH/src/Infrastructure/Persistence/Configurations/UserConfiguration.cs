@@ -13,6 +13,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.Email).IsRequired().HasMaxLength(320);
         builder.HasIndex(u => u.Email).IsUnique();
         builder.Property(u => u.Role).IsRequired().HasMaxLength(50);
+        builder.Property(u => u.SchoolId);
         builder.Property(u => u.CreatedAt).HasDefaultValueSql("now()");
         builder.Property(u => u.UpdatedAt).HasDefaultValueSql("now()");
 

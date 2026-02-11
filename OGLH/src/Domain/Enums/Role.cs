@@ -4,6 +4,7 @@ namespace OGLH.Domain.Enums
     {
         Student,
         Teacher,
+        School,
         Admin
     }
 }

@@ -31,26 +31,31 @@ namespace OGLH.Application.Services
             }
 
             // Validate role
-            if (!Enum.TryParse<Role>(dto.Role, out var role) || 
-                (role != Role.Student && role != Role.Teacher))
+            if (!Enum.TryParse<Role>(dto.Role, true, out var role) || 
+                (role != Role.Student && role != Role.Teacher && role != Role.School))
             {
                 return new AuthResultDto 
                 { 
                     Success = false, 
-                    Message = "Invalid role. Must be either Student or Teacher."
+                    Message = "Invalid role. Must be Student, Teacher, or School."
                 };
             }
 
             // Hash password
             var hashResult = _passwordHasher.Hash(dto.Password);
 
-            // Create user
+            // Create user (SchoolId required for School role)
+            var schoolId = dto.SchoolId;
+            if (role == Role.School && !schoolId.HasValue)
+                schoolId = null;
+
             var user = new User(
                 dto.Username.Trim(),
                 dto.Email.ToLowerInvariant().Trim(),
                 hashResult.Hash,
                 hashResult.Salt,
-                role
+                role,
+                schoolId
             );
 
             await _repo.AddAsync(user);
@@ -65,7 +70,8 @@ namespace OGLH.Application.Services
                     Id = user.Id,
                     Username = user.Username,
                     Email = user.Email,
-                    Role = user.Role.ToString()
+                    Role = user.Role.ToString(),
+                    SchoolId = user.SchoolId
                 }
             };
         }
@@ -100,7 +106,8 @@ namespace OGLH.Application.Services
                     Id = user.Id,
                     Username = user.Username,
                     Email = user.Email,
-                    Role = user.Role.ToString()
+                    Role = user.Role.ToString(),
+                    SchoolId = user.SchoolId
                 }
             };
         }
