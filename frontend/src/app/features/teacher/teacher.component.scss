@@ -1,97 +1,84 @@
 .teacher-app-layout {
-  display: grid;
-  grid-template-columns: 280px 1fr;
+  display: flex;
   height: 100vh;
-  background: #f1f5f9;
+  background-color: var(--bg-base);
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--transition);
 
   &.sidebar-collapsed {
-    grid-template-columns: 80px 1fr;
-    .nav-link-text, .nav-label, .brand-name { display: none; }
-    .sidebar-nav { padding: 1rem 0.5rem; }
-    .nav-item { justify-content: center; padding: 0.75rem; }
+    .teacher-sidebar { width: 88px; }
+    .nav-link-text, .nav-label, .brand-name { opacity: 0; width: 0; display: none; }
     .sidebar-brand { justify-content: center; padding: 1.5rem 0; }
   }
 }
 
-/* 📚 Sidebar - Teacher Edition */
+/* 📚 Sidebar - Teacher MacOS Inspired Style */
 .teacher-sidebar {
-  background: #0f172a; /* Sophisticated dark background */
-  color: white;
+  width: 280px;
+  background: hsla(var(--s-h), var(--s-s), 10%, 0.8);
+  backdrop-filter: var(--blur);
+  color: #f8fafc;
   display: flex;
   flex-direction: column;
-  z-index: 50;
-  box-shadow: 4px 0 24px rgba(0,0,0,0.1);
+  transition: width var(--transition);
+  flex-shrink: 0;
+  z-index: 1000;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .sidebar-brand {
-  padding: 2rem 1.75rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  padding: 2.5rem 1.75rem;
+  display: flex; align-items: center; gap: 1rem;
 
   .logo-symbol {
-    width: 44px;
-    height: 44px;
-    background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, hsl(170, 70%, 45%), hsl(180, 70%, 35%));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
     color: white;
-    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    box-shadow: 0 4px 12px hsla(170, 70%, 45%, 0.3);
   }
 
   .brand-name {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: white;
-    letter-spacing: -0.5px;
+    font-size: 1.35rem; font-weight: 800;
+    color: white; letter-spacing: -0.05em;
   }
 }
 
 .sidebar-nav {
-  flex: 1;
-  padding: 1rem 1rem;
+  flex: 1; padding: 1.5rem 1rem;
   overflow-y: auto;
 }
 
 .nav-group {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
   .nav-label {
-    display: block;
-    padding: 0 1rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    color: #475569;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    display: block; padding: 0 1rem; margin-bottom: 0.85rem;
+    font-size: 0.7rem; font-weight: 800;
+    color: var(--text-dim);
+    text-transform: uppercase; letter-spacing: 0.15em;
+    opacity: 0.6;
   }
 }
 
 .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  padding: 0.875rem 1rem;
-  margin-bottom: 0.25rem;
-  border-radius: 12px;
-  color: #94a3b8;
-  font-weight: 600;
-  transition: all 0.2s;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.85rem 1.25rem; margin-bottom: 0.4rem;
+  border-radius: var(--radius-md);
+  color: var(--text-dim);
+  font-weight: 700; transition: all var(--transition);
   text-decoration: none;
 
   &:hover {
     background: rgba(255,255,255,0.05);
-    color: #0d9488;
+    color: white;
+    transform: translateX(4px);
   }
 
   &.active {
-    background: #0d9488;
+    background: linear-gradient(135deg, hsl(170, 70%, 45%), hsl(180, 70%, 35%));
     color: white;
-    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    box-shadow: 0 8px 16px -4px hsla(170, 70%, 45%, 0.4);
     
     svg { color: rgba(255,255,255,0.9); }
   }
@@ -99,105 +86,89 @@
 
 .sidebar-footer {
   padding: 1.5rem;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  display: flex;
-  justify-content: flex-end;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: flex-end;
 
   .toggle-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.05);
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
     border: 1px solid rgba(255,255,255,0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #94a3b8;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim);
     cursor: pointer;
-    &:hover { background: rgba(255,255,255,0.1); color: white; }
+    transition: all var(--transition);
+    &:hover { background: rgba(255,255,255,0.1); color: white; transform: scale(1.05); }
   }
 }
 
-/* 🏙️ Workspace - Main */
+/* 🏔️ Workspace - Main */
 .teacher-main {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  flex: 1; display: flex; flex-direction: column; overflow: hidden;
 }
 
 .app-header {
   height: 80px;
-  background: white;
-  padding: 0 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #e2e8f0;
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur);
+  padding: 0 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border-light);
   z-index: 40;
 }
 
 .page-title {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.5px;
+  margin: 0; font-size: 1.75rem; font-weight: 800;
+  color: var(--text-main); letter-spacing: -0.04em;
 }
 
 .header-right {
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
+  display: flex; align-items: center; gap: 3rem;
 }
 
 .sync-status {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: #f8fafc;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  border: 1px solid #e2e8f0;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: #0d9488;
+  display: flex; align-items: center; gap: 0.85rem;
+  background: var(--bg-surface);
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  font-size: 0.85rem; font-weight: 800;
+  color: hsl(170, 70%, 35%);
+  box-shadow: var(--shadow-sm);
 
   .status-indicator {
-    width: 8px; height: 8px; border-radius: 50%; background: #10b981;
-    &.online { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+    width: 10px; height: 10px; border-radius: 50%; background: var(--success);
+    &.online { box-shadow: 0 0 0 4px hsla(160, 80%, 40%, 0.1); }
   }
 }
 
 .user-profile {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.5rem 1rem; background: var(--bg-surface);
+  border-radius: var(--radius-lg); border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+
+  &:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: hsl(170, 70%, 45%); }
 
   .user-avatar-premium.teacher {
-    width: 44px;
-    height: 44px;
-    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-    color: white;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, hsl(170, 70%, 45%), hsl(180, 70%, 35%));
+    color: white; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.1rem;
+    box-shadow: 0 4px 12px hsla(170, 70%, 45%, 0.3);
   }
 
   .user-info {
-    display: flex;
-    flex-direction: column;
-    .user-name { font-weight: 700; font-size: 0.9375rem; color: #0f172a; }
-    .user-role { font-size: 0.75rem; color: #64748b; font-weight: 500; }
+    display: flex; flex-direction: column;
+    .user-name { font-weight: 800; font-size: 0.95rem; color: var(--text-main); }
+    .user-role { font-size: 0.75rem; color: var(--text-dim); font-weight: 700; text-transform: uppercase; }
   }
 }
 
 .content-scroll {
-  flex: 1;
-  overflow-y: auto;
-  padding: 2rem;
-  scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  flex: 1; overflow-y: auto; padding: 3rem;
+  max-width: 1400px; width: 100%; margin: 0 auto;
 }
+

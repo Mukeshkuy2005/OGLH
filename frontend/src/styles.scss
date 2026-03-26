@@ -1,155 +1,167 @@
-/* OGLH - Enterprise Design System */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* 
+  OGLH - ENTERPRISE DESIGN SYSTEM (V2)
+  Powered by Modern CSS, HSL logic, and Premium Aesthetics
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  /* Core Colors */
-  --primary: #4f46e5;
-  --primary-rgb: 79, 70, 229;
-  --primary-dark: #3730a3;
-  --primary-light: #818cf8;
+  /* --- 🎨 Core Color Essence (HSL-based for perfect coordination) --- */
+  --p-h: 245; --p-s: 75%; --p-l: 60%;
+  --primary: hsl(var(--p-h), var(--p-s), var(--p-l));
+  --primary-dark: hsl(var(--p-h), var(--p-s), 45%);
+  --primary-light: hsl(var(--p-h), var(--p-s), 75%);
+  --primary-subtle: hsla(var(--p-h), var(--p-s), 60%, 0.1);
   
-  --secondary: #0f172a;
-  --accent: #f59e0b;
+  --s-h: 220; --s-s: 20%; --s-l: 15%;
+  --secondary: hsl(var(--s-h), var(--s-s), var(--s-l));
+  
+  --accent-h: 35; --accent-s: 90%; --accent-l: 55%;
+  --accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  
+  /* --- 🌿 Semantic Colors --- */
   --success: #10b981;
-  --danger: #ef4444;
+  --danger: #f43f5e;
   --warning: #f59e0b;
   --info: #3b82f6;
 
-  /* Neutrals */
-  --bg: #f8fafc;
-  --bg-darker: #f1f5f9;
-  --bg-card: #ffffff;
-  --text: #0f172a;
+  /* --- ⚪ Neutrals / Surfaces (The Layer System) --- */
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.75);
+  
+  --text-main: #0f172a;
+  --text-body: #334155;
   --text-muted: #64748b;
   --text-dim: #94a3b8;
+  
   --border: #e2e8f0;
   --border-light: #f1f5f9;
+  --border-glass: rgba(255, 255, 255, 0.3);
 
-  /* Elevation */
-  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  /* --- 🏔️ Elevation System --- */
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.04), 0 4px 6px -2px rgb(0 0 0 / 0.05);
+  --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
 
-  /* Utils */
-  --radius: 14px;
+  /* --- 📏 Layout & Spacing --- */
+  --radius-xs: 6px;
   --radius-sm: 10px;
+  --radius-md: 14px;
   --radius-lg: 20px;
-  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  --glass: rgba(255, 255, 255, 0.75);
-  --glass-blur: blur(12px);
+  --radius-xl: 32px;
+  
+  --transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  --blur: blur(12px);
+  --noise: url("https://www.transparenttextures.com/patterns/cubes.png");
 }
 
+/* --- 🌙 Dark Mode Support (Draft) --- */
+[data-theme='dark'] {
+  --bg-base: #020617;
+  --bg-surface: #0f172a;
+  --bg-surface-2: #1e293b;
+  --text-main: #f8fafc;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --border-light: #1e293b;
+  --bg-glass: rgba(15, 23, 42, 0.7);
+}
+
+/* --- 🧱 Base resets --- */
 * {
   box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-body);
+  background-color: var(--bg-base);
+  background-image: var(--noise);
+  background-blend-mode: overlay;
   line-height: 1.6;
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-  letter-spacing: -0.011em;
+  font-size: 15px;
+  overflow-x: hidden;
+  letter-spacing: -0.015em;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-a {
-  color: var(--primary);
-  text-decoration: none;
-  transition: all var(--transition);
-  &:hover { color: var(--primary-dark); }
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-main);
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-button, .btn {
-  cursor: pointer;
-  transition: all var(--transition);
-  font-family: inherit;
-  border: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  outline: none;
-}
+/* --- 💧 Smooth Scroll --- */
+html { scroll-behavior: smooth; }
 
-input, select, textarea {
-  font-family: inherit;
-  font-size: 1rem;
-}
+@use './styles/shared' as *;
 
-/* Global Utilities */
+/* --- 🧊 Global Components --- */
 .card {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  padding: 1.5rem;
-  transition: all var(--transition);
-  
-  &.hover-effect:hover {
-    box-shadow: var(--shadow-premium);
-    transform: translateY(-2px);
-    border-color: var(--primary-light);
-  }
+  /* @extend %card; */
+  &.hover-lift { /* @extend %hover-lift; */ }
 }
 
-.btn-primary {
-  background: var(--primary);
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-sm);
-  font-weight: 700;
-  box-shadow: 0 4px 14px 0 rgba(var(--primary-rgb), 0.3);
-  
-  &:hover {
-    background: var(--primary-dark);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px 0 rgba(var(--primary-rgb), 0.35);
-  }
-  
-  &:active { transform: translateY(0); }
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-lg);
 }
 
-.btn-secondary {
-  background: white;
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 0.7rem 1.4rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  
-  &:hover {
-    background: var(--bg-darker);
-    border-color: var(--text-muted);
-  }
+/* .hover-lift { @extend %hover-lift; } */
+
+/* --- 🔘 Buttons --- */
+/* .btn { @extend %btn; } */
+/* .btn-primary { @extend %btn-primary; } */
+/* .btn-secondary { @extend %btn-secondary; } */
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-main);
+  &:hover { background: var(--primary-subtle); color: var(--primary); }
 }
 
-.glass-panel {
-  background: var(--glass);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+/* --- 📝 Form Styles --- */
+/* .form-input { @extend %form-input; } */
+
+/* .animate-fade-in { @extend %animate-fade-in; } */
+
+/* --- 📊 Utils --- */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.animate-in {
-  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* .badge { @extend %badge; } */
 
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+.badge-success { background: #dcfce7; color: #166534; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-primary { background: var(--primary-subtle); color: var(--primary); }
 
-.text-muted { color: var(--text-muted); }
-.font-bold { font-weight: 700; }
-.font-extrabold { font-weight: 800; }
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  background: var(--text-dim); 
+  border-radius: 10px; 
+  border: 2px solid var(--bg-base); 
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+
+

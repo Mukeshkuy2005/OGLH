@@ -1,0 +1,120 @@
+/* 
+  OGLH - Shared SASS Partials
+  Contains placeholders and mixins for use across components.
+  Do not define real classes here unless they are intended to be duplicated.
+*/
+
+%card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-glass), transparent);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+}
+
+%hover-lift {
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-premium);
+    border-color: var(--primary-light);
+    &::before { opacity: 1; }
+  }
+}
+
+%btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  outline: none;
+  text-decoration: none;
+  user-select: none;
+
+  &:active { transform: scale(0.97); }
+}
+
+%btn-primary {
+  @extend %btn;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  box-shadow: 0 4px 20px -5px hsla(var(--p-h), var(--p-s), var(--p-l), 0.4);
+  
+  &:hover {
+    box-shadow: 0 8px 30px -5px hsla(var(--p-h), var(--p-s), var(--p-l), 0.5);
+    transform: translateY(-2px);
+  }
+}
+
+%btn-secondary {
+  @extend %btn;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  
+  &:hover {
+    background: var(--bg-surface-2);
+    border-color: var(--text-dim);
+  }
+}
+
+%form-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text-main);
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    background: var(--bg-surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-subtle);
+  }
+  
+  &::placeholder { color: var(--text-dim); }
+}
+
+%badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+%animate-fade-in {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

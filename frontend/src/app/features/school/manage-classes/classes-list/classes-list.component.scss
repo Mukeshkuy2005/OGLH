@@ -1,132 +1,85 @@
+@use '../../../../../styles/shared' as *;
+
 .classes-management-container {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
-  animation: slideUp 0.5s ease-out;
+  gap: 3rem;
+  animation: animate-fade-in;
 }
 
-/* 🛰️ Header Actions */
+/* 🔍 Action Header */
 .action-header {
+  @extend %card;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 2rem;
-  background: white;
-  padding: 1.5rem 2rem;
-  border-radius: 20px;
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+  padding: 2.25rem 2.5rem;
 
-  .search-box {
-    position: relative;
+  .header-left {
     display: flex;
-    align-items: center;
-    background: var(--bg-darker);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 0.25rem 1.25rem;
-    width: 380px;
-    transition: all 0.2s;
-
-    &:focus-within {
-      background: white;
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
-      width: 420px;
-    }
-
-    input {
-      background: none;
-      border: none;
-      padding: 0.6rem 0.75rem;
-      width: 100%;
-      outline: none;
-      color: var(--text);
-      font-weight: 500;
-    }
-  }
-
-  .header-right {
-    display: flex;
-    align-items: center;
     gap: 1.5rem;
-  }
-
-  .stats-pills {
-    display: flex;
-    gap: 0.75rem;
     .pill {
-      padding: 0.6rem 1.25rem;
-      background: var(--bg-darker);
-      border-radius: 12px;
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-surface-2);
+      border-radius: var(--radius-sm);
       font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-dim);
-      strong { color: var(--text); }
-      &.student { background: rgba(var(--primary-rgb), 0.05); color: var(--primary); }
+      font-weight: 700;
+      color: var(--text-muted);
+      strong { color: var(--text-main); }
+      &.student { background: var(--primary-subtle); color: var(--primary); }
     }
   }
 
   .btn-group {
     display: flex;
-    gap: 0.75rem;
+    gap: 1.25rem;
+    align-items: center;
   }
 }
 
 /* 🏫 Classes Grid */
 .classes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 2rem;
 }
 
 .class-card-modern {
-  background: white;
-  border-radius: 20px;
-  border: 1px solid var(--border-light);
-  padding: 1.75rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  @extend %card;
+  @extend %hover-lift;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  position: relative;
-  overflow: hidden;
-
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-premium);
-    border-color: var(--primary-light);
-  }
+  gap: 2rem;
 
   .class-card-header {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.5rem;
     
     .class-avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 16px -4px rgba(var(--primary-rgb), 0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.25rem;
+      box-shadow: 0 8px 16px -4px hsla(var(--p-h), var(--p-s), var(--p-l), 0.3);
+      transition: all var(--transition);
     }
 
     .class-title {
       flex: 1;
-      h4 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
-      .date { font-size: 0.75rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; margin-top: 2px; display: block; }
+      h4 { margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.04em; }
+      .date { font-size: 0.75rem; color: var(--text-dim); font-weight: 700; text-transform: uppercase; margin-top: 4px; display: block; }
     }
 
     .menu-dots {
       color: var(--text-dim);
       cursor: pointer;
-      padding: 0.5rem;
-      border-radius: 10px;
-      &:hover { background: var(--bg-darker); color: var(--text); }
+      padding: 0.6rem;
+      border-radius: 12px;
+      transition: all var(--transition);
+      &:hover { background: var(--bg-surface-2); color: var(--primary); }
     }
   }
 
@@ -134,75 +87,77 @@
     .info-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
       .info-item {
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
-        .label { font-size: 0.75rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
-        .value { font-size: 0.95rem; color: var(--text); font-weight: 600; }
+        gap: 0.4rem;
+        .label { font-size: 0.7rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+        .value { font-size: 1rem; color: var(--text-main); font-weight: 700; }
       }
     }
     
     .progress-bar-container {
-      height: 8px;
-      background: var(--bg-darker);
+      height: 10px;
+      background: var(--bg-surface-2);
       border-radius: 10px;
       overflow: hidden;
       .progress-bar { 
         height: 100%; 
-        background: linear-gradient(90deg, var(--primary-dark), var(--primary-light)); 
+        background: linear-gradient(90deg, var(--primary), var(--primary-dark)); 
         border-radius: 10px;
-        box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.2);
-        transition: width 1s ease-in-out;
+        box-shadow: 0 4px 8px hsla(var(--p-h), var(--p-s), var(--p-l), 0.2);
+        transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
       }
     }
   }
 
   .class-card-footer {
     display: flex;
-    gap: 0.75rem;
-    padding-top: 1rem;
+    gap: 1rem;
+    padding-top: 1.5rem;
     border-top: 1px solid var(--border-light);
     
     .action-btn {
       flex: 1;
-      padding: 0.65rem;
-      border-radius: 10px;
+      @extend %btn;
+      padding: 0.75rem;
       font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.2s;
       
-      &.edit { background: var(--bg-darker); color: var(--text); &:hover { border-color: var(--text-dim); } }
-      &.delete { background: rgba(239, 68, 68, 0.05); color: #ef4444; &:hover { background: #ef4444; color: white; } }
+      &.view { @extend %btn-primary; }
+      &.edit { @extend %btn-secondary; font-weight: 800; }
+      &.delete { 
+        background: rgba(244, 63, 94, 0.05); color: var(--danger); 
+        &:hover { background: var(--danger); color: white; transform: translateY(-2px); box-shadow: 0 8px 16px rgba(244, 63, 94, 0.2); }
+      }
     }
   }
 }
 
 /* 🦴 Empty State */
 .empty-state {
-  padding: 5rem 2rem;
+  @extend %card;
+  padding: 6rem 2rem;
   text-align: center;
-  background: white;
-  border-radius: 24px;
   border: 2px dashed var(--border);
+  background: var(--bg-surface);
   
   .empty-content {
-    max-width: 400px;
+    max-width: 440px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    gap: 2rem;
     
-    .empty-icon { color: var(--text-dim); opacity: 0.5; }
-    h3 { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--text); }
-    p { margin: 0; color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+    .empty-icon { color: var(--text-dim); opacity: 0.3; }
+    h3 { margin: 0; font-size: 1.75rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.05em; }
+    p { margin: 0; color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; font-weight: 600; }
   }
 }
 
 @media (max-width: 768px) {
-  .action-header { flex-direction: column; align-items: stretch; .search-box { width: 100% !important; } }
+  .action-header { flex-direction: column; align-items: stretch; padding: 1.5rem; }
 }
+
+
