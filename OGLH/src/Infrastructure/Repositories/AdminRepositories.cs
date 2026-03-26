@@ -32,6 +32,9 @@ namespace OGLH.Infrastructure.Repositories
         public async Task<Enrollment?> GetByStudentAndClassAsync(int studentId, int classId) =>
             await _context.Enrollments.FirstOrDefaultAsync(e => e.StudentId == studentId && e.ClassId == classId);
 
+        public async Task<IEnumerable<int>> GetClassesForStudentAsync(int studentId) =>
+            await _context.Enrollments.Where(e => e.StudentId == studentId).Select(e => e.ClassId).ToListAsync();
+
         public async Task AddAsync(Enrollment enrollment) => await _context.Enrollments.AddAsync(enrollment);
 
         public async Task SaveChangesAsync() => await _context.SaveChangesAsync();
@@ -167,6 +170,21 @@ namespace OGLH.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+        public async Task<IEnumerable<Assignment>> GetByStudentIdAsync(int studentId)
+        {
+            var enrollmentClassIds = await _context.Enrollments
+                .Where(e => e.StudentId == studentId)
+                .Select(e => e.ClassId)
+                .ToListAsync();
+
+            return await _context.Assignments
+                .Include(a => a.Lesson)
+                .Include(a => a.Class)
+                .Where(a => enrollmentClassIds.Contains(a.ClassId))
+                .OrderByDescending(a => a.AssignedAt)
+                .ToListAsync();
+        }
+
         public async Task<IEnumerable<AssignmentStatus>> GetStudentStatusesAsync(int assignmentId)
         {
             return await _context.AssignmentStatuses.Where(s => s.AssignmentId == assignmentId).ToListAsync();
@@ -180,6 +198,12 @@ namespace OGLH.Infrastructure.Repositories
         public async Task AddAsync(Assignment assignment)
         {
             await _context.Assignments.AddAsync(assignment);
+        }
+
+        public Task UpdateAsync(Assignment assignment)
+        {
+            _context.Assignments.Update(assignment);
+            return Task.CompletedTask;
         }
 
         public async Task AddAsync(AssignmentStatus status)
@@ -358,6 +382,17 @@ namespace OGLH.Infrastructure.Repositories
             }
         }
 
+        public async Task AddAsync(School school)
+        {
+            await _context.Schools.AddAsync(school);
+        }
+
+        public Task UpdateAsync(School school)
+        {
+            _context.Schools.Update(school);
+            return Task.CompletedTask;
+        }
+
         public async Task SaveChangesAsync()
         {
             await _context.SaveChangesAsync();
@@ -455,6 +490,55 @@ namespace OGLH.Infrastructure.Repositories
                     Score = l.Score
                 };
             }).ToList();
+        }
+
+        public async Task<IEnumerable<SchoolClassSummaryDto>> GetSchoolClassSummariesAsync(int schoolId)
+        {
+            var classes = await _context.Classes
+                .Include(c => c.Teacher)
+                .Include(c => c.Enrollments)
+                .Where(c => c.SchoolId == schoolId)
+                .ToListAsync();
+
+            var classIds = classes.Select(c => c.Id).ToList();
+            var leaderboards = await _context.Leaderboard
+                .Where(l => classIds.Contains(l.ClassId))
+                .ToListAsync();
+
+            var summaries = new List<SchoolClassSummaryDto>();
+
+            foreach (var cls in classes)
+            {
+                var studentsCount = cls.Enrollments?.Count ?? 0;
+                var clsLeaderboards = leaderboards.Where(l => l.ClassId == cls.Id).ToList();
+                
+                double avgScore = 0;
+                if (clsLeaderboards.Any())
+                {
+                    avgScore = clsLeaderboards.Average(l => l.Score);
+                }
+
+                // Simple grading curve mapping
+                string grade = "N/A";
+                string status = "average"; // "good" | "average" | "poor"
+
+                if (avgScore >= 85) { grade = "A"; status = "good"; }
+                else if (avgScore >= 70) { grade = "B"; status = "good"; }
+                else if (avgScore >= 50) { grade = "C"; status = "average"; }
+                else if (avgScore > 0) { grade = "D"; status = "poor"; }
+
+                summaries.Add(new SchoolClassSummaryDto
+                {
+                    Name = cls.Name,
+                    Teacher = cls.Teacher?.Username ?? "No Teacher",
+                    Students = studentsCount,
+                    Attendance = "95%", // Future impl: connect to a real attendance module
+                    Grade = grade,
+                    Status = status
+                });
+            }
+
+            return summaries;
         }
     }
 }

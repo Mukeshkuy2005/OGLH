@@ -1,1 +1,52 @@
-<p>leaderboard works!</p>
+<div class="leaderboard-premium-container">
+  <div class="leaderboard-header">
+    <div class="title-section">
+      <h3>🌍 Global Champions</h3>
+      <p>Master the levels and climb the ranks of your class!</p>
+    </div>
+    <div class="class-badge" *ngIf="classId > 0">CLASS #{{ classId }}</div>
+    <div class="class-badge" *ngIf="classId === 0">MY CLASS</div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-overlay" *ngIf="loading">
+    <div class="loader"></div>
+  </div>
+
+  <div class="leaderboard-content" *ngIf="!loading">
+    <!-- Top 3 Podium (Visual) -->
+    <div class="podium-section">
+      <div class="podium-item second" *ngIf="leaderboard[1]">
+        <div class="avatar-shield gray">🥈</div>
+        <span class="name">{{ leaderboard[1].username }}</span>
+        <span class="score">{{ leaderboard[1].score }} XP</span>
+      </div>
+      <div class="podium-item first" *ngIf="leaderboard[0]">
+        <div class="avatar-shield gold">🥇</div>
+        <span class="name">{{ leaderboard[0].username }}</span>
+        <span class="score">{{ leaderboard[0].score }} XP</span>
+      </div>
+      <div class="podium-item third" *ngIf="leaderboard[2]">
+        <div class="avatar-shield bronze">🥉</div>
+        <span class="name">{{ leaderboard[2].username }}</span>
+        <span class="score">{{ leaderboard[2].score }} XP</span>
+      </div>
+    </div>
+
+    <!-- Rest of the leaderboard -->
+    <div class="list-section">
+      <div class="leader-row" *ngFor="let player of leaderboard.slice(3); let i = index">
+        <span class="rank">#{{ i + 4 }}</span>
+        <div class="user-meta">
+          <div class="user-initials">{{ player.username.charAt(0) }}</div>
+          <span class="username">{{ player.username }}</span>
+        </div>
+        <span class="score">{{ player.score }}</span>
+      </div>
+      
+      <div class="empty-state" *ngIf="leaderboard.length === 0">
+        <p>No legends recorded yet. Start a level!</p>
+      </div>
+    </div>
+  </div>
+</div>

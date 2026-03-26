@@ -1,107 +1,175 @@
-<div class="user-management-page">
-  <h2>User Management</h2>
-
-  <p *ngIf="errorSignal()" class="error-msg">{{ errorSignal() }}</p>
-  <p *ngIf="loadingSignal()" class="loading-msg">Loading users...</p>
-
-  <div class="top-bar">
-  <input [ngModel]="search()" (ngModelChange)="search.set($event); onSearchChange($event)" placeholder="Search user..." />
-  <select [ngModel]="roleFilter()" (ngModelChange)="roleFilter.set($event); onRoleChange($event)">
-    <option>All Roles</option>
-    <option>Teacher</option>
-    <option>Student</option>
-    <option>Admin</option>
-  </select>
-</div>
-
-<!-- 🆕 Add User Form -->
-
-<div class="top-bar">
-  <input [(ngModel)]="newUser.name" placeholder="Enter name..." />
-
-  <select [(ngModel)]="newUser.role">
-    <option value="Student">Student</option>
-    <option value="Teacher">Teacher</option>
-    
-  </select>
-
-  <!-- 🧠 If student, show single class input -->
-  <input
-    *ngIf="newUser.role === 'Student'"
-    [(ngModel)]="newUser.class"
-    placeholder="Class (e.g., 5A)"
-  />
-
-  <!-- 🧠 If teacher, show multiple class input -->
-  <input
-    *ngIf="newUser.role === 'Teacher'"
-    [(ngModel)]="newUser.classesString"
-    placeholder="Classes (e.g., 1A, 2B, 3C)"
-  />
-
-  <button class="add-btn" (click)="addUser()">Add user (read-only: contact admin)</button>
-</div>
-
-
-  <!-- Stats Cards -->
-  <div class="stats">
-    <div class="stat-card">
-      <p>Teachers</p>
-      <h3>{{ stats().teachers }}</h3>
+<div class="user-management-container">
+  <!-- 🔍 Top Actions & Filters -->
+  <header class="action-header">
+    <div class="search-and-filter">
+      <div class="search-input">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input [ngModel]="search()" (ngModelChange)="search.set($event); onSearchChange($event)" placeholder="Filter by name..." />
+      </div>
+      <select class="filter-select" [ngModel]="roleFilter()" (ngModelChange)="roleFilter.set($event); onRoleChange($event)">
+        <option value="All Roles">All Roles</option>
+        <option value="Teacher">Teachers</option>
+        <option value="Student">Students</option>
+        <option value="Admin">Administrators</option>
+      </select>
     </div>
-    <div class="stat-card">
-      <p>Students</p>
-      <h3>{{ stats().students }}</h3>
+    <div class="header-actions">
+      <div class="stats-pills">
+        <span class="pill"><strong>{{ stats().total }}</strong> Total</span>
+        <span class="pill teacher"><strong>{{ stats().teachers }}</strong> Teachers</span>
+        <span class="pill student"><strong>{{ stats().students }}</strong> Students</span>
+      </div>
+      <button class="btn btn-primary" (click)="showAddForm = !showAddForm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        {{ showAddForm ? 'Close Form' : 'Add New User' }}
+      </button>
     </div>
-    <div class="stat-card">
-      <p>Total Users</p>
-      <h3>{{ stats().total }}</h3>
+  </header>
+
+  <!-- ➕ Inline Add User Form (Collapsible) -->
+  <div class="add-user-card card" *ngIf="showAddForm">
+    <div class="card-header">
+      <h4>Create New User Account</h4>
     </div>
-  </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Username / ID</label>
+        <input [(ngModel)]="newUser.username" placeholder="e.g. johndoe123" />
+      </div>
+      <div class="form-group">
+        <label>Gmail / Email <span style="font-weight:400;color:var(--text-dim)">(optional)</span></label>
+        <input type="email" [(ngModel)]="newUser.email" placeholder="student@gmail.com" />
+      </div>
+      <div class="form-group">
+        <label>Account Password</label>
+        <input type="password" [(ngModel)]="newUser.password" placeholder="••••••••" />
+      </div>
+      <div class="form-group">
+        <label>Account Role</label>
+        <select [(ngModel)]="newUser.role">
+          <option value="Student">Student</option>
+          <option value="Teacher">Teacher</option>
+        </select>
+      </div>
 
-  <!-- User Table -->
-  <div class="table-section">
-    <h3>User List</h3>
+      <div class="form-group" *ngIf="classesSignal().length > 0; else noClassesHint">
+        <label>{{ newUser.role === 'Student' ? 'Enroll in Class' : 'Assign to Primary Class' }}</label>
+        <select [(ngModel)]="newUser.classId">
+          <option [ngValue]="null">-- Select an established class --</option>
+          <option *ngFor="let c of classesSignal()" [ngValue]="c.classId">
+            {{ c.name }} (Grade {{ c.grade }} - {{ c.subject }})
+          </option>
+        </select>
+      </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Role</th>
-          <th>Class</th>
-          <th style="width:120px">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let u of pagedUsers()">
-          <td>
-            <span class="avatar" [ngClass]="{'teacher': u.role==='Teacher','student': u.role==='Student'}"></span>
-            {{ u.name }}
-          </td>
-          <td><span class="badge" [ngClass]="{'teacher': u.role==='Teacher','student': u.role==='Student'}">{{ u.role }}</span></td>
-          <td>{{ u.class || '-' }}</td>
-          <td>
-            <button class="icon-btn" title="Edit" (click)="editUser(u)"><i class="ri-edit-2-line"></i></button>
-            <button class="icon-btn" title="Delete" (click)="deleteUser(u.id)"><i class="ri-delete-bin-6-line"></i></button>
-          </td>
-        </tr>
+      <ng-template #noClassesHint>
+        <div class="form-group warning-pills">
+           <label>Institution Workflow</label>
+           <div class="warning-box">
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+             <span>No classes established. <strong>Manage Classes</strong> first to enable assignments.</span>
+             <a routerLink="/admin/school/classes" class="mini-link">Go to Classes</a>
+           </div>
+        </div>
+      </ng-template>
 
-        <tr *ngIf="filteredUsers().length === 0">
-          <td colspan="4" class="empty">No users found.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <!-- Pagination -->
-    <div class="pagination">
-      <button (click)="prevPage()" [disabled]="page()===1">Previous</button>
-
-      <button *ngFor="let n of pageNumbers()"
-              class="page-btn"
-              [class.active]="page()=== n"
-              (click)="goToPage(n)">{{ n }}</button>
-
-      <button (click)="nextPage()" [disabled]="page()=== totalPages()">Next</button>
+      <div class="form-actions full">
+        <button class="btn btn-primary" (click)="addUser()">Create Account</button>
+        <small class="hint">Note: Users will be instantly registered under your institution identity.</small>
+      </div>
     </div>
   </div>
+
+  <!-- 📋 Responsive Table -->
+  <div class="table-card card">
+    <div class="error-banner" *ngIf="errorSignal()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      {{ errorSignal() }}
+    </div>
+
+    <div class="table-responsive">
+      <table *ngIf="!loadingSignal(); else tableSkeleton">
+        <thead>
+          <tr>
+            <th>USER IDENTITY</th>
+            <th>GMAIL / EMAIL</th>
+            <th>ACCOUNT ROLE</th>
+            <th>ASSIGNED CLASS</th>
+            <th class="actions-col">ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of pagedUsers()">
+            <td>
+              <div class="user-cell">
+                <div class="user-avatar" [ngClass]="u.role.toLowerCase()">{{ u.name ? u.name.charAt(0) : 'U' }}</div>
+                <div class="user-meta">
+                  <span class="user-name">{{ u.name }}</span>
+                  <span class="user-id">#USR-{{ u.id }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="email-text" *ngIf="u.email">{{ u.email }}</span>
+              <span class="text-muted" *ngIf="!u.email">—</span>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="u.role.toLowerCase()">{{ u.role }}</span>
+            </td>
+            <td>
+              <span class="class-text" *ngIf="u.class">{{ u.class }}</span>
+              <span class="text-muted" *ngIf="!u.class">N/A</span>
+            </td>
+            <td class="actions-col">
+              <div class="btn-group">
+                <button class="icon-btn-modern edit" title="Edit Profile" aria-label="Edit User Profile" (click)="editUser(u)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22h6s2 0 2-2V7l-5-5-10 10v10c0 2 2 2 2 2Z"/><path d="m14 2 5 5"/></svg>
+                </button>
+                <button class="icon-btn-modern delete" title="Deactivate Account" aria-label="Deactivate User Account" (click)="deleteUser(u.id)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="filteredUsers().length === 0">
+            <td colspan="5" class="empty-state">
+              <div class="empty-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+                <p>No active users match your current criteria.</p>
+                <button class="btn btn-secondary small" (click)="search.set(''); roleFilter.set('All Roles')">Clear Filters</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Modern Pagination -->
+    <footer class="pagination-footer" *ngIf="totalPages() > 1">
+      <div class="page-info">
+        Showing <strong>{{ startIndex() }}</strong> to <strong>{{ endIndex() }}</strong> of <strong>{{ filteredUsers().length }}</strong> users
+      </div>
+      <div class="page-actions">
+        <button class="page-nav-btn" aria-label="Previous Page" (click)="prevPage()" [disabled]="page() === 1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="page-numbers">
+          <button *ngFor="let n of pageNumbers()" 
+                  class="page-num" 
+                  [class.active]="page() === n"
+                  (click)="goToPage(n)">{{ n }}</button>
+        </div>
+        <button class="page-nav-btn" aria-label="Next Page" (click)="nextPage()" [disabled]="page() === totalPages()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
 </div>
+
+<ng-template #tableSkeleton>
+  <div class="table-skeleton">
+    <div class="skeleton-header"></div>
+    <div class="skeleton-row" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+  </div>
+</ng-template>

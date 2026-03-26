@@ -20,6 +20,9 @@ import { PerformanceChartComponent } from './analytics-reports/performance-chart
 // --- Settings ---
 import { SettingsComponent } from './settings/settings.component';
 
+// --- Profile ---
+import { ProfileComponent } from './profile/profile.component';
+
 export const SCHOOL_ROUTES: Routes = [
   {
     path: '',
@@ -27,6 +30,9 @@ export const SCHOOL_ROUTES: Routes = [
     children: [
       // 🧭 Dashboard
       { path: 'dashboard', component: DashboardComponent },
+
+      // 👤 Profile
+      { path: 'profile', component: ProfileComponent },
 
       // 👥 User Management
       { path: 'user-management', component: UserManagementComponent },

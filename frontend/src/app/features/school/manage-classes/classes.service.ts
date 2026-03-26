@@ -15,7 +15,15 @@ export class ClassesService {
     return this.http.get<any[]>(this.apiUrl);
   }
 
-  addClass(data: { name: string; grade: number; subject: string; teacherId: number; schoolId: number }): Observable<any> {
+  addClass(data: { 
+    name: string; 
+    grade: number; 
+    subject: string; 
+    section?: string; 
+    description?: string; 
+    teacherId: number; 
+    schoolId: number 
+  }): Observable<any> {
     return this.http.post(this.apiUrl, data);
   }
 

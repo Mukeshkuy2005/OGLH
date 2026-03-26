@@ -1,0 +1,13 @@
+<div class="game-wrapper">
+    <div *ngIf="loading" class="overlay">
+        <div class="loader"></div>
+        <p>AI is generating your educational mission...</p>
+    </div>
+
+    <div *ngIf="error" class="error-msg">
+        {{ error }}
+        <button (click)="loadGameConfig()" class="retry-btn">Retry</button>
+    </div>
+
+    <div id="game-container" [hidden]="loading || error"></div>
+</div>

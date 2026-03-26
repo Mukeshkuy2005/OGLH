@@ -37,16 +37,63 @@ namespace OGLH.WebAPI.Controllers
         {
             var teacherId = this.GetCurrentUserIdOrThrow();
             var assignments = await _assignmentRepository.GetByTeacherIdAsync(teacherId);
-            var response = assignments.Select(a => new
+
+            var responseList = new List<object>();
+
+            foreach(var a in assignments)
             {
-                assignmentId = a.Id,
-                lessonId = a.LessonId,
-                lessonTitle = a.Lesson?.Title ?? "—",
-                classId = a.ClassId,
-                className = a.Class?.Name ?? "—",
-                assignedAt = a.AssignedAt
-            });
-            return Ok(response);
+                var statuses = await _assignmentRepository.GetStudentStatusesAsync(a.Id);
+                var totalEnrolled = a.Class?.Enrollments?.Count ?? 0;
+                var completedCount = statuses.Count(s => s.Status == "Completed");
+
+                string assignmentStatus = "Active";
+                if (completedCount > 0 && completedCount < totalEnrolled)
+                    assignmentStatus = "Collecting";
+                else if (totalEnrolled > 0 && completedCount >= totalEnrolled)
+                    assignmentStatus = "Needs Review";
+                
+                responseList.Add(new
+                {
+                    assignmentId = a.Id,
+                    lessonId = a.LessonId,
+                    lessonTitle = a.Lesson?.Title ?? "—",
+                    classId = a.ClassId,
+                    className = a.Class?.Name ?? "—",
+                    assignedAt = a.AssignedAt,
+                    hasGame = !string.IsNullOrEmpty(a.GameConfig),
+                    status = assignmentStatus
+                });
+            }
+
+            return Ok(responseList);
+        }
+
+        [HttpGet("student")]
+        [Authorize(Roles = "Student")]
+        public async Task<IActionResult> GetStudentAssignments()
+        {
+            var studentId = this.GetCurrentUserIdOrThrow();
+            var assignments = await _assignmentRepository.GetByStudentIdAsync(studentId);
+            
+            var responses = new List<object>();
+            foreach (var a in assignments)
+            {
+                var status = await _assignmentRepository.GetStatusAsync(a.Id, studentId);
+                responses.Add(new
+                {
+                    assignmentId = a.Id,
+                    lessonId = a.LessonId,
+                    lessonTitle = a.Lesson?.Title ?? "—",
+                    classId = a.ClassId,
+                    className = a.Class?.Name ?? "—",
+                    assignedAt = a.AssignedAt,
+                    hasGame = !string.IsNullOrEmpty(a.GameConfig),
+                    isCompleted = status?.Status == "Completed",
+                    score = status?.Score
+                });
+            }
+
+            return Ok(responses);
         }
 
         [HttpPost("assign/{lessonId}")]

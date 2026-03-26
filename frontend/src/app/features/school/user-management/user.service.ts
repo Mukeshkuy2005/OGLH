@@ -18,6 +18,7 @@ export class UserService {
         const users: User[] = (list ?? []).map((u: SchoolUser) => ({
           id: u.id,
           name: u.name,
+          email: u.email,
           role: this.mapRole(u.role),
           class: undefined
         }));
@@ -50,8 +51,28 @@ export class UserService {
     };
   }
 
-  addUser(_user: User): void {
-    alert('Adding users is not available yet. Contact platform admin.');
+  addUser(userData: any, callback?: () => void): void {
+    this.loading.set(true);
+    this.error.set(null);
+    this.schoolsService.addUser(userData).subscribe({
+      next: (user) => {
+        const current = this.usersSignal();
+        const mapped: User = {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          role: this.mapRole(user.role),
+          class: undefined
+        };
+        this.usersSignal.set([mapped, ...current]);
+        this.loading.set(false);
+        if (callback) callback();
+      },
+      error: (err: any) => {
+        this.error.set(err?.error?.message || 'Failed to create user account');
+        this.loading.set(false);
+      }
+    });
   }
 
   updateUser(_updated: User): void {

@@ -5,6 +5,12 @@ public class School
     public int Id { get; set; }
     public string Name { get; set; } = null!;
     public string Location { get; set; } = null!;
+    public string? Description { get; set; }
+    public string? ContactPerson { get; set; }
+    public string? Website { get; set; }
+    public string? Phone { get; set; }
+    public string? OfficialEmail { get; set; }
+    public DateTime? EstablishedDate { get; set; }
     public DateTime CreatedAt { get; set; }
 
     public ICollection<Class>? Classes { get; set; }

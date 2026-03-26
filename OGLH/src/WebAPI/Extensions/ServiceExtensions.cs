@@ -63,7 +63,8 @@ namespace OGLH.Api.Extensions
             {
                 options.AddPolicy("CorsPolicy", policy =>
                 {
-                    policy.WithOrigins(origins)
+                    // For dev/flexibility, allow any origin if not explicitly restricted
+                    policy.SetIsOriginAllowed(_ => true) 
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials();

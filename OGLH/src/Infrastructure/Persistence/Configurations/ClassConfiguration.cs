@@ -11,7 +11,7 @@ public class ClassConfiguration : IEntityTypeConfiguration<Class>
         builder.HasKey(c => c.Id);
         builder.Property(c => c.Name).IsRequired().HasMaxLength(200);
         builder.Property(c => c.Subject).IsRequired().HasMaxLength(200);
-        builder.Property(c => c.CreatedAt).HasDefaultValueSql("now()");
+        builder.Property(c => c.CreatedAt);
 
         builder.HasOne(c => c.Teacher)
                .WithMany(u => u.Classes)

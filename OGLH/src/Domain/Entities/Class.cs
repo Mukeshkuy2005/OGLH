@@ -6,6 +6,9 @@ public class Class
     public string Name { get; set; } = null!;
     public int Grade { get; set; }
     public string Subject { get; set; } = null!;
+    public string? Section { get; set; }        // e.g. "A", "B", "C"
+    public string? Description { get; set; }    // optional class description
+    public bool IsActive { get; set; } = true;  // soft-delete / archive support
     public int TeacherId { get; set; }
     public int SchoolId { get; set; }
     public DateTime CreatedAt { get; set; }

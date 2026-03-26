@@ -32,4 +32,18 @@ export class GamificationService {
       catchError(() => of(MOCK_LEADERBOARD))
     );
   }
+
+  getMyClassLeaderboard(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.base}/leaderboard/my-class`).pipe(
+      catchError(() => of(MOCK_LEADERBOARD))
+    );
+  }
+
+  generateGame(assignmentId: number): Observable<any> {
+    return this.http.post<any>(`${this.base}/generate-game/${assignmentId}`, {});
+  }
+
+  submitScore(assignmentId: number, score: number): Observable<any> {
+    return this.http.post<any>(`${this.base}/submit-score/${assignmentId}`, score);
+  }
 }

@@ -1,95 +1,78 @@
-<!-- Navbar -->
-<nav class="navbar">
-  <div class="logo">OGLH</div>
-  <ul class="nav-links">
-    <li><a routerLink="/student/dashboard">Dashboard</a></li>
-    <li><a routerLink="/student/lessons-assignments">My Classes</a></li>
-    <li><a routerLink="/student/assignments">Assignments</a></li>
-    <li class="active"><a routerLink="/student/quiz">Quiz</a></li>
-    <li><a routerLink="/student/progress-badges">Progress</a></li>
-  </ul>
+<div class="quiz-stage-container">
+  <!-- 📈 Progress Stepper -->
+  <header class="quiz-header">
+    <div class="stepper-box">
+      <span class="step-label">QUESTION {{ currentQuestionIndex + 1 }} OF {{ total }}</span>
+      <div class="stepper-bar">
+        <div class="stepper-progress" [style.width.%]="((currentQuestionIndex + 1) / (total || 1)) * 100"></div>
+      </div>
+    </div>
+    <div class="timer-badge" [class.urgent]="timerDisplay.startsWith('00:')">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      {{ timerDisplay }}
+    </div>
+  </header>
 
-  <div class="user-section">
-    <div class="user-circle">R</div>
-    <span>Rohan<br><small>Student</small></span>
-    <button class="logout-btn" (click)="logout()">Logout</button>
-  </div>
-</nav>
+  <main class="quiz-card-premium card">
+    <div class="question-container">
+      <div class="question-icon">🤔</div>
+      <h2>{{ currentQuestion.text }}</h2>
+    </div>
 
-<!-- Quiz Section -->
-<main class="quiz-container">
-  <div class="quiz-card">
-    <h2>🧠 Quiz – {{ quizTitle }}</h2>
-    <p class="question">🌻 {{ currentQuestion.text }}</p>
-
-    <form>
-      <label
-        class="option"
-        *ngFor="let opt of currentQuestion.options; let i = index"
-      >
-        <input
-          type="radio"
-          name="question"
-          [value]="i"
-          [ngModel]="selectedOptionIndex"
-          (ngModelChange)="selectedOptionIndex = $event"
-        />
-        {{ opt }}
+    <div class="options-grid">
+      <label *ngFor="let opt of currentQuestion.options; let i = index" 
+             class="option-card" 
+             [class.selected]="selectedOptionIndex === i">
+        <input type="radio" name="quiz-options" [value]="i" 
+               [ngModel]="selectedOptionIndex" 
+               (ngModelChange)="selectedOptionIndex = $event" />
+        <span class="option-index">{{ String.fromCharCode(65 + i) }}</span>
+        <span class="option-text">{{ opt }}</span>
+        <div class="selection-indicator">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
       </label>
-
-      <button
-        type="button"
-        id="nextBtn"
-        class="next-btn"
-        (click)="nextQuestion()"
-      >
-        ▶ Next Question
-      </button>
-    </form>
-
-    <div class="quiz-info">
-      <span>⭐ Score: {{ score }} / {{ total }}</span>
-      <span>🔁 Attempts: {{ attempts }}</span>
-      <span>⏰ Time Left: {{ timerDisplay }}</span>
-      <span>⚙️ Difficulty: <b>{{ difficulty }}</b></span>
     </div>
 
-    <div class="info-section">
-      <div class="info-box">
-        <h4>📶 Offline Mode Enabled ✅</h4>
-        <p>
-          Your answers are stored locally in
-          <code>OfflineEvents</code>. They’ll sync automatically when online.
-        </p>
+    <div class="quiz-footer">
+      <div class="meta-stats">
+        <div class="stat-item">
+          <span class="label">CURRENT SCORE</span>
+          <span class="value">{{ score }} / {{ total }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">LEVEL</span>
+          <span class="value badge amber">{{ difficulty }}</span>
+        </div>
       </div>
-      <div class="info-box">
-        <h4>🧩 Adaptive Difficulty (Future)</h4>
-        <p>
-          ML.NET model analyzes past quiz results to adjust difficulty
-          dynamically.
-        </p>
+      
+      <div class="action-buttons">
+        <button class="btn btn-secondary" (click)="retryQuiz()">Reset</button>
+        <button *ngIf="currentQuestionIndex < total - 1" 
+                class="btn btn-primary" 
+                (click)="nextQuestion()"
+                [disabled]="selectedOptionIndex === null">
+          Next Question 
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button *ngIf="currentQuestionIndex === total - 1" 
+                class="btn btn-success" 
+                (click)="submitQuiz()"
+                [disabled]="selectedOptionIndex === null">
+          🎯 Submit Final Answer
+        </button>
       </div>
     </div>
+  </main>
 
-    <div class="button-group">
-      <button id="submitQuiz" class="submit-btn" (click)="submitQuiz()">
-        🎯 SUBMIT QUIZ
-      </button>
-      <button id="retryQuiz" class="retry-btn" (click)="retryQuiz()">
-        🔁 RETRY QUIZ
-      </button>
+  <!-- 📶 Sync Status & Tips -->
+  <aside class="quiz-sidebar-info">
+    <div class="card sync-status-card">
+      <div class="status-indicator online">
+        <div class="ping-dot"></div>
+        <span>Offline Ready: Your progress is safe!</span>
+      </div>
+      <p>Results will sync to the cloud as soon as you connect.</p>
     </div>
-  </div>
-</main>
-
-<!-- Footer -->
-<footer>
-  <p>
-    © 2025 OGLH Learning Platform | Version 1.0.0 |
-    <a href="#">Privacy Policy</a> | <a href="#">Terms</a>
-  </p>
-  <p>
-    Contact:
-    <a href="mailto:support&#64;oglh.in">support&#64;oglh.in</a>
-  </p>
-</footer>
+  </aside>
+</div>

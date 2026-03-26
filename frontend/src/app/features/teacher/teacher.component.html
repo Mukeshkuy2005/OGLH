@@ -1,11 +1,82 @@
-<div class="teacher-layout">
-  <nav class="teacher-nav">
-    <a routerLink="/teacher/dashboard" routerLinkActive="active">Dashboard</a>
-    <a routerLink="/teacher/classes" routerLinkActive="active">Classes</a>
-    <a routerLink="/teacher/assignments" routerLinkActive="active">Assignments</a>
-    <a routerLink="/teacher/lessons" routerLinkActive="active">Lessons</a>
-  </nav>
-  <main class="teacher-content">
-    <router-outlet></router-outlet>
+<div class="teacher-app-layout" [class.sidebar-collapsed]="isCollapsed">
+  <!-- 📚 Teacher Sidebar: Professional & Organized -->
+  <aside class="teacher-sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-symbol">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="brand-graduation"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+      </div>
+      <span class="brand-name">OGLH Teacher</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <span class="nav-label">OVERVIEW</span>
+        <a routerLink="/teacher/dashboard" routerLinkActive="active" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="nav-link-text">Dashboard</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-label">MANAGEMENT</span>
+        <a routerLink="/teacher/classes" routerLinkActive="active" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-link-text">My Classes</span>
+        </a>
+        <a routerLink="/teacher/lessons" routerLinkActive="active" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+          <span class="nav-link-text">Lesson Planner</span>
+        </a>
+        <a routerLink="/teacher/assignments" routerLinkActive="active" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+          <span class="nav-link-text">Assignments</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-label">INSIGHTS</span>
+        <a routerLink="/teacher/classes" routerLinkActive="active" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span class="nav-link-text">Performance Tracker</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn-premium" routerLink="/login">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span *ngIf="!isCollapsed">Sign Out</span>
+      </button>
+      <button class="toggle-btn" (click)="isCollapsed = !isCollapsed">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 🏙️ Main Workspace -->
+  <main class="teacher-main">
+    <header class="app-header">
+      <div class="header-left">
+        <h2 class="page-title">{{ currentPageTitle }}</h2>
+      </div>
+      <div class="header-right">
+        <div class="sync-status">
+          <div class="status-indicator online"></div>
+          <span>Systems Online</span>
+        </div>
+        
+        <div class="user-profile" routerLink="/teacher/settings">
+          <div class="user-avatar-premium teacher">{{ teacherInitial }}</div>
+          <div class="user-info">
+            <span class="user-name">{{ teacherName }}</span>
+            <span class="user-role">Educator Profile</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-scroll">
+      <router-outlet></router-outlet>
+    </div>
   </main>
 </div>

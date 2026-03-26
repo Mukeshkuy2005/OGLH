@@ -27,9 +27,19 @@ export const TEACHER_ROUTES: Routes = [
           import('./lessons/lessons.component').then(m => m.LessonsComponent)
       },
       {
-        path: 'progress/:classId',
+        path: 'class-progress',
         loadComponent: () =>
           import('./class-progress/class-progress.component').then(m => m.ClassProgressComponent)
+      },
+      {
+        path: 'class-progress/:classId',
+        loadComponent: () =>
+          import('./class-progress/class-progress.component').then(m => m.ClassProgressComponent)
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('../school/settings/settings.component').then(m => m.SettingsComponent)
       },
       {
         path: '',

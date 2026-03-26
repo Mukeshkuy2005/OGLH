@@ -7,5 +7,6 @@ namespace OGLH.Application.DTOs
         public string Password { get; set; } = null!;
         public string Role { get; set; } = null!; // Student | Teacher | School
         public int? SchoolId { get; set; }
+        public string? SchoolName { get; set; }
     }
 }

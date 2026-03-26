@@ -1,34 +1,85 @@
 <div class="form-page">
   <h2>Add Class</h2>
-  <p class="text-muted">Create a new class and assign a teacher.</p>
+  <p class="text-muted">Create a new class, assign a section, subject, and teacher.</p>
 
   <form (ngSubmit)="submit()" class="class-form">
     <p *ngIf="error" class="error-msg">{{ error }}</p>
 
-    <label>Class Name</label>
-    <input type="text" [(ngModel)]="classData.name" name="name" placeholder="e.g. 5A" required />
+    <!-- Row 1: Class Name + Grade + Section -->
+    <div class="field-row">
+      <div class="field">
+        <label>Class Name <span class="req">*</span></label>
+        <input type="text" [(ngModel)]="classData.name" name="name"
+               placeholder="e.g. Class 10" required />
+      </div>
+      <div class="field field-sm">
+        <label>Grade <span class="req">*</span></label>
+        <input type="number" [(ngModel)]="classData.grade" name="grade" min="1" max="12" />
+      </div>
+      <div class="field field-sm">
+        <label>Section</label>
+        <select [(ngModel)]="classData.section" name="section">
+          <option value="">— None —</option>
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+          <option value="D">D</option>
+          <option value="E">E</option>
+        </select>
+      </div>
+    </div>
 
-    <label>Grade</label>
-    <input type="number" [(ngModel)]="classData.grade" name="grade" min="1" max="12" />
+    <!-- Row 2: Subject + School -->
+    <div class="field-row">
+      <div class="field">
+        <label>Subject</label>
+        <input type="text" [(ngModel)]="classData.subject" name="subject"
+               placeholder="e.g. Mathematics" />
+      </div>
+      <div class="field">
+        <label>School <span class="req">*</span></label>
+        <select [(ngModel)]="classData.schoolId" name="schoolId" required>
+          <option [value]="0">Select school</option>
+          <option *ngFor="let s of schools" [value]="s.id">{{ s.name }}</option>
+        </select>
+      </div>
+    </div>
 
-    <label>Subject</label>
-    <input type="text" [(ngModel)]="classData.subject" name="subject" placeholder="e.g. Math" />
+    <!-- Row 3: Teacher -->
+    <div class="field-row">
+      <div class="field">
+        <label>Teacher <span class="req">*</span></label>
+        <select [(ngModel)]="classData.teacherId" name="teacherId" required>
+          <option [value]="0">Select teacher</option>
+          <option *ngFor="let t of teachers" [value]="t.id">{{ t.name }} ({{ t.email }})</option>
+        </select>
+      </div>
+    </div>
 
-    <label>School</label>
-    <select [(ngModel)]="classData.schoolId" name="schoolId" required>
-      <option [value]="0">Select school</option>
-      <option *ngFor="let s of schools" [value]="s.id">{{ s.name }}</option>
-    </select>
+    <!-- Row 4: Description -->
+    <div class="field-row">
+      <div class="field">
+        <label>Description <span class="optional">(optional)</span></label>
+        <textarea [(ngModel)]="classData.description" name="description" rows="3"
+                  placeholder="Brief description of this class..."></textarea>
+      </div>
+    </div>
 
-    <label>Teacher</label>
-    <select [(ngModel)]="classData.teacherId" name="teacherId" required>
-      <option [value]="0">Select teacher</option>
-      <option *ngFor="let t of teachers" [value]="t.id">{{ t.name }} ({{ t.email }})</option>
-    </select>
+    <!-- Preview badge -->
+    <div class="class-preview" *ngIf="classData.name">
+      <span class="preview-label">Preview:</span>
+      <span class="preview-name">
+        {{ classData.name }}{{ classData.section ? '-' + classData.section : '' }}
+        <span *ngIf="classData.subject"> · {{ classData.subject }}</span>
+        <span *ngIf="classData.grade"> · Grade {{ classData.grade }}</span>
+      </span>
+    </div>
 
     <div class="actions">
-      <button type="button" (click)="cancel()">Cancel</button>
-      <button type="submit" [disabled]="loading">{{ loading ? 'Creating...' : 'Create Class' }}</button>
+      <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+      <button type="submit" class="btn-submit" [disabled]="loading">
+        {{ loading ? 'Creating...' : 'Create Class' }}
+      </button>
     </div>
   </form>
 </div>

@@ -40,9 +40,11 @@ namespace OGLH.Application.Interfaces
     {
         Task<Assignment?> GetByIdAsync(int id);
         Task<IEnumerable<Assignment>> GetByTeacherIdAsync(int teacherId);
+        Task<IEnumerable<Assignment>> GetByStudentIdAsync(int studentId);
         Task<IEnumerable<AssignmentStatus>> GetStudentStatusesAsync(int assignmentId);
         Task<AssignmentStatus?> GetStatusAsync(int assignmentId, int studentId);
         Task AddAsync(Assignment assignment);
+        Task UpdateAsync(Assignment assignment);
         Task AddAsync(AssignmentStatus status);
         Task SaveChangesAsync();
     }
@@ -84,6 +86,8 @@ namespace OGLH.Application.Interfaces
         Task<IEnumerable<School.Subscription>> GetAllSubscriptionsAsync();
         Task UpsertSubscriptionAsync(School.Subscription subscription);
         Task<IEnumerable<School>> GetAllAsync();
+        Task AddAsync(School school);
+        Task UpdateAsync(School school);
         Task SaveChangesAsync();
     }
 
@@ -99,6 +103,7 @@ namespace OGLH.Application.Interfaces
         Task<DashboardSummary> GetSummaryAsync();
         Task<SchoolDashboardStats> GetSchoolStatsAsync(int schoolId);
         Task<IEnumerable<SchoolTopStudentDto>> GetSchoolTopStudentsAsync(int schoolId, int limit = 10);
+        Task<IEnumerable<SchoolClassSummaryDto>> GetSchoolClassSummariesAsync(int schoolId);
     }
 
     public class SchoolDashboardStats
@@ -117,6 +122,16 @@ namespace OGLH.Application.Interfaces
         public int Score { get; set; }
     }
 
+    public class SchoolClassSummaryDto
+    {
+        public string Name { get; set; } = null!;
+        public string Teacher { get; set; } = null!;
+        public int Students { get; set; }
+        public string Attendance { get; set; } = null!;
+        public string Grade { get; set; } = null!;
+        public string Status { get; set; } = null!;
+    }
+
     public interface IClassJoinCodeRepository
     {
         Task<ClassJoinCode?> GetByCodeAsync(string code);
@@ -128,6 +143,7 @@ namespace OGLH.Application.Interfaces
     public interface IEnrollmentRepository
     {
         Task<Enrollment?> GetByStudentAndClassAsync(int studentId, int classId);
+        Task<IEnumerable<int>> GetClassesForStudentAsync(int studentId);
         Task AddAsync(Enrollment enrollment);
         Task SaveChangesAsync();
     }

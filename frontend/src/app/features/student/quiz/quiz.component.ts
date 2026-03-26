@@ -19,6 +19,7 @@ interface QuizQuestion {
   styleUrls: ['./quiz.component.scss']
 })
 export class QuizComponent implements OnInit, OnDestroy {
+  String = String;
   quizTitle = 'Solar Energy';
   currentQuestionIndex = 0;
   selectedOptionIndex = -1;

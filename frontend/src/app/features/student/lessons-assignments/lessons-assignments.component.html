@@ -1,95 +1,84 @@
-<!-- Navbar -->
-<nav class="navbar">
-  <div class="logo    ">
-    <div class="dot"></div>
-    <span>OGLH</span>
-  </div>          
-  <ul class="nav-links">
-    <li><a routerLink="/student/dashboard"  routerLinkActive="active">Dashboard</a></li>
-    <li><a routerLink="/student/my-downloads"  routerLinkActive="active">My Downloads</a></li>
-    <li><a class="active" routerLink="/student/assignments"  routerLinkActive="active">Assignments</a></li>
-    <li><a routerLink="/student/quiz"  routerLinkActive="active">Quiz</a></li>
-    <li><a routerLink="/student/progress-badges"  routerLinkActive="active">Progress</a></li>
-  </ul>
-  <div class="user-profile">
-    <div class="user-circle">{{ user.name[0] }}</div>
-    <div class="user-info">
-      <p>{{ user.name }}</p>
-      <span>{{ user.role }}</span>
-    </div>
-    <button class="logout-btn" (click)="logout()">Logout</button>
+<div class="lesson-stage-container">
+  
+  <div *ngIf="loading" class="loading-state">
+    <p>Loading your assignments...</p>
   </div>
-</nav>
-
-<!-- Main Container -->
-<section class="main-container">
-  <div class="lesson-banner">
-    <p>Solar Panels under Sunlight</p>
+  
+  <div *ngIf="!loading && assignments.length === 0" class="empty-state">
+    <h2>All Caught Up! 🎉</h2>
+    <p>You have no pending assignments. Great job!</p>
   </div>
 
-  <div class="lesson-content">
-    <h2>Solar Energy</h2>
-
-    <div class="section description">
-      <h3>📄 Description</h3>
-      <p>
-        Solar Energy is the power harnessed from the Sun's rays to produce electricity and heat.
-        In this lesson, students will learn how solar panels convert sunlight into usable energy,
-        the advantages of renewable energy, and its role in rural areas.
-      </p>
-    </div>
-
-    <div class="audio-language">
-      <div class="audio">
-        <h3>🎧 Audio Narration</h3>
-        <div class="audio-controls">
-          <select [(ngModel)]="selectedLanguage">
-            <option>English</option>
-            <option>Hindi</option>
-            <option>Tamil</option>
-            <option>Marathi</option>
-          </select>
-          <button id="play-btn" (click)="playAudio()">Play</button>
+  <ng-container *ngIf="!loading && assignments.length > 0">
+    <div *ngFor="let a of assignments" class="assignment-wrapper" style="margin-bottom: 30px;">
+      
+      <!-- 🌅 Featured Lesson Header -->
+      <section class="lesson-hero card">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="subject-badge">{{ a.className | uppercase }}</div>
+          <h1>{{ a.lessonTitle || 'Interactive Lesson' }} 🌟</h1>
+          <p class="subtitle">Complete this assignment designated by your teacher.</p>
         </div>
-        <small>Choose language and press Play.</small>
-      </div>
+      </section>
 
-      <div class="language">
-        <h3>🌐 Language</h3>
-        <div class="lang-buttons">
-          <button
-            *ngFor="let lang of ['English', 'हिंदी', 'தமிழ்', 'मराठी']"
-            [ngClass]="{ active: activeLang === lang }"
-            (click)="toggleLanguage(lang)"
-            class="lang-btn"
-          >
-            {{ lang }}
-          </button>
+      <div class="lesson-main-grid">
+        <!-- 📄 Core Content -->
+        <div class="content-primary">
+          <section class="card lesson-body">
+            <div class="section-header">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-500"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+              <h3>Mission Briefing</h3>
+            </div>
+            <div class="lesson-text">
+              <p>
+                This assignment requires you to jump into your lesson material. 
+                <span *ngIf="a.hasGame">Your teacher has unlocked the <b>AI Game World</b> for this subject! You will be tested through an interactive game space.</span>
+                <span *ngIf="!a.hasGame">Review the material and complete the mastery quiz when ready.</span>
+              </p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- 🏷️ Sidebar Actions & Info -->
+        <div class="content-secondary">
+          <section class="card action-hub">
+            <h4>Knowledge Quest</h4>
+            <p *ngIf="a.hasGame">Enter the AI-generated Game World to test your skills!</p>
+            <p *ngIf="!a.hasGame">Start the standard mastery quiz.</p>
+            
+            <button *ngIf="a.hasGame" class="btn btn-primary full-width" [routerLink]="['/student/game', a.assignmentId]" style="background: #8e44ad; border-color: #8e44ad;">
+              <span style="font-size: 1.2rem; margin-right: 8px;">🎮</span> Enter Game World
+            </button>
+            <button *ngIf="!a.hasGame" class="btn btn-primary full-width" routerLink="/student/quiz">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              Take Mastery Quiz
+            </button>
+            
+            <button class="btn btn-secondary full-width mt-3" *ngIf="a.isCompleted" disabled style="background:#27ae60; color:white; border-color:#27ae60;">
+              ✅ Completed (Score: {{ a.score }})
+            </button>
+          </section>
+
+          <section class="card info-card">
+            <div class="info-list">
+              <div class="info-item">
+                <span class="label">Class</span>
+                <span class="value">{{ a.className }}</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Assigned On</span>
+                <span class="value">{{ a.assignedAt | date:'mediumDate' }}</span>
+              </div>
+            </div>
+            <div class="offline-status">
+              <div class="status-dot pulses"></div>
+              <span>Offline Sync Ready</span>
+            </div>
+          </section>
         </div>
       </div>
     </div>
-
-    <div class="lesson-actions">
-      <h3>🎮 Lesson Actions</h3>
-      <div class="actions">
-        <button class="success" routerLink="/student/quiz">Take Quiz</button>
-        <button class="secondary">Download Lesson</button>
-      </div>
-    </div>
-
-    <div class="additional-info">
-      <h3>📌 Additional Info</h3>
-      <p>👨‍🏫 <strong>Created by:</strong> Mr. Rakesh Sharma (Teacher)</p>
-      <p>📚 <strong>Subject:</strong> Science | Grade 7</p>
-      <p>📅 <strong>Uploaded on:</strong> 20 Oct 2025</p>
-      <div class="status">Offline Access Enabled</div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p>© 2025 OGLH Learning Platform • v1.0.0</p>
-  <div class="footer-links">
-    <a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">support&#64;oglh.in</a>
-  </div>
-</footer>
+  </ng-container>
+</div>

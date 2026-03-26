@@ -1,0 +1,107 @@
+================================================================================
+                    OGLH - SCHOOL MANAGEMENT SYSTEM
+                    COMPREHENSIVE PROJECT ANALYSIS
+================================================================================
+
+1. PROJECT OVERVIEW & IDEAS
+--------------------------------------------------------------------------------
+OGLH is an enterprise-scale, multi-tenant digital school management platform designed to connect administrators, teachers, and students.
+It integrates traditional academic management (classes, assignments, scoring) with modern gamification (leaderboards, badges, games) and offline-first capabilities to bring education continuously into the digital age.
+
+Key Features & Ideas:
+- Multi-Tenant Architecture: One system serves multiple distinct schools. Data is heavily guarded via `SchoolId` constraints and JWT token scopes.
+- Role-Based Access Control (RBAC): Admin, School (School Admin), Teacher, and Student roles with distinct, highly customized dashboards and capabilities.
+- Advanced Class Management: Teachers or School Admins can create classes. Students can be manually enrolled or join automatically via 8-character `ClassJoinCodes`.
+- Gamified Learning Environment: Students don't just complete assignments; they play dynamically generated games based on lesson content. Achievements are rewarded with Badges, XP (Experience Points), and dynamic Class Leaderboards.
+- Offline-First Syncing: Built-in `OfflineEvent` infrastructure. If devices lose internet, interactions are cached locally and synchronized through `sync/pending` logs when connections are restored.
+- Automated Real-time Reporting: The system automatically calculates complex class grading curves, average scores, and ranks students (e.g. 🥇, 🥈, 🥉) on dashboards and exportable CSV reports.
+
+
+2. TECHNOLOGIES USED
+--------------------------------------------------------------------------------
+FRONTEND:
+- Framework: Angular (Standalone Components API) 
+- State Management: Angular Signals (for reactive, zone-less state management)
+- Styling: Custom SCSS (Grid, Flexbox, CSS Variables for Dark/Light theme, Animations)
+- Architecture: Feature Module / Domain-Driven UI Structure
+- Network: RxJS (forkJoin, catchError, map pipelines)
+
+BACKEND / API:
+- Framework: .NET 8 (ASP.NET Core Web API)
+- Language: C# 12
+- Architecture: Clean Architecture / Repository Pattern (Application, Domain, Infrastructure, WebAPI layers)
+- Security: JWT Authentication and [Authorize(Roles="...")] Guarding 
+
+DATABASE & ORM:
+- Primary Database: PostgreSQL (for Production)
+- Fallback/Dev Database: Entity Framework Core In-Memory Database
+- ORM: Entity Framework Core (EF Core)
+
+
+3. DATABASE TABLES (ENTITIES)
+--------------------------------------------------------------------------------
+1.  Users: Core account table (Id, Username, Email, PasswordHash, Role, SchoolId, LastActive)
+2.  Schools: Multi-tenant root entity (Id, Name, Location, Website, CreatedAt, etc.)
+3.  SchoolSubscriptions: SaaS billing/limits (SchoolId, PlanName, Status, UserLimit)
+4.  Classes: The organizational unit (Id, Name, Grade, Subject, TeacherId, SchoolId)
+5.  Enrollments: Many-to-many bridge between Users (Students) and Classes
+6.  ClassJoinCodes: Allows students to self-enroll via an 8-character code
+7.  Lessons: Academic content payload (Id, Title, Content, Subject, AuthorId, AI_Generated)
+8.  Quizzes: Question blocks attached to lessons
+9.  Assignments: Bridge linking a Lesson to a Class (Id, LessonId, ClassId, AssignedBy, AssignedAt)
+10. AssignmentStatuses: Tracks individual student progress (Status [Active, Collecting, Needs Review], Score, CompletedAt)
+11. Progress: Tracks gamification general stats (ExperiencePoints, CurrentStreak)
+12. OfflineEvents: Cloud sync queue buffer table
+13. Badges: Gamification achievement badges (BadgeName, EarnedAt)
+14. Leaderboard: Tracks gamified rankings (ClassId, UserId, Score, Rank)
+15. AuditLogs: Security tracking table (Action, Entity, Timestamp, IPAddress)
+
+
+4. CORE API ENDPOINTS
+--------------------------------------------------------------------------------
+Auth API (/api/auth)
+- POST /register : Creates new users.
+- POST /login : Authenticates and returns JWT.
+
+School API (/api/school)
+- GET  /dashboard/stats : High-level total student/teacher numbers.
+- GET  /dashboard/class-summary : Computed grading curves and attendance.
+- GET  /dashboard/top-students : Cross-class leaderboard metrics.
+- GET  /users : Retrieve all users matching the admin's SchoolId.
+- POST /users : Admin adds a predefined student/teacher direct to database.
+- PUT  /profile : Updates school master configurations.
+- GET  /reports/export : Generates a CSV export payload of school metrics.
+
+Teacher API (/api/teacher)
+- GET  /dashboard/recent-classes : High-level class views for the dashboard.
+- GET  /classes : Retrieves teacher's active classes.
+
+Assignments API (/api/assignments)
+- GET  /teacher : List of assignments deployed by the teacher with aggregate status.
+- GET  /student : List of assignments targeting the active student.
+- POST /assign/{lessonId} : Attaches a lesson to a class.
+- POST /{assignmentId}/submit : Student finishes an assignment.
+- PATCH /{assignmentId}/grade : Teacher manually ranks/grades a submission.
+
+Gamification API (/api/gamification)
+- GET  /leaderboard/{classId} : Pulls rigid class hierarchy.
+- GET  /leaderboard/my-class : Student's contextual leaderboard.
+- POST /generate-game/{assignmentId} : Spawns an AI or logic-driven game context.
+- POST /submit-score : Pushes a Unity/Web game score back to the Leaderboards table.
+
+
+5. COMMANDS & WORKFLOWS
+--------------------------------------------------------------------------------
+Backend (.NET context in c:\OGLH\OGLH\)
+- `dotnet run` : Starts the API Server (kestrel).
+- `dotnet watch run` : Starts the server with hot-reload active.
+- `dotnet test` : Executes XUnit/NUnit test suites.
+- `dotnet ef migrations add <Name>` : Compiles C# entity changes into SQL DDL models.
+- `dotnet ef database update` : Applies migrations to the local PostgreSQL database.
+
+Frontend (Angular context in c:\OGLH\frontend\)
+- `npm install` : Restores node_modules dependencies.
+- `ng serve` (or `npm start`) : Boots the Angular dev server (default localhost:4200) with watch mapping.
+- `ng build` (or `npm run build`) : Compiles AOT (Ahead of Time) tree-shaken static bundles for production.
+
+================================================================================

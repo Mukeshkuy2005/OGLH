@@ -66,7 +66,22 @@
         <p>→ {{ a.className || 'Class' }}</p>
         <p class="date">{{ a.assignedAt | date:'short' }}</p>
       </div>
-      <button (click)="openStatusModal(a.assignmentId)">View Status</button>
+      <div class="card-actions" style="display: flex; gap: 8px; flex-direction: column;">
+          <button (click)="openStatusModal(a.assignmentId)">View Status</button>
+          <button 
+              *ngIf="!a.hasGame" 
+              (click)="generateGame(a)" 
+              [disabled]="a.generatingGame"
+              style="background: #8e44ad;">
+              {{ a.generatingGame ? 'Generating...' : '🪄 Generate AI Game' }}
+          </button>
+          <button 
+              *ngIf="a.hasGame" 
+              disabled 
+              style="background: #27ae60; color: white;">
+              ✅ Game Generated
+          </button>
+      </div>
     </div>
   </div>
 

@@ -14,6 +14,11 @@ export class AssignmentsService {
     return this.http.get<any[]>(`${this.base}/teacher`);
   }
 
+  /** List assignments for current student. Backend uses JWT. */
+  getStudentAssignments(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.base}/student`);
+  }
+
   /** Assign lesson to class. Backend uses current user from JWT. */
   assignLesson(lessonId: number, classId: number): Observable<any> {
     return this.http.post<any>(`${this.base}/assign/${lessonId}`, { classId });
@@ -25,5 +30,9 @@ export class AssignmentsService {
 
   gradeAssignment(assignmentId: number, studentId: number, score: number): Observable<any> {
     return this.http.patch<any>(`${this.base}/${assignmentId}/grade`, { studentId, score });
+  }
+
+  getAssignment(assignmentId: number): Observable<any> {
+    return this.http.get<any>(`${this.base}/${assignmentId}`);
   }
 }

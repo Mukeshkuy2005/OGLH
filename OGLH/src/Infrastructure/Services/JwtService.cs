@@ -33,8 +33,7 @@ namespace OGLH.Infrastructure.Services
                 new Claim(ClaimTypes.Name, user.Username),
                 new Claim(ClaimTypes.Email, user.Email)
             };
-            if (!string.IsNullOrEmpty(user.Role))
-                claims.Add(new Claim(ClaimTypes.Role, user.Role));
+            claims.Add(new Claim(ClaimTypes.Role, user.Role.ToString()));
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {

@@ -24,7 +24,12 @@ export class AppComponent {
   }
 
   isPublicRoute(): boolean {
-    // ✅ Show the public layout only when not inside /school
-    return !this.currentUrl.startsWith('/school');
+    const url = this.currentUrl || this.router.url;
+    // Fallback to location pathname during initial load or refresh if router url is still '/'
+    const path = url === '/' && typeof window !== 'undefined' ? window.location.pathname : url;
+    
+    return !path.startsWith('/school') &&
+           !path.startsWith('/teacher') &&
+           !path.startsWith('/student');
   }
 }

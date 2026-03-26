@@ -6,6 +6,7 @@ import { ClassesService } from '../classes/classes.service';
 import { ContentService } from '../../../core/api/content.service';
 import { ProgressService } from '../../../core/api/progress.service';
 import { getErrorMessage } from '../../../core/api/error.utils';
+import { GamificationService } from '../../../core/api/gamification.service';
 
 @Component({
   selector: 'app-teacher-assignments',
@@ -32,7 +33,8 @@ export class AssignmentsComponent implements OnInit {
     private assignmentsService: AssignmentsService,
     private classesService: ClassesService,
     private contentService: ContentService,
-    private progressService: ProgressService
+    private progressService: ProgressService,
+    private gamificationService: GamificationService
   ) {}
 
   ngOnInit() {
@@ -109,6 +111,26 @@ export class AssignmentsComponent implements OnInit {
         }
       },
       error: err => alert(getErrorMessage(err, 'Failed to grade'))
+    });
+  }
+
+  generateGame(assignment: any) {
+    if (!assignment || !assignment.assignmentId) return;
+    
+    // Optimistically update UI
+    assignment.generatingGame = true;
+    
+    this.gamificationService.generateGame(assignment.assignmentId).subscribe({
+      next: (res) => {
+        alert('AI Game Generated successfully!');
+        assignment.hasGame = true;
+        assignment.generatingGame = false;
+        this.loadAssignments();
+      },
+      error: (err) => {
+        alert(getErrorMessage(err, 'Failed to generate AI game.'));
+        assignment.generatingGame = false;
+      }
     });
   }
 }

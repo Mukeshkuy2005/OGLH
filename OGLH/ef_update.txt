@@ -1,0 +1,25 @@
+﻿dotnet : C:\OGLH\OGLH\src\Inf
+rastructure\OGLH.Infrastructu
+re.csproj : warning NU1603: 
+OGLH.Application depends on 
+FluentValidation (>= 11.3.1) 
+but FluentValidation 11.3.1 
+was not found. 
+FluentValidation 11.4.0 was 
+resolved instead.
+At line:1 char:1
++ dotnet ef database update 
+--project src\Infrastructure 
+--startup-proj ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (C:\OGLH  
+  \OGLH\sr...solved instea   
+ d.:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+Build started...

@@ -48,6 +48,11 @@ public static class DependencyInjection
         // JWT token generation (AuthController uses Application.Interfaces.IJwtService)
         services.AddSingleton<OGLH.Application.Interfaces.IJwtService, JwtService>();
 
+        // AI / Gamification
+        services.AddHttpClient<IGeminiService, GeminiService>();
+        services.AddHttpClient<IImageGenerationService, LeonardoAIService>();
+        services.AddHttpClient<ITextToSpeechService, ElevenLabsService>();
+
         return services;
     }
 }

@@ -1,14 +1,90 @@
-<div class="settings-page">
-  <h2>School Settings</h2>
-  <p class="text-muted">Manage your school profile and preferences.</p>
+<div class="settings-management-container">
 
-  <section class="settings-card">
-    <h3>Profile</h3>
-    <p>School name, contact, and address can be configured here when the feature is available.</p>
-  </section>
+  <!-- ✅ save feedback toast -->
+  <div class="toast-success" *ngIf="saveSuccess">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    Preferences saved
+  </div>
 
-  <section class="settings-card">
-    <h3>Notifications</h3>
-    <p>Email and in-app notification preferences (coming soon).</p>
-  </section>
+  <div class="settings-grid">
+    <!-- 👤 School Profile (read-only – edit via Profile page) -->
+    <section class="card settings-card">
+      <div class="card-header border">
+        <div class="header-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h4>School Identity</h4>
+      </div>
+      <div class="card-body">
+        <div class="state-container" *ngIf="loading">
+          <div class="spinner"></div>
+          <p>Syncing identity...</p>
+        </div>
+        <div *ngIf="!loading && schoolData">
+          <div class="form-group">
+            <label>School Official Name</label>
+            <input type="text" [value]="schoolData.schoolName" readonly />
+          </div>
+          <div class="form-group">
+            <label>Primary Contact Email</label>
+            <input type="email" [value]="schoolData.adminEmail || '—'" readonly />
+          </div>
+          <p class="hint">
+            To edit your school name and contact details, visit the
+            <a routerLink="/school/profile">Profile page</a>.
+          </p>
+        </div>
+        <div *ngIf="!loading && !schoolData">
+          <p class="hint">Could not load school data. <a routerLink="/school/profile">Set up your profile</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔔 Notification Preferences -->
+    <section class="card settings-card">
+      <div class="card-header border">
+        <div class="header-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </div>
+        <h4>Notification Hub</h4>
+      </div>
+      <div class="card-body">
+        <!-- Toggle: Sync Alerts -->
+        <div class="toggle-row" (click)="toggleNotif('syncComplete')" style="cursor:pointer">
+          <div class="toggle-info">
+            <span class="title">Sync Completion Alerts</span>
+            <span class="desc">Notify when devices finish syncing cloud data.</span>
+          </div>
+          <div class="toggle-switch" [class.active]="notifSyncComplete"></div>
+        </div>
+
+        <!-- Toggle: Security -->
+        <div class="toggle-row" (click)="toggleNotif('security')" style="cursor:pointer">
+          <div class="toggle-info">
+            <span class="title">Security Notifications</span>
+            <span class="desc">Alert on new administrative logins.</span>
+          </div>
+          <div class="toggle-switch" [class.active]="notifSecurity"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔒 Security & Access -->
+    <section class="card settings-card">
+      <div class="card-header border">
+        <div class="header-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h4>Security &amp; Access</h4>
+      </div>
+      <div class="card-body">
+        <button class="btn btn-secondary full-width" (click)="changePassword()">
+          Change Administrator Password
+        </button>
+        <button class="btn btn-secondary full-width" style="margin-top: 1rem" disabled title="Coming soon">
+          Configure Multi-Factor Authentication
+        </button>
+      </div>
+    </section>
+  </div>
 </div>

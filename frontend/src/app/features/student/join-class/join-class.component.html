@@ -1,18 +1,40 @@
-<div class="join-class-card">
-  <h2>Join a Class</h2>
-  <p>Enter the class code shared by your teacher to join.</p>
-  <form (ngSubmit)="joinClass()">
-    <input
-      type="text"
-      [(ngModel)]="code"
-      name="code"
-      placeholder="Enter class code (e.g. ABC12345)"
-      maxlength="20"
-      class="code-input"
-    />
-    <button type="submit" [disabled]="loading || !code.trim()">
-      {{ loading ? 'Joining...' : 'Join Class' }}
-    </button>
-  </form>
-  <p *ngIf="message" [class.error]="error" class="message">{{ message }}</p>
+<div class="join-portal-container">
+  <div class="join-card card shadow-lg">
+    <div class="card-hero">
+      <div class="hero-icon">🚪</div>
+      <h2>Join the Adventure</h2>
+      <p>Enter your unique <strong>Class Code</strong> to start learning.</p>
+    </div>
+
+    <form (ngSubmit)="joinClass()" class="join-form">
+      <div class="input-group">
+        <label>CLASS CODE</label>
+        <input
+          type="text"
+          [(ngModel)]="code"
+          name="code"
+          placeholder="e.g. MATH-2026-X"
+          maxlength="20"
+          class="portal-input"
+          [disabled]="loading"
+        />
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="input-icon"><path d="M15 6v6h6"/><path d="M15 21v-6h6"/><path d="M9 21v-6H3"/><path d="M9 6V3H3"/></svg>
+      </div>
+
+      <button type="submit" class="btn btn-primary full-width" [disabled]="loading || !code.trim()">
+        <span *ngIf="!loading">Unlock Class Access</span>
+        <span *ngIf="loading" class="spinner"></span>
+        <span *ngIf="loading">Syncing Data...</span>
+      </button>
+    </form>
+
+    <div *ngIf="message" class="portal-message" [class.error]="error">
+      <svg *ngIf="error" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      {{ message }}
+    </div>
+    
+    <div class="form-footer">
+      <p>Can't find your code? Ask your teacher or school admin.</p>
+    </div>
+  </div>
 </div>

@@ -31,7 +31,7 @@ export class JoinClassComponent {
     this.error = false;
 
     this.classesService.joinClass(this.code.trim()).subscribe({
-      next: res => {
+      next: (res: any) => {
         this.loading = false;
         if (res.message && !res.classId) {
           this.error = true;
@@ -41,7 +41,7 @@ export class JoinClassComponent {
           this.code = '';
         }
       },
-      error: err => {
+      error: (err: any) => {
         this.loading = false;
         this.error = true;
         this.message = getErrorMessage(err, 'Failed to join class');

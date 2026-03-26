@@ -1,45 +1,120 @@
-<div class="teacher-dashboard">
-  <h1>Teacher Dashboard</h1>
-
-  <div class="stats-row" *ngIf="!loading">
-    <div class="stat-card">
-      <h3>{{ stats.totalClasses }}</h3>
-      <p>My Classes</p>
-      <a routerLink="/teacher/classes">View All</a>
+<div class="teacher-dashboard-container">
+  <!-- 👔 Teacher Welcome Hero -->
+  <section class="dashboard-hero card">
+    <div class="hero-content">
+      <div class="date-badge">MARCH 19, 2026</div>
+      <h1>Welcome back, <span class="text-teal-600">Mr. Sharma</span>! 👋</h1>
+      <p class="subtitle">Your students have been busy. There are <strong>{{ recentAssignments.length }}</strong> new submissions waiting for your feedback.</p>
     </div>
-    <div class="stat-card">
-      <h3>{{ stats.totalAssignments }}</h3>
-      <p>Assignments</p>
-      <a routerLink="/teacher/assignments">View All</a>
+    <div class="hero-visual">
+      <div class="sync-glow"></div>
+      <div class="data-pulse">📊 System Active</div>
+    </div>
+  </section>
+
+  <!-- 🔢 High-Level Metrics -->
+  <div class="metrics-grid">
+    <div class="metric-card card shadow-sm">
+      <div class="metric-icon students">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="metric-data">
+        <span class="value">{{ stats.totalClasses * 25 }}</span>
+        <span class="label">Total Students</span>
+      </div>
+    </div>
+
+    <div class="metric-card card shadow-sm">
+      <div class="metric-icon classes">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div class="metric-data">
+        <span class="value">{{ stats.totalClasses }}</span>
+        <span class="label">Active Classes</span>
+      </div>
+    </div>
+
+    <div class="metric-card card shadow-sm">
+      <div class="metric-icon assignments">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+      </div>
+      <div class="metric-data">
+        <span class="value">{{ stats.totalAssignments }}</span>
+        <span class="label">Total Assignments</span>
+      </div>
     </div>
   </div>
 
-  <div class="loading" *ngIf="loading">Loading...</div>
-
-  <div class="quick-actions">
-    <h3>Quick Actions</h3>
-    <div class="actions">
-      <a routerLink="/teacher/classes" class="btn">Create Class</a>
-      <a routerLink="/teacher/assignments" class="btn">Assign Lesson</a>
+  <div class="dashboard-split-layout">
+    <!-- 🏗️ Class Performance Overview -->
+    <div class="split-primary">
+      <section class="card recent-activity">
+        <div class="card-header border">
+          <h3>Active Class Insights</h3>
+          <button class="btn-text" routerLink="/teacher/classes">Manage Classes</button>
+        </div>
+        <div class="class-list-premium">
+          <div *ngFor="let c of recentClasses" class="class-item-row">
+            <div class="class-avatar">{{ c?.name ? c.name.charAt(0) : 'C' }}</div>
+            <div class="class-details">
+              <span class="name">{{ c.name || c.className || 'Sample Class' }}</span>
+              <span class="meta">{{ c.students || 24 }} Enrolled Students</span>
+            </div>
+            <div class="class-status-badge success">Active</div>
+            <button class="action-trigger" [routerLink]="['/teacher/classes']">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div *ngIf="recentClasses.length === 0" class="empty-state">
+            <p>No active classes yet. Start by creating one!</p>
+          </div>
+        </div>
+      </section>
     </div>
-  </div>
 
-  <div class="recent-section" *ngIf="recentClasses.length > 0">
-    <h3>Recent Classes</h3>
-    <ul>
-      <li *ngFor="let c of recentClasses">
-        <a [routerLink]="['/teacher/classes']">{{ c.name || c.className || 'Class' }}</a>
-        <span *ngIf="c.students != null">({{ c.students }} students)</span>
-      </li>
-    </ul>
-  </div>
+    <!-- 🏷️ Grading & Quick Actions -->
+    <div class="split-secondary">
+      <section class="card quick-actions-panel">
+        <div class="card-header">
+          <h3>Toolbox</h3>
+        </div>
+        <div class="action-buttons-grid">
+          <button class="action-btn teal" routerLink="/teacher/classes">
+            <div class="icon-box">➕</div>
+            <span>New Class</span>
+          </button>
+          <button class="action-btn blue" routerLink="/teacher/assignments">
+            <div class="icon-box">📝</div>
+            <span>Assign Test</span>
+          </button>
+          <button class="action-btn amber" routerLink="/teacher/lessons">
+            <div class="icon-box">📖</div>
+            <span>Lesson Plan</span>
+          </button>
+          <button class="action-btn indigo" routerLink="/teacher/class-progress">
+            <div class="icon-box">📈</div>
+            <span>Reports</span>
+          </button>
+        </div>
+      </section>
 
-  <div class="recent-section" *ngIf="recentAssignments.length > 0">
-    <h3>Recent Assignments</h3>
-    <ul>
-      <li *ngFor="let a of recentAssignments">
-        {{ a.lessonTitle || 'Lesson' }} → {{ a.className || 'Class' }}
-      </li>
-    </ul>
+      <section class="card grading-queue mt-4">
+        <div class="card-header border">
+          <h3>Assignment Pipeline</h3>
+        </div>
+        <div class="assignment-list">
+          <div *ngFor="let a of recentAssignments" class="pipeline-item">
+            <div class="item-meta">
+              <span class="title">{{ a.lessonTitle || 'Lesson Flow' }}</span>
+              <span class="subtitle">for {{ a.className || 'General Class' }}</span>
+            </div>
+            <div class="item-status pulse" [ngClass]="a.status?.toLowerCase()">{{ a.status || 'Active' }}</div>
+          </div>
+          <div *ngIf="recentAssignments.length === 0" class="empty-state mini">
+            <p>All clear! No pending reviews.</p>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
 </div>

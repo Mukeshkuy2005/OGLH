@@ -1,0 +1,7 @@
+﻿C:\OGLH\OGLH\src\Application\Features\Auth\Handlers\LoginUserHandler.cs(39,24): error CS0029: Cannot implicitly convert type 'string' to 'OGLH.Domain.Enums.Role' [C:\OGLH\OGLH\src\Application\OGLH.Application.csproj]
+
+Build FAILED.
+    2 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:10.67

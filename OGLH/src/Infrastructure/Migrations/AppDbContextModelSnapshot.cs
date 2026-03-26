@@ -39,8 +39,8 @@ namespace OGLH.Infrastructure.Migrations
                     b.Property<int>("ClassId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("ClassId1")
-                        .HasColumnType("integer");
+                    b.Property<string>("GameConfig")
+                        .HasColumnType("text");
 
                     b.Property<int>("LessonId")
                         .HasColumnType("integer");
@@ -50,8 +50,6 @@ namespace OGLH.Infrastructure.Migrations
                     b.HasIndex("AssignedBy");
 
                     b.HasIndex("ClassId");
-
-                    b.HasIndex("ClassId1");
 
                     b.HasIndex("LessonId");
 
@@ -69,9 +67,6 @@ namespace OGLH.Infrastructure.Migrations
                     b.Property<int>("AssignmentId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("AssignmentId1")
-                        .HasColumnType("integer");
-
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("timestamp without time zone");
 
@@ -86,16 +81,9 @@ namespace OGLH.Infrastructure.Migrations
                     b.Property<int>("StudentId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("StudentId1")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("AssignmentId1");
-
                     b.HasIndex("StudentId");
-
-                    b.HasIndex("StudentId1");
 
                     b.HasIndex("AssignmentId", "StudentId")
                         .IsUnique();
@@ -126,14 +114,9 @@ namespace OGLH.Infrastructure.Migrations
                     b.Property<int?>("UserId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("UserId1")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
                     b.HasIndex("Timestamp");
-
-                    b.HasIndex("UserId1");
 
                     b.HasIndex("UserId", "Action");
 
@@ -181,8 +164,14 @@ namespace OGLH.Infrastructure.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasDefaultValueSql("now()");
 
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
                     b.Property<int>("Grade")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -191,6 +180,9 @@ namespace OGLH.Infrastructure.Migrations
 
                     b.Property<int>("SchoolId")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Section")
+                        .HasColumnType("text");
 
                     b.Property<string>("Subject")
                         .IsRequired()
@@ -220,9 +212,6 @@ namespace OGLH.Infrastructure.Migrations
                     b.Property<int>("ClassId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("ClassId1")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasMaxLength(10)
@@ -241,8 +230,6 @@ namespace OGLH.Infrastructure.Migrations
 
                     b.HasIndex("ClassId");
 
-                    b.HasIndex("ClassId1");
-
                     b.HasIndex("Code")
                         .IsUnique();
 
@@ -260,25 +247,15 @@ namespace OGLH.Infrastructure.Migrations
                     b.Property<int>("ClassId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("ClassId1")
-                        .HasColumnType("integer");
-
                     b.Property<DateTime>("EnrolledAt")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<int>("StudentId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("StudentId1")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
                     b.HasIndex("ClassId");
-
-                    b.HasIndex("ClassId1");
-
-                    b.HasIndex("StudentId1");
 
                     b.HasIndex("StudentId", "ClassId")
                         .IsUnique();
@@ -297,9 +274,6 @@ namespace OGLH.Infrastructure.Migrations
                     b.Property<int>("ClassId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("ClassId1")
-                        .HasColumnType("integer");
-
                     b.Property<int>("Rank")
                         .HasColumnType("integer");
 
@@ -313,8 +287,6 @@ namespace OGLH.Infrastructure.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ClassId1");
 
                     b.HasIndex("ClassId", "Score");
 
@@ -505,7 +477,16 @@ namespace OGLH.Infrastructure.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("ContactPerson")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("EstablishedDate")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Location")
@@ -517,6 +498,15 @@ namespace OGLH.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<string>("OfficialEmail")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Website")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -590,6 +580,9 @@ namespace OGLH.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("integer");
 
+                    b.Property<int?>("SchoolId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp without time zone")
@@ -617,14 +610,10 @@ namespace OGLH.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("OGLH.Domain.Entities.Class", "Class")
-                        .WithMany()
+                        .WithMany("Assignments")
                         .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("OGLH.Domain.Entities.Class", null)
-                        .WithMany("Assignments")
-                        .HasForeignKey("ClassId1");
 
                     b.HasOne("OGLH.Domain.Entities.Lesson", "Lesson")
                         .WithMany("Assignments")
@@ -641,25 +630,17 @@ namespace OGLH.Infrastructure.Migrations
 
             modelBuilder.Entity("OGLH.Domain.Entities.AssignmentStatus", b =>
                 {
-                    b.HasOne("OGLH.Domain.Entities.Assignment", null)
+                    b.HasOne("OGLH.Domain.Entities.Assignment", "Assignment")
                         .WithMany()
                         .HasForeignKey("AssignmentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("OGLH.Domain.Entities.Assignment", "Assignment")
-                        .WithMany()
-                        .HasForeignKey("AssignmentId1");
-
-                    b.HasOne("OGLH.Domain.Entities.User", null)
+                    b.HasOne("OGLH.Domain.Entities.User", "Student")
                         .WithMany()
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("OGLH.Domain.Entities.User", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentId1");
 
                     b.Navigation("Assignment");
 
@@ -668,14 +649,10 @@ namespace OGLH.Infrastructure.Migrations
 
             modelBuilder.Entity("OGLH.Domain.Entities.AuditLog", b =>
                 {
-                    b.HasOne("OGLH.Domain.Entities.User", null)
+                    b.HasOne("OGLH.Domain.Entities.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("OGLH.Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId1");
 
                     b.Navigation("User");
                 });
@@ -712,40 +689,28 @@ namespace OGLH.Infrastructure.Migrations
 
             modelBuilder.Entity("OGLH.Domain.Entities.ClassJoinCode", b =>
                 {
-                    b.HasOne("OGLH.Domain.Entities.Class", null)
+                    b.HasOne("OGLH.Domain.Entities.Class", "Class")
                         .WithMany()
                         .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("OGLH.Domain.Entities.Class", "Class")
-                        .WithMany()
-                        .HasForeignKey("ClassId1");
 
                     b.Navigation("Class");
                 });
 
             modelBuilder.Entity("OGLH.Domain.Entities.Enrollment", b =>
                 {
-                    b.HasOne("OGLH.Domain.Entities.Class", null)
-                        .WithMany()
-                        .HasForeignKey("ClassId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("OGLH.Domain.Entities.Class", "Class")
                         .WithMany("Enrollments")
-                        .HasForeignKey("ClassId1");
-
-                    b.HasOne("OGLH.Domain.Entities.User", null)
-                        .WithMany()
-                        .HasForeignKey("StudentId")
+                        .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("OGLH.Domain.Entities.User", "Student")
                         .WithMany()
-                        .HasForeignKey("StudentId1");
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Class");
 
@@ -755,14 +720,10 @@ namespace OGLH.Infrastructure.Migrations
             modelBuilder.Entity("OGLH.Domain.Entities.Leaderboard", b =>
                 {
                     b.HasOne("OGLH.Domain.Entities.Class", "Class")
-                        .WithMany()
+                        .WithMany("LeaderboardEntries")
                         .HasForeignKey("ClassId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("OGLH.Domain.Entities.Class", null)
-                        .WithMany("LeaderboardEntries")
-                        .HasForeignKey("ClassId1");
 
                     b.HasOne("OGLH.Domain.Entities.User", "User")
                         .WithMany()

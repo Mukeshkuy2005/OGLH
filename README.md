@@ -75,3 +75,27 @@ See `OGLH/DEPLOYMENT.md` for full production notes.
   - `OGLH/src/Shared` — shared helpers/models
 - `frontend/` — Angular app
 
+
+
+
+
+
+
+
+
+This visualization breaks down the application into 5 logical "lanes": Student, Teacher, School Admin, Automated Hub, and Data Storage.
+
+Preview unavailable
+
+🗺️ Interactive Diagram Documentation
+I've also created a detailed technical artifact: 
+oglh_swimlane_diagram.md
+
+This document includes:
+
+Mermaid Live Diagram: A digital version of the flowchart that updates based on the current system roles.
+Decision Logic: Details on how the "Automated Hub" (your backend) handles things like Join Code Validation and Automatic Badge Awards.
+Data Flow: Shows exactly when and where data is stored in your SQL/In-Memory database during a user's journey.
+Key Flows Simplified:
+The Join Loop: Teacher creates a class → System generates code → Student enters code → System validates → Database stores enrollment.
+The Gamification Feedback: Student finishes quiz → API Hub syncs progress → Gamification logic checks criteria → Badge awarded to Student UI.

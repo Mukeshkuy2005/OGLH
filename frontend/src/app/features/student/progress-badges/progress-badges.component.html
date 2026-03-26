@@ -1,1 +1,96 @@
-<p>progress-badges works!</p>
+<div class="progress-badges-container">
+  
+  <!-- 📈 Level & XP Hero -->
+  <header class="progress-hero card">
+    <div class="level-badge">LEVEL {{ currentLevel }}</div>
+    <div class="progress-text">
+      <h2>Your Journey to Mastery</h2>
+      <p>Only <strong>{{ nextLevelXP - currentXP }} XP</strong> to reach Level {{ currentLevel + 1 }}!</p>
+      <div class="xp-bar-large">
+        <div class="xp-fill" [style.width.%]="getXPPercentage()"></div>
+        <span class="xp-label">{{ currentXP }} / {{ nextLevelXP }} XP</span>
+      </div>
+    </div>
+    <div class="total-score">
+      <span class="label">Total Points</span>
+      <span class="value">{{ totalPoints }}</span>
+      <div class="star-rating">⭐⭐⭐⭐⭐</div>
+    </div>
+  </header>
+
+  <div class="progress-grid">
+    
+    <!-- 🏅 Badges Gallery -->
+    <div class="left-col">
+      <section class="card badges-card">
+        <div class="card-header border">
+          <h3>Collection Box</h3>
+        </div>
+        <div class="badges-gallery">
+          <div *ngFor="let badge of badges" 
+               class="badge-item" 
+               [class.locked]="!badge.earned"
+               [title]="badge.description">
+            <div class="badge-icon">{{ badge.icon }}</div>
+            <div class="badge-meta">
+              <span class="name">{{ badge.name }}</span>
+              <span class="date" *ngIf="badge.earned">{{ badge.date }}</span>
+              <span class="lock-hint" *ngIf="!badge.earned">Locked</span>
+            </div>
+            <div class="badge-hover-info">{{ badge.description }}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card achievements-card mt-4">
+        <div class="card-header border">
+          <h3>Recent Achievements</h3>
+        </div>
+        <div class="achievement-list">
+          <div *ngFor="let item of achievements" class="achievement-row">
+            <div class="achieve-icon">{{ item.icon }}</div>
+            <div class="achieve-meta">
+              <span class="title">{{ item.title }}</span>
+              <span class="date">{{ item.date }}</span>
+            </div>
+            <div class="xp-gain">+{{ item.xp }} XP</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 🏆 Leaderboard -->
+    <div class="right-col">
+      <section class="card leaderboard-card">
+        <div class="card-header border">
+          <h3>Global Hall of Fame</h3>
+        </div>
+        <div class="leaderboard-full">
+          <div *ngFor="let l of leaderboard" 
+               class="rank-row" 
+               [class.active]="l.isMe"
+               [class.top3]="l.rank <= 3">
+            <div class="rank-badge">
+              <span *ngIf="l.rank === 1">🥇</span>
+              <span *ngIf="l.rank === 2">🥈</span>
+              <span *ngIf="l.rank === 3">🥉</span>
+              <span *ngIf="l.rank > 3">{{ l.rank }}</span>
+            </div>
+            <div class="leader-user">
+              <span class="name">{{ l.name }} <small *ngIf="l.isMe">(You)</small></span>
+              <div class="trend" [ngClass]="l.change">
+                <svg *ngIf="l.change === 'up'" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+                <svg *ngIf="l.change === 'down'" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+            <div class="points">{{ l.score }}</div>
+          </div>
+        </div>
+        <div class="leaderboard-footer">
+          <button class="btn btn-secondary full-width">View Global Rankings</button>
+        </div>
+      </section>
+    </div>
+
+  </div>
+</div>

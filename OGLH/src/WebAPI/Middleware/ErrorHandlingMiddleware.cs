@@ -47,12 +47,25 @@ namespace OGLH.Api.Middlewares
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Unhandled exception");
+                _logger.LogError(ex, "Unhandled exception: {Message}", GetFullMessage(ex));
                 var message = _env.IsProduction()
                     ? "An unexpected error occurred. Please try again later."
-                    : ex.Message;
+                    : GetFullMessage(ex);
                 await WriteErrorAsync(ctx, (int)HttpStatusCode.InternalServerError, message);
             }
+        }
+
+        private static string GetFullMessage(Exception ex)
+        {
+            var msgs = new System.Text.StringBuilder();
+            var current = ex;
+            while (current != null)
+            {
+                msgs.Append(current.Message);
+                current = current.InnerException;
+                if (current != null) msgs.Append(" → ");
+            }
+            return msgs.ToString();
         }
 
         private static async Task WriteErrorAsync(HttpContext ctx, int statusCode, string message, Dictionary<string, string[]>? errors = null)

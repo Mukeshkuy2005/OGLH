@@ -17,7 +17,7 @@ import { getErrorMessage } from '../../../../core/api/error.utils';
 export class ClassFormComponent implements OnInit {
   schools: { id: number; name: string }[] = [];
   teachers: SchoolUser[] = [];
-  classData = { name: '', grade: 1, subject: '', teacherId: 0, schoolId: 0 };
+  classData = { name: '', grade: 1, subject: '', section: '', description: '', teacherId: 0, schoolId: 0 };
   loading = false;
   error = '';
 
@@ -70,6 +70,8 @@ export class ClassFormComponent implements OnInit {
       name: this.classData.name.trim(),
       grade: this.classData.grade,
       subject: this.classData.subject.trim() || 'General',
+      section: this.classData.section.trim().toUpperCase() || undefined,
+      description: this.classData.description.trim() || undefined,
       teacherId: this.classData.teacherId,
       schoolId: this.classData.schoolId
     }).subscribe({

@@ -36,7 +36,7 @@ public class LoginUserHandler : IRequestHandler<LoginUserCommand, AuthResultDto>
                 Id = Convert.ToInt32(user.Id.ToString().GetHashCode()),
                 Username = user.Username,
                 Email = user.Email,
-                Role = user.Role.ToString()
+                Role = user.Role
             },
             Token = token
         };

@@ -6,6 +6,7 @@ import { environment } from '../../../environments/environment';
 
 const USER_ID_KEY = 'auth_user_id';
 const SCHOOL_ID_KEY = 'auth_school_id';
+const USER_NAME_KEY = 'auth_user_name';
 
 export interface LoginCredentials {
   email: string;
@@ -64,6 +65,8 @@ export class AuthService {
             this.setUserIdFromToken(response.token);
           if (response.user?.schoolId != null)
             this.setSchoolId(response.user.schoolId);
+          if (response.user?.username)
+            localStorage.setItem(USER_NAME_KEY, response.user.username);
         }
       }),
       catchError(err => throwError(() => err))
@@ -73,16 +76,20 @@ export class AuthService {
   /** 🧠 REGISTER – backend expects username, email, password, role */
   register(credentials: RegisterCredentials): Observable<any> {
     const roleMap: Record<string, string> = {
-      student: 'Student',
-      teacher: 'Teacher',
-      school: 'School'
+      'student': 'Student',
+      'teacher': 'Teacher',
+      'school': 'School',
+      'Student': 'Student',
+      'Teacher': 'Teacher',
+      'School': 'School'
     };
-    const mappedRole = roleMap[credentials.role || 'student'] ?? 'Student';
+    const mappedRole = roleMap[credentials.role] || 'Student';
     const payload = {
       username: credentials.name,
       email: credentials.email,
       password: credentials.password,
-      role: mappedRole
+      role: mappedRole,
+      schoolName: credentials.school
     };
     const url = `${environment.apiUrl}/api/auth/register`;
     return this.http.post<any>(url, payload).pipe(
@@ -97,6 +104,8 @@ export class AuthService {
             this.setUserIdFromToken(response.token);
           if (response.user?.schoolId != null)
             this.setSchoolId(response.user.schoolId);
+          if (response.user?.username)
+            localStorage.setItem(USER_NAME_KEY, response.user.username);
         }
       }),
       catchError(err => throwError(() => err))
@@ -110,6 +119,16 @@ export class AuthService {
 
   getUserRole(): string {
     return localStorage.getItem('auth_role') || '';
+  }
+
+  getCurrentUser(): { username: string; role: string; id?: number } | null {
+    const username = localStorage.getItem(USER_NAME_KEY);
+    if (!username) return null;
+    return {
+      username,
+      role: this.getUserRole(),
+      id: this.getUserId() ?? undefined
+    };
   }
 
   getToken(): string | null {
@@ -168,5 +187,6 @@ export class AuthService {
     localStorage.removeItem('auth_role');
     localStorage.removeItem(USER_ID_KEY);
     localStorage.removeItem(SCHOOL_ID_KEY);
+    localStorage.removeItem(USER_NAME_KEY);
   }
 }

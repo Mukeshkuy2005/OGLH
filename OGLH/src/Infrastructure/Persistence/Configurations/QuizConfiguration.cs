@@ -9,8 +9,8 @@ public class QuizConfiguration : IEntityTypeConfiguration<Quiz>
     public void Configure(EntityTypeBuilder<Quiz> builder)
     {
         builder.HasKey(q => q.Id);
-        builder.Property(q => q.Questions).HasColumnType("jsonb");
-        builder.Property(q => q.CreatedAt).HasDefaultValueSql("now()");
+        builder.Property(q => q.Questions);
+        builder.Property(q => q.CreatedAt);
 
         builder.HasOne(q => q.Lesson)
                .WithMany(l => l.Quizzes)

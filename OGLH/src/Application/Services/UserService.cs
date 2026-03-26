@@ -9,11 +9,13 @@ namespace OGLH.Application.Services
     public class UserService : IUserService
     {
         private readonly IUserRepository _repo;
+        private readonly ISchoolRepository _schoolRepo; // New
         private readonly IPasswordHasher _passwordHasher;
 
-        public UserService(IUserRepository repo, IPasswordHasher passwordHasher)
+        public UserService(IUserRepository repo, ISchoolRepository schoolRepo, IPasswordHasher passwordHasher)
         {
             _repo = repo;
+            _schoolRepo = schoolRepo;
             _passwordHasher = passwordHasher;
         }
 
@@ -46,8 +48,18 @@ namespace OGLH.Application.Services
 
             // Create user (SchoolId required for School role)
             var schoolId = dto.SchoolId;
-            if (role == Role.School && !schoolId.HasValue)
-                schoolId = null;
+            if (role == Role.School && !schoolId.HasValue && !string.IsNullOrEmpty(dto.SchoolName))
+            {
+                var newSchool = new School 
+                { 
+                    Name = dto.SchoolName, 
+                    Location = "Default Location", 
+                    CreatedAt = DateTime.UtcNow 
+                };
+                await _schoolRepo.AddAsync(newSchool);
+                await _schoolRepo.SaveChangesAsync();
+                schoolId = newSchool.Id;
+            }
 
             var user = new User(
                 dto.Username.Trim(),
@@ -70,7 +82,7 @@ namespace OGLH.Application.Services
                     Id = user.Id,
                     Username = user.Username,
                     Email = user.Email,
-                    Role = user.Role.ToString(),
+                    Role = user.Role,
                     SchoolId = user.SchoolId
                 }
             };
@@ -106,7 +118,7 @@ namespace OGLH.Application.Services
                     Id = user.Id,
                     Username = user.Username,
                     Email = user.Email,
-                    Role = user.Role.ToString(),
+                    Role = user.Role,
                     SchoolId = user.SchoolId
                 }
             };

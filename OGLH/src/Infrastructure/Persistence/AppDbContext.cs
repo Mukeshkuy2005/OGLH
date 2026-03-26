@@ -37,9 +37,17 @@ public class AppDbContext : DbContext
             .SelectMany(t => t.GetProperties())
             .Where(p => p.ClrType == typeof(DateTime) || p.ClrType == typeof(DateTime?));
 
-        foreach (var property in dateTimeProperties)
+        if (Database.IsRelational())
         {
-            property.SetColumnType("timestamp without time zone");
+            // 🕒 PostgreSQL timestamps & defaults
+            foreach (var property in dateTimeProperties)
+            {
+                property.SetColumnType("timestamp without time zone");
+                property.SetDefaultValueSql("now()");
+            }
+
+            // 🌐 PostgreSQL JSONB for Quiz
+            modelBuilder.Entity<Quiz>().Property(q => q.Questions).HasColumnType("jsonb");
         }
     }
 }

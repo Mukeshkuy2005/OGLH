@@ -11,4 +11,8 @@ export class LeaderboardService {
   getClassLeaderboard(classId: number): Observable<any[]> {
     return this.gamification.getClassLeaderboard(classId);
   }
+
+  getMyClassLeaderboard(): Observable<any[]> {
+    return this.gamification.getMyClassLeaderboard();
+  }
 }

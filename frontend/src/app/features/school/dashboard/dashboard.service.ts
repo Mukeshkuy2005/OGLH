@@ -41,6 +41,10 @@ export class DashboardService {
     return this.http.get<Student[]>(`${this.base}/dashboard/top-students`);
   }
 
+  getClassSummaries(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.base}/dashboard/class-summary`);
+  }
+
   getPendingSyncs(): Observable<SyncLog[]> {
     return this.http.get<SyncLog[]>(`${this.base}/sync/pending`);
   }

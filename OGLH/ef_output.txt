@@ -1,0 +1,27 @@
+﻿dotnet : C:\OGLH\OGLH\src\Inf
+rastructure\OGLH.Infrastructu
+re.csproj : warning NU1603: 
+OGLH.Application depends on 
+FluentValidation (>= 11.3.1) 
+but FluentValidation 11.3.1 
+was not found. 
+FluentValidation 11.4.0 was 
+resolved instead.
+At line:1 char:1
++ dotnet ef migrations add Ad
+dSectionDescriptionIsActiveTo
+Class --proje ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (C:\OGLH  
+  \OGLH\sr...solved instea   
+ d.:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+Build started...
+Build succeeded.
+More than one DbContext was found. Specify which one to use. Use the '-Context' parameter for PowerShell commands and the '--context' parameter for dotnet commands.

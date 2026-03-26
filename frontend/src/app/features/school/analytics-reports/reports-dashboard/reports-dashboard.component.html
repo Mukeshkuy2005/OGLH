@@ -1,41 +1,102 @@
-<div class="analytics-page">
-  <h1>School Analytics</h1>
-  <p *ngIf="loading" class="loading">Loading analytics...</p>
+<div class="analytics-management-container">
+  <!-- 📈 Key Reports Header -->
+  <header class="action-header">
+    <div class="header-title">
+      <h4>Performance Insights</h4>
+      <p>Comprehensive analytics for school academic performance.</p>
+    </div>
+    <div class="header-actions">
+      <div class="period-pills">
+        <span class="period active">Last 3 Months</span>
+        <span class="period">Last 6 Months</span>
+        <span class="period">This Year</span>
+      </div>
+      <button class="btn btn-primary" (click)="exportReport()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+        Export PDF Report
+      </button>
+    </div>
+  </header>
 
-  <section class="controls">
-    <button class="btn-primary" (click)="exportReport()">Export Report</button>
-  </section>
-
-  <section class="stats-container">
-    <div class="stat-card" *ngFor="let stat of quickStats">
-      <h4>{{ stat.title }}</h4>
-      <p class="value">{{ stat.value }}</p>
+  <!-- 📊 Quick Stats Highlights -->
+  <section class="stats-grid" *ngIf="!loading; else statsSkeleton">
+    <div class="stat-highlight card" *ngFor="let stat of quickStats">
+      <div class="stat-icon-small">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20V16"/></svg>
+      </div>
+      <div class="stat-content">
+        <span class="label">{{ stat.title }}</span>
+        <h3 class="value">{{ stat.value }}</h3>
+      </div>
     </div>
   </section>
 
-  <section class="trend-section">
-    <h3>Attendance Trend</h3>
-    <app-performance-chart></app-performance-chart>
-    <p class="note">Last 6 months trend (placeholder)</p>
-  </section>
-
-  <section class="class-summary">
-    <h3>Classes Summary</h3>
-    <div class="class-row" *ngFor="let cls of classSummary">
-      <span class="class-name">{{ cls.name }}</span>
-      <span>{{ cls.teacher }}</span>
-      <span>{{ cls.students }} students</span>
-      <span [ngClass]="['attendance', cls.status]">{{ cls.attendance }} attendance</span>
-      <span>Grade: {{ cls.grade }}</span>
+  <!-- 📉 Main Analytics Area -->
+  <div class="analytics-main-layout">
+    <div class="card chart-full-card">
+      <div class="card-header border">
+        <div class="card-title-box">
+          <h4>Academic Achievement Trend</h4>
+          <p>Historical scores performance across the school year.</p>
+        </div>
+      </div>
+      <div class="chart-content">
+        <app-performance-chart></app-performance-chart>
+        <div class="chart-footer">
+          <span class="note">Data automatically synced as of {{ today | date:'mediumDate' }}</span>
+        </div>
+      </div>
     </div>
-  </section>
 
-  <section class="top-students">
-    <h3>Top Students</h3>
-    <div class="student-badges">
-      <span class="badge" [ngClass]="student.color" *ngFor="let student of topStudents">
-        {{ student.rank }} {{ student.name }} ({{ student.class }}) — {{ student.score }}
-      </span>
+    <!-- 🏆 Leaders & Classes Grid -->
+    <div class="reports-split-view">
+      <div class="card class-summary-card">
+        <div class="card-header border">
+          <h4>Class Attendance & Grades</h4>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr><th>CLASS</th><th>TEACHER</th><th>ATTENDANCE</th><th>AVG GRADE</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let cls of classSummary">
+                <td><span class="badge blue">{{ cls.name }}</span></td>
+                <td>{{ cls.teacher }}</td>
+                <td>
+                  <div class="attendance-cell">
+                    <div class="attendance-dot" [ngClass]="cls.status"></div>
+                    <span>{{ cls.attendance }}</span>
+                  </div>
+                </td>
+                <td><strong [class.top]="cls.grade === 'A'">{{ cls.grade }}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card top-students-card">
+        <div class="card-header border">
+          <h4>High Merit List</h4>
+        </div>
+        <div class="merit-list">
+          <div class="merit-item" *ngFor="let student of topStudents" [ngClass]="student.color">
+            <span class="rank">#{{ student.rank }}</span>
+            <div class="student-info">
+              <span class="name">{{ student.name }}</span>
+              <span class="class">{{ student.class }}</span>
+            </div>
+            <span class="score">{{ student.score }}</span>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
 </div>
+
+<ng-template #statsSkeleton>
+  <div class="stats-grid">
+    <div class="stat-highlight skeleton" *ngFor="let i of [1,2,3,4]"></div>
+  </div>
+</ng-template>

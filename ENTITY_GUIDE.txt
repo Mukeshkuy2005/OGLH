@@ -1,0 +1,215 @@
+================================================================================
+  OGLH SCHOOL MANAGEMENT SYSTEM
+  Data Entity Reference Guide
+  Generated: 25 March 2026
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 1 — USER MANAGEMENT ENTITY
+(Used when a school admin creates a new Teacher or Student account)
+────────────────────────────────────────────────────────────────────────────────
+
+When you create a new user from the "User Management" page, the following
+fields make up the user entity:
+
+  FIELD           TYPE        REQUIRED   NOTES
+  ─────────────────────────────────────────────────────────────────────────────
+  Name            string      YES        Full name / display name (Username in DB)
+  Email (Gmail)   string      YES        Used as login. Auto-set to
+                                         name@oglh.in if left blank.
+  Password        string      YES        Hashed before storage (never stored plain)
+  Role            enum        YES        "Student" or "Teacher"
+  Class           int (FK)    NO         The Class ID to assign on creation.
+                                         - If Role = Student  → creates an Enrollment
+                                         - If Role = Teacher  → sets Class.TeacherId
+  Section         string      MISSING*   See note below.
+  SchoolId        int (FK)    AUTO       Set automatically from the logged-in
+                                         school admin's context. You never type this.
+  ─────────────────────────────────────────────────────────────────────────────
+
+  * SECTION is NOT a current field in the database. See recommendation below.
+
+HOW SCHOOL LINKING WORKS (Registration Flow):
+  ┌─────────────────────────────────────────────────────────┐
+  │  School Admin logs in                                   │
+  │       ↓                                                 │
+  │  Clicks "Add User" in User Management                   │
+  │       ↓                                                 │
+  │  Fills: Name, Email, Password, Role, Class              │
+  │       ↓                                                 │
+  │  POST /api/school/users                                 │
+  │       ↓                                                 │
+  │  Backend auto-reads SchoolId from the admin's JWT token │
+  │       ↓                                                 │
+  │  Creates User with SchoolId = admin's school            │
+  │       ↓                                                 │
+  │  If ClassId is provided:                                │
+  │    • Role = Student → creates Enrollment record         │
+  │    • Role = Teacher → updates Class.TeacherId           │
+  │       ↓                                                 │
+  │  Student/Teacher can now log in                         │
+  │  They are already linked to the school automatically    │
+  └─────────────────────────────────────────────────────────┘
+
+  IMPORTANT: Students and Teachers do NOT self-register.
+  The school admin creates their accounts. This is how they get linked to
+  the school without needing to enter a school code.
+
+  If you want students to self-register, they must use a CLASS JOIN CODE
+  (already implemented at POST /api/classes/join).
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 2 — "SECTION" FIELD RECOMMENDATION
+────────────────────────────────────────────────────────────────────────────────
+
+  Currently the Class entity has:
+    - Name     (e.g. "Class 10")
+    - Grade    (e.g. 10)
+    - Subject  (e.g. "Mathematics")
+
+  "Section" (e.g. "A", "B", "C") is NOT stored.
+
+  RECOMMENDED: Add Section to the Class entity (backend change needed):
+
+  // In Class.cs
+  public string? Section { get; set; }  // "A", "B", "C", etc.
+
+  Example after change:
+    Class Name: "Class 10"  +  Section: "A"  =  "Class 10-A"
+    Class Name: "Class 10"  +  Section: "B"  =  "Class 10-B"
+
+  This also means the frontend form at /school/manage-classes/form
+  should add a Section input field.
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 3 — MANAGE CLASSES: ENTITY DESIGN
+(What entities hold data for the Classes module)
+────────────────────────────────────────────────────────────────────────────────
+
+  The classes module uses FOUR entities working together:
+
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │  Entity 1: Class                                                         │
+  │  Table: Classes                                                          │
+  │  ─────────────────────────────────────────────────────────────────────  │
+  │  Id          int       Primary key                                       │
+  │  Name        string    Class display name (e.g. "Class 10")             │
+  │  Grade       int       Numeric grade level (e.g. 10)                    │
+  │  Subject     string    Subject being taught (e.g. "Science")            │
+  │  TeacherId   int (FK)  → User (Role=Teacher) who runs this class        │
+  │  SchoolId    int (FK)  → School this class belongs to                   │
+  │  CreatedAt   datetime  Auto-set on creation                             │
+  │                                                                          │
+  │  SUGGESTED ADDITIONS:                                                    │
+  │  Section     string?   "A", "B", "C" (see Section 2 above)             │
+  │  Description string?   Optional class description                       │
+  │  IsActive    bool      To soft-delete/archive classes                   │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │  Entity 2: Enrollment                                                    │
+  │  Table: Enrollments                                                      │
+  │  ─────────────────────────────────────────────────────────────────────  │
+  │  Id          int       Primary key                                       │
+  │  ClassId     int (FK)  → Which class                                    │
+  │  StudentId   int (FK)  → Which student (User with Role=Student)         │
+  │  EnrolledAt  datetime  When they were added                             │
+  │                                                                          │
+  │  PURPOSE: Links many Students to one Class (many-to-many bridge)        │
+  │  One Class can have many Students.                                       │
+  │  One Student can be in many Classes.                                     │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │  Entity 3: ClassJoinCode                                                 │
+  │  Table: ClassJoinCodes                                                   │
+  │  ─────────────────────────────────────────────────────────────────────  │
+  │  Id          int       Primary key                                       │
+  │  ClassId     int (FK)  → Which class this code belongs to               │
+  │  Code        string    8-character code (e.g. "AB12CD34")               │
+  │  ExpiresAt   datetime  Code expires after 30 days                       │
+  │  MaxUses     int?      Optional limit on how many can join               │
+  │  CreatedAt   datetime  When generated                                   │
+  │                                                                          │
+  │  PURPOSE: Allows students to self-join a class by entering a code       │
+  │  instead of the admin manually adding them one by one.                  │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │  Entity 4: Assignment                                                    │
+  │  Table: Assignments                                                      │
+  │  ─────────────────────────────────────────────────────────────────────  │
+  │  Id          int       Primary key                                       │
+  │  LessonId    int (FK)  → Which lesson/content is assigned               │
+  │  ClassId     int (FK)  → Which class receives the assignment            │
+  │  AssignedBy  int (FK)  → Which teacher created it                       │
+  │  AssignedAt  datetime  When the assignment was created                  │
+  │  GameConfig  string?   JSON config for gamified assignments              │
+  │                                                                          │
+  │  PURPOSE: Teacher assigns a lesson/game to a whole class.               │
+  │  Every student in that class then sees this assignment.                 │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 4 — FULL ENTITY RELATIONSHIP DIAGRAM (Text Version)
+────────────────────────────────────────────────────────────────────────────────
+
+  School
+    │
+    ├──< Class (many classes per school)
+    │       │
+    │       ├── Teacher (User, Role=Teacher) [one teacher per class]
+    │       │
+    │       ├──< Enrollment (many students per class)
+    │       │         └── Student (User, Role=Student)
+    │       │
+    │       ├──< ClassJoinCode (codes to join this class)
+    │       │
+    │       └──< Assignment (lessons assigned to this class)
+    │                   └── Lesson (the content)
+    │
+    └──< User (all users: School admin, Teachers, Students)
+              SchoolId → links back to School
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 5 — WHAT TO ADD TO SUPPORT YOUR REQUIREMENTS FULLY
+────────────────────────────────────────────────────────────────────────────────
+
+  To fully support Name, Gmail, Class, Section, and Role in User Management:
+
+  BACKEND CHANGES NEEDED:
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  1. Add Section to Class entity                                         │
+  │     File: OGLH/src/Domain/Entities/Class.cs                            │
+  │     Add:  public string? Section { get; set; }                         │
+  │                                                                         │
+  │  2. Update CreateSchoolUserDto (already has Email optional)            │
+  │     File: OGLH/src/WebAPI/Controllers/SchoolController.cs              │
+  │     Already has: Username, Email, Password, Role, ClassId              │
+  │     No change needed for user creation                                 │
+  │                                                                         │
+  │  3. Run EF Core migration after adding Section field:                  │
+  │     dotnet ef migrations add AddSectionToClass                         │
+  │     dotnet ef database update                                           │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+  FRONTEND CHANGES NEEDED:
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │  1. Add Email field to Add User form in user-list.component.html       │
+  │  2. Add Section dropdown to class-form.component.html                  │
+  │     Values: "A", "B", "C", "D", "E"                                   │
+  │  3. Show class + section together in user table                        │
+  │     e.g. "Class 10-A" instead of just class name                      │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────
+  END OF DOCUMENT
+  For implementation questions, refer to the code at:
+  Backend:  c:\OGLH\OGLH\src\
+  Frontend: c:\OGLH\frontend\src\app\features\school\
+────────────────────────────────────────────────────────────────────────────────

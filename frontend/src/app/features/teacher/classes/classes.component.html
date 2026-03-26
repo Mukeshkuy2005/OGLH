@@ -1,54 +1,113 @@
-<div class="teacher-classes">
-  <h1>My Classes</h1>
+<div class="classes-workspace">
+  <!-- ➕ Action Header -->
+  <div class="workspace-header">
+    <div class="header-info">
+      <p class="subtitle">Managing <strong>{{ classes.length }}</strong> active educational groups.</p>
+    </div>
+    <button class="btn btn-primary" (click)="openForm()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      Initialize New Class
+    </button>
+  </div>
 
-  <button class="add-btn" (click)="openForm()">+ Create Class</button>
+  <!-- 🏢 Class Creation Modal (Premium Context) -->
+  <div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="modal-content-premium card shadow-2xl" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div class="header-icon teal">📚</div>
+        <div class="title-meta">
+          <h2>Create Educational Group</h2>
+          <p>Define the parameters for your new class portal.</p>
+        </div>
+        <button class="close-trigger" (click)="closeForm()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
 
-  <div class="modal" *ngIf="showForm">
-    <div class="modal-content">
-      <h2>Create Class</h2>
-      <form (ngSubmit)="createClass()">
-        <label>Class Name</label>
-        <input type="text" [(ngModel)]="form.name" name="name" placeholder="e.g. 5A" required>
+      <form (ngSubmit)="createClass()" class="modal-form">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label>CLASS IDENTIFIER (NAME)</label>
+            <input type="text" [(ngModel)]="form.name" name="name" placeholder="e.g. Science Grade 8-A" required>
+          </div>
+          <div class="form-field">
+            <label>ACADEMIC GRADE</label>
+            <input type="number" [(ngModel)]="form.grade" name="grade" min="1" max="12" placeholder="8">
+          </div>
+          <div class="form-field">
+            <label>PRIMARY SUBJECT</label>
+            <input type="text" [(ngModel)]="form.subject" name="subject" placeholder="e.g. Physics">
+          </div>
+          <div class="form-field full">
+            <label>ASSOCIATED INSTITUTION</label>
+            <select [(ngModel)]="form.schoolId" name="schoolId" required>
+              <option [value]="0">Select School Institution</option>
+              <option *ngFor="let s of schools" [value]="s.id">{{ s.name }}</option>
+            </select>
+          </div>
+        </div>
 
-        <label>Grade</label>
-        <input type="number" [(ngModel)]="form.grade" name="grade" min="1" max="12">
+        <div *ngIf="message" class="form-alert" [class.error]="error">
+          {{ message }}
+        </div>
 
-        <label>Subject</label>
-        <input type="text" [(ngModel)]="form.subject" name="subject" placeholder="e.g. Math">
-
-        <label>School</label>
-        <select [(ngModel)]="form.schoolId" name="schoolId" required>
-          <option [value]="0">Select school</option>
-          <option *ngFor="let s of schools" [value]="s.id">{{ s.name }}</option>
-        </select>
-
-        <p class="message" [class.error]="error">{{ message }}</p>
-        <div class="modal-actions">
-          <button type="button" (click)="closeForm()">Cancel</button>
-          <button type="submit">Create</button>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeForm()">Discard Changes</button>
+          <button type="submit" class="btn btn-primary">Establish Class</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div class="loading" *ngIf="loading">Loading...</div>
+  <!-- ⏳ Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3]"></div>
+  </div>
 
-  <div class="class-list" *ngIf="!loading && classes.length > 0">
-    <div class="class-card" *ngFor="let c of classes">
-      <div class="class-info">
-        <h4>{{ c.name }}</h4>
-        <p>Grade {{ c.grade }} · {{ c.subject }}</p>
-        <p *ngIf="c.students != null">{{ c.students }} students</p>
+  <!-- 🏢 Main Class Grid -->
+  <div class="class-grid-premium" *ngIf="!loading && classes.length > 0">
+    <div class="class-card-premium card" *ngFor="let c of classes">
+      <div class="card-top">
+        <div class="class-symbol">{{ (c.name || 'C').charAt(0) }}</div>
+        <div class="card-meta">
+          <h3>{{ c.name }}</h3>
+          <span class="subject-badge">{{ c.subject || 'General' }} • GRADE {{ c.grade }}</span>
+        </div>
       </div>
-      <div class="class-actions">
-        <a [routerLink]="['/teacher/progress', c.classId]" class="btn">Progress</a>
-        <button (click)="copyJoinCode(c.classId)">
-          {{ copiedCode ? 'Copied!' : '📋 Join Code' }}
+      
+      <div class="card-stats">
+        <div class="stat-item">
+          <span class="label">ENROLLED</span>
+          <span class="value">{{ c.students || 0 }} Students</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">STATUS</span>
+          <span class="value active-status">Active Portal</span>
+        </div>
+      </div>
+
+      <div class="card-actions-grid">
+        <button class="btn btn-action-teal" [routerLink]="['/teacher/class-progress']">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Analytics
         </button>
-        <button class="delete-btn" (click)="deleteClass(c)">Delete</button>
+        <button class="btn btn-action-blue" (click)="copyJoinCode(c.classId)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          {{ copiedCode ? 'Copied!' : 'Join Code' }}
+        </button>
+        <button class="btn btn-action-danger" (click)="deleteClass(c)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          Terminate
+        </button>
       </div>
     </div>
   </div>
 
-  <p class="empty" *ngIf="!loading && classes.length === 0">No classes yet. Create one to get started.</p>
+  <!-- 🏜️ Empty State -->
+  <div class="empty-state-workspace" *ngIf="!loading && classes.length === 0">
+    <div class="empty-visual">📭</div>
+    <h3>No Educational Groups Found</h3>
+    <p>Your workspace is currently empty. Establish a new class to begin managing students and assignments.</p>
+    <button class="btn btn-primary mt-4" (click)="openForm()">Create First Class</button>
+  </div>
 </div>

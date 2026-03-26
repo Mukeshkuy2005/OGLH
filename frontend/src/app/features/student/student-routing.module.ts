@@ -32,6 +32,11 @@ export const STUDENT_ROUTES: Routes = [
           import('./quiz/quiz.component').then(m => m.QuizComponent)
       },
       {
+        path: 'game/:id',
+        loadComponent: () =>
+          import('../gamification/mini-games/game/game.component').then(m => m.GameComponent)
+      },
+      {
         path: 'progress',
         loadComponent: () =>
           import('./progress-badges/progress-badges.component').then(m => m.ProgressBadgesComponent)
@@ -55,6 +60,11 @@ export const STUDENT_ROUTES: Routes = [
         path: 'mini-games',
         loadComponent: () =>
           import('../gamification/mini-games/math-game/math-game.component').then(m => m.MathGameComponent)
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./settings/settings.component').then(m => m.SettingsComponent)
       },
       {
         path: '',

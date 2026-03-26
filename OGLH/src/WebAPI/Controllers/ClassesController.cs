@@ -64,9 +64,12 @@ namespace OGLH.WebAPI.Controllers
             {
                 Name = request.Name,
                 Grade = request.Grade,
-                Subject = request.Subject,
+                Subject = string.IsNullOrWhiteSpace(request.Subject) ? "General" : request.Subject,
+                Section = request.Section?.Trim().ToUpperInvariant(),
+                Description = request.Description?.Trim(),
+                IsActive = true,
                 TeacherId = request.TeacherId,
-                SchoolId = request.SchoolId,
+                SchoolId = effectiveSchoolId,
                 CreatedAt = DateTime.UtcNow
             };
 
@@ -85,7 +88,7 @@ namespace OGLH.WebAPI.Controllers
             await _auditLog.AddAsync(new AuditLog { UserId = currentUserId, Action = "CreateClass", Details = System.Text.Json.JsonSerializer.Serialize(new { classId = class_.Id, name = class_.Name }), Timestamp = DateTime.UtcNow });
             await _auditLog.SaveChangesAsync();
 
-            return Ok(new { classId = class_.Id, name = class_.Name, joinCode = joinCode.Code });
+            return Ok(new { classId = class_.Id, name = class_.Name, section = class_.Section, grade = class_.Grade, subject = class_.Subject, joinCode = joinCode.Code });
         }
 
         [HttpGet("join-code/{classId}")]
@@ -196,6 +199,9 @@ namespace OGLH.WebAPI.Controllers
                 name = c.Name,
                 grade = c.Grade,
                 subject = c.Subject,
+                section = c.Section,
+                description = c.Description,
+                isActive = c.IsActive,
                 teacherId = c.TeacherId,
                 schoolId = c.SchoolId,
                 teacher = c.Teacher?.Username ?? "—",
@@ -265,7 +271,9 @@ namespace OGLH.WebAPI.Controllers
     {
         public string Name { get; set; } = null!;
         public int Grade { get; set; }
-        public string Subject { get; set; } = null!;
+        public string Subject { get; set; } = "General";
+        public string? Section { get; set; }      // e.g. "A", "B", "C"
+        public string? Description { get; set; }  // optional description
         public int TeacherId { get; set; }
         public int SchoolId { get; set; }
     }
