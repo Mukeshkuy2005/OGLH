@@ -24,6 +24,15 @@
   }
 }
 
+%glass-card {
+  @extend %card;
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-color: var(--border-glass);
+  box-shadow: var(--shadow-lg);
+}
+
 %hover-lift {
   &:hover {
     transform: translateY(-4px);

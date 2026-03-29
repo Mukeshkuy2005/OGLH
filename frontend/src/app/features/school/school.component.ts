@@ -18,7 +18,6 @@ export class SchoolComponent implements OnInit, OnDestroy {
   private schoolsService = inject(SchoolsService);
   private subs = new Subscription();
 
-  isCollapsed = false;
   currentPageTitle = 'Dashboard';
   schoolName = 'OGLH Admin';
   adminName = 'School Admin';
@@ -59,8 +58,8 @@ export class SchoolComponent implements OnInit, OnDestroy {
     this.subs.unsubscribe();
   }
 
-  toggleSidebar() {
-    this.isCollapsed = !this.isCollapsed;
+  logout() {
+    this.router.navigate(['/home']);
   }
 
   onGlobalSearch(q: string): void {
@@ -73,7 +72,7 @@ export class SchoolComponent implements OnInit, OnDestroy {
     const url = this.router.url;
     if (url.includes('user-management')) this.currentPageTitle = 'User Management';
     else if (url.includes('manage-classes')) this.currentPageTitle = 'Manage Classes';
-    else if (url.includes('analytics-reports')) this.currentPageTitle = 'Analytics & Reports';
+    else if (url.includes('analytics-reports')) this.currentPageTitle = 'Analytics';
     else if (url.includes('profile')) this.currentPageTitle = 'My Profile';
     else if (url.includes('settings')) this.currentPageTitle = 'Settings';
     else this.currentPageTitle = 'Dashboard';

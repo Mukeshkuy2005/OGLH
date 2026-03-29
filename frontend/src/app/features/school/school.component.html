@@ -1,84 +1,94 @@
 <div class="app-layout">
-  <!-- 🛰️ Sidebar Navigation -->
-  <aside class="sidebar" [class.collapsed]="isCollapsed">
-    <div class="sidebar-header">
-      <div class="logo-container">
-        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
-        <span class="logo-text" *ngIf="!isCollapsed">{{ schoolName }}</span>
-      </div>
-      <button class="collapse-btn" (click)="toggleSidebar()">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
-    </div>
-
-    <nav class="sidebar-nav">
-      <a routerLink="/school/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-        <span *ngIf="!isCollapsed">Dashboard</span>
-      </a>
-      <a routerLink="/school/user-management" routerLinkActive="active" class="nav-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span *ngIf="!isCollapsed">User Management</span>
-      </a>
-      <a routerLink="/school/manage-classes" routerLinkActive="active" class="nav-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="m3 9 2.45-4.91A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.79 1.09L21 9"/><path d="M12 3v6"/></svg>
-        <span *ngIf="!isCollapsed">Manage Classes</span>
-      </a>
-      <a routerLink="/school/analytics-reports" routerLinkActive="active" class="nav-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-        <span *ngIf="!isCollapsed">Analytics</span>
-      </a>
-      <a routerLink="/school/settings" routerLinkActive="active" class="nav-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span *ngIf="!isCollapsed">Settings</span>
-      </a>
-    </nav>
-
-    <div class="sidebar-footer">
-      <a routerLink="/home" class="logout-btn">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-        <span *ngIf="!isCollapsed">System Logout</span>
-      </a>
-    </div>
-  </aside>
-
-  <!-- 🏗️ Main Content Area -->
-  <div class="main-wrapper">
-    <header class="top-header">
-      <div class="header-left">
-        <div class="breadcrumb">
-          <span>Platform</span> / <span>School Admin</span> / <span>{{ currentPageTitle }}</span>
-        </div>
-        <h1 class="page-title">{{ currentPageTitle }}</h1>
-      </div>
-      <div class="header-right">
-        <div class="search-box">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" placeholder="Search resources, students, classes..."
-                 [(ngModel)]="globalSearch"
-                 (input)="onGlobalSearch(globalSearch)" />
-        </div>
-        <div class="user-profile" routerLink="/school/profile">
-          <div class="avatar">{{ adminInitial }}</div>
-          <div class="user-info">
-            <span class="name">{{ adminName }}</span>
-            <span class="role">Administrator</span>
+  <!-- 🛰️ Enterprise Strategic Navbar -->
+  <nav class="enterprise-navbar glass">
+    <div class="nav-container">
+      <!-- Left: Brand & Context -->
+      <div class="nav-left">
+        <div class="logo-group">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+          <div class="divider"></div>
+          <div class="brand-info">
+            <span class="brand-name">{{ schoolName }}</span>
+            <div class="status-indicator">
+              <span class="dot"></span>
+              <span class="status-text">Cloud Active</span>
+            </div>
           </div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </div>
+      </div>
+
+      <!-- Center: Priority Navigation -->
+      <div class="nav-center">
+        <div class="nav-links-wrapper">
+          <a routerLink="/school/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+            <span>Dashboard</span>
+          </a>
+          <a routerLink="/school/user-management" routerLinkActive="active" class="nav-link">
+            <span>Users</span>
+          </a>
+          <a routerLink="/school/manage-classes" routerLinkActive="active" class="nav-link">
+            <span>Classes</span>
+          </a>
+          <a routerLink="/school/analytics-reports" routerLinkActive="active" class="nav-link">
+            <span>Analytics</span>
+          </a>
+          <a routerLink="/school/settings" routerLinkActive="active" class="nav-link">
+            <span>Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Search & Identity -->
+        <div class="nav-right">
+        <div class="search-compact">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Jump to..." [(ngModel)]="globalSearch" (input)="onGlobalSearch(globalSearch)" />
+        </div>
+
+        <div class="action-divider"></div>
+
+        <!-- Integrated Circular Profile & Exit Context -->
+        <div class="profile-command-center">
+          <div class="avatar-circle" routerLink="/school/profile" [title]="adminName + ' • Administration'">
+            {{ adminInitial }}
+            <!-- Status ring or decoration could go here -->
+          </div>
+          
+          <button (click)="logout()" class="exit-action-circle" title="Secure Logout">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🏗️ Main Content Stage -->
+  <div class="main-stage">
+    <header class="context-subheader">
+      <div class="subheader-content">
+        <div class="breadcrumb">
+          <span class="root">School Admin</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          <span class="current">{{ currentPageTitle }}</span>
+        </div>
+        <h1 class="stage-title">{{ currentPageTitle }}</h1>
       </div>
     </header>
 
-    <main class="content-view animate-in">
+    <main class="content-viewport animate-in">
       <router-outlet></router-outlet>
     </main>
 
-    <footer class="main-footer">
-      <span>© 2025 OGLH Learning Platform • Enterprise Edition</span>
-      <div class="footer-links">
-        <a href="mailto:support@oglh.in">Help Center</a>
-        <a routerLink="/school/settings">Documentation</a>
-        <a href="#">Privacy Policy</a>
+    <footer class="enterprise-footer">
+      <div class="footer-inner">
+        <span class="copyright">© 2025 OGLH Platform. Enterprise Grade Security Enabled.</span>
+        <div class="footer-actions">
+          <a href="#">Help & Support</a>
+          <span class="sep">•</span>
+          <a routerLink="/school/settings">Cloud Config</a>
+          <span class="sep">•</span>
+          <a href="#">Privacy</a>
+        </div>
       </div>
     </footer>
   </div>

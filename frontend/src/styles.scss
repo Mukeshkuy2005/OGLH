@@ -1,9 +1,12 @@
+@use './styles/shared' as *;
+
 /* 
   OGLH - ENTERPRISE DESIGN SYSTEM (V2)
   Powered by Modern CSS, HSL logic, and Premium Aesthetics
 */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
 
 :root {
   /* --- 🎨 Core Color Essence (HSL-based for perfect coordination) --- */
@@ -105,12 +108,12 @@ h1, h2, h3, h4, h5, h6 {
 /* --- 💧 Smooth Scroll --- */
 html { scroll-behavior: smooth; }
 
-@use './styles/shared' as *;
+
 
 /* --- 🧊 Global Components --- */
 .card {
-  /* @extend %card; */
-  &.hover-lift { /* @extend %hover-lift; */ }
+  @extend %card;
+  &.hover-lift { @extend %hover-lift; }
 }
 
 .glass {
@@ -120,12 +123,12 @@ html { scroll-behavior: smooth; }
   box-shadow: var(--shadow-lg);
 }
 
-/* .hover-lift { @extend %hover-lift; } */
+.hover-lift { @extend %hover-lift; } 
 
 /* --- 🔘 Buttons --- */
-/* .btn { @extend %btn; } */
-/* .btn-primary { @extend %btn-primary; } */
-/* .btn-secondary { @extend %btn-secondary; } */
+.btn { @extend %btn; }
+.btn-primary { @extend %btn-primary; }
+.btn-secondary { @extend %btn-secondary; }
 
 .btn-ghost {
   background: transparent;
@@ -134,9 +137,9 @@ html { scroll-behavior: smooth; }
 }
 
 /* --- 📝 Form Styles --- */
-/* .form-input { @extend %form-input; } */
+.form-input { @extend %form-input; } 
 
-/* .animate-fade-in { @extend %animate-fade-in; } */
+.animate-fade-in { @extend %animate-fade-in; } 
 
 /* --- 📊 Utils --- */
 .text-gradient {
@@ -146,7 +149,7 @@ html { scroll-behavior: smooth; }
   -webkit-text-fill-color: transparent;
 }
 
-/* .badge { @extend %badge; } */
+.badge { @extend %badge; } 
 
 .badge-success { background: #dcfce7; color: #166534; }
 .badge-danger { background: #fee2e2; color: #991b1b; }
