@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Observable, startWith } from 'rxjs';
 import { DashboardService, DashboardStats, Student, SyncLog } from './dashboard.service';
+import { SchoolsService } from '../../../core/api/schools.service';
 
 @Component({
   selector: 'school-dashboard',
@@ -15,6 +16,9 @@ import { DashboardService, DashboardStats, Student, SyncLog } from './dashboard.
 })
 export class DashboardComponent implements OnInit {
   private dashboardService = inject(DashboardService);
+  private schoolsService = inject(SchoolsService);
+
+  schoolName = 'OGLH Admin';
 
   // Observables exposed to template
   stats$!: Observable<DashboardStats>;
@@ -26,6 +30,7 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.load();
+    this.schoolsService.schoolName$.subscribe(name => this.schoolName = name);
   }
 
   load() {

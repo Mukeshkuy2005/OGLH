@@ -60,7 +60,14 @@ type ProfileTab = 'overview' | 'contact' | 'operational';
               <p>Basic information used across the platform for registration and reports.</p>
             </div>
             <div class="form-grid">
-              <div class="form-group full">
+              <div class="form-group">
+                <label>Registered Administrator</label>
+                <div class="readonly-field">
+                  <span class="user-id-name">{{ schoolData?.adminName || 'Mukesh Kumar' }}</span>
+                  <span class="tag">System User</span>
+                </div>
+              </div>
+              <div class="form-group">
                 <label>Institution Official Name</label>
                 <input type="text" [(ngModel)]="editData.schoolName" placeholder="Enter formal school name">
               </div>

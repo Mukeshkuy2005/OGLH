@@ -3,8 +3,75 @@
 .dashboard-container {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 3.5rem;
   animation: animate-fade-in;
+}
+
+/* 🏰 Institutional Welcome */
+.dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3rem 4rem;
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-premium);
+  background-image: 
+    radial-gradient(at 100% 0%, hsla(var(--p-h), 20%, 95%, 1) 0, transparent 40%),
+    url("https://www.transparenttextures.com/patterns/cubes.png");
+
+  .welcome-text {
+    .greeting {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .institution-name {
+      margin: 0;
+      font-size: 3rem;
+      font-weight: 950;
+      color: var(--text-main);
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+  }
+
+  .live-stats-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-surface-2);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+
+    .live-dot {
+      width: 8px; height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--success);
+      animation: pulse 2s infinite;
+    }
+  }
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0.5; transform: scale(0.9); }
+}
+
+@keyframes animate-slide-down {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* 📊 Stats Grid */

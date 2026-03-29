@@ -1,4 +1,16 @@
 <div class="dashboard-container">
+  <!-- 🏰 Institutional Welcome -->
+  <div class="dashboard-welcome animate-slide-down">
+     <div class="welcome-text">
+        <span class="greeting">Institutional Control Center</span>
+        <h2 class="institution-name">{{ schoolName }}</h2>
+     </div>
+     <div class="live-stats-badge">
+        <span class="live-dot"></span>
+        <span>Real-time Sync Active</span>
+     </div>
+  </div>
+
   <!-- 📈 Key Stats Section -->
   <section class="stats-grid" *ngIf="stats$ | async as stats; else statsSkeleton">
     <div class="stat-card blue">
