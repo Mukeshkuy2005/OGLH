@@ -450,15 +450,15 @@ namespace OGLH.Infrastructure.Repositories
 
         public async Task<SchoolDashboardStats> GetSchoolStatsAsync(int schoolId)
         {
-            var classIds = await _context.Classes.Where(c => c.SchoolId == schoolId).Select(c => c.Id).ToListAsync();
-            var teacherIds = await _context.Classes.Where(c => c.SchoolId == schoolId).Select(c => c.TeacherId).Distinct().ToListAsync();
-            var studentIds = await _context.Enrollments.Where(e => classIds.Contains(e.ClassId)).Select(e => e.StudentId).Distinct().ToListAsync();
+            var totalStudents = await _context.Users.CountAsync(u => u.SchoolId == schoolId && u.Role == Domain.Enums.Role.Student);
+            var totalTeachers = await _context.Users.CountAsync(u => u.SchoolId == schoolId && u.Role == Domain.Enums.Role.Teacher);
+            var totalClasses = await _context.Classes.CountAsync(c => c.SchoolId == schoolId);
 
             return new SchoolDashboardStats
             {
-                TotalStudents = studentIds.Count,
-                TotalTeachers = teacherIds.Count,
-                TotalClasses = classIds.Count,
+                TotalStudents = totalStudents,
+                TotalTeachers = totalTeachers,
+                TotalClasses = totalClasses,
                 PendingSyncs = 0 // Placeholder until device sync model exists
             };
         }

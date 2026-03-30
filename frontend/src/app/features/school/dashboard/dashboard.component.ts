@@ -29,12 +29,12 @@ export class DashboardComponent implements OnInit {
   }
 
   load() {
-    // Attempt to load from service, but provide immediate mock data for a "wow" first impression
-    const mockStats: DashboardStats = {
-      totalStudents: 1240,
-      totalTeachers: 48,
-      totalClasses: 32,
-      pendingSyncs: 5
+    // Attempt to load from service, but provide neutral mock data (0) while fetching real institution stats
+    const neutralStats: DashboardStats = {
+      totalStudents: 0,
+      totalTeachers: 0,
+      totalClasses: 0,
+      pendingSyncs: 0
     };
 
     const mockStudents: Student[] = [
@@ -51,8 +51,8 @@ export class DashboardComponent implements OnInit {
       { deviceId: 'TAB-8821', user: 'Teacher Anita', lastAttempt: '3 hours ago' }
     ];
 
-    // Initialize with mock data, then try to fetch real data
-    this.stats$ = this.dashboardService.getStats().pipe(startWith(mockStats));
+    // Initialize with neutral data, then try to fetch real data
+    this.stats$ = this.dashboardService.getStats().pipe(startWith(neutralStats));
     this.topStudents$ = this.dashboardService.getTopStudents().pipe(startWith(mockStudents));
     this.pendingSyncs$ = this.dashboardService.getPendingSyncs().pipe(startWith(mockSyncs));
   }

@@ -3,8 +3,14 @@
 .dashboard-container {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2.5rem;
   animation: animate-fade-in;
+}
+
+.section-header {
+  margin-bottom: -1rem;
+  .section-title { font-size: 1.75rem; font-weight: 800; color: var(--text-main); margin: 0; letter-spacing: -0.03em; }
+  .section-subtitle { font-size: 0.95rem; color: var(--text-muted); margin: 0.4rem 0 0; font-weight: 600; }
 }
 
 /* 📊 Stats Grid */

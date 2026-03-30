@@ -1,5 +1,10 @@
 <div class="dashboard-container">
   <!-- 📈 Key Stats Section -->
+  <header class="section-header">
+     <h2 class="section-title">Institutional Overview</h2>
+     <p class="section-subtitle">Real-time counts of your school hierarchy and sync state.</p>
+  </header>
+
   <section class="stats-grid" *ngIf="stats$ | async as stats; else statsSkeleton">
     <div class="stat-card blue">
       <div class="stat-icon">
