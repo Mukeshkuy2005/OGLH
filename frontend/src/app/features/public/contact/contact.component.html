@@ -1,56 +1,112 @@
-<main class="contact-container">
-  <section class="contact-hero">
-    <h2>Let’s Connect</h2>
-    <p>
-      Have questions about OGLH? Want to bring gamified learning to your school?  
-      We’d love to hear from you!
-    </p>
-  </section>
+<main class="contact-page fade-in">
+  <!-- 🛰️ Contact Hero -->
+  <header class="contact-header">
+    <div class="container">
+      <div class="header-inner animate-slide-up">
+        <span class="badge-accent">Support & Inquiries</span>
+        <h1>How can we <span class="text-gradient">help you?</span></h1>
+        <p>Whether you're a school administrator or a curious student, we're here to provide the support and answers you need.</p>
+      </div>
+    </div>
+  </header>
 
-  <section class="contact-content">
-    <!-- Contact Form -->
-    <form (ngSubmit)="onSubmit()" class="contact-form">
-      <input
-        type="text"
-        [(ngModel)]="name"
-        name="name"
-        placeholder="Your Name"
-        required
-      />
-      <input
-        type="email"
-        [(ngModel)]="email"
-        name="email"
-        placeholder="Your Email"
-        required
-      />
-      <textarea
-        [(ngModel)]="message"
-        name="message"
-        placeholder="Your Message"
-        rows="5"
-        required
-      ></textarea>
+  <!-- 📧 Contact Interface -->
+  <section class="contact-interface">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Left: Information Cards -->
+        <div class="contact-info-cards animate-slide-left">
+          <div class="info-card glass hvr-lift">
+            <div class="card-icon">💌</div>
+            <div class="card-body">
+              <h3>Email Us</h3>
+              <p>For general inquiries and support.</p>
+              <a href="mailto:support&#64;oglh.com" class="info-link">support&#64;oglh.com</a>
+            </div>
+          </div>
+          
+          <div class="info-card glass hvr-lift">
+            <div class="card-icon">📍</div>
+            <div class="card-body">
+              <h3>Visit Us</h3>
+              <p>Our headquarters in the tech hub.</p>
+              <address>Bengaluru, KA, India</address>
+            </div>
+          </div>
+          
+          <div class="info-card glass hvr-lift">
+            <div class="card-icon">📞</div>
+            <div class="card-body">
+              <h3>Call Support</h3>
+              <p>Mon - Fri, 9am - 6pm IST</p>
+              <a href="tel:+919876543210" class="info-link">+91 98765 43210</a>
+            </div>
+          </div>
 
-      <button type="submit" class="btn-primary" [disabled]="isSending">
-        {{ isSending ? 'Sending...' : 'Send Message' }}
-      </button>
+          <!-- Quick FAQ / Support links -->
+          <div class="support-links glass">
+            <h4>Quick Support</h4>
+            <ul>
+              <li><a href="#">Help Center Overview</a></li>
+              <li><a href="#">Teacher Resources</a></li>
+              <li><a href="#">API Documentation</a></li>
+            </ul>
+          </div>
+        </div>
 
-      <p class="form-message" [ngStyle]="{ color: messageColor }">
-        {{ formMessage }}
-      </p>
-    </form>
+        <!-- Right: Modern Form Card -->
+        <div class="contact-form-container animate-slide-right">
+          <div class="form-card glass">
+            <div class="form-header">
+              <h2>Send us a Message</h2>
+              <p>Fill out the form below and our team will get back to you within 24 hours.</p>
+            </div>
+            
+            <form (ngSubmit)="onSubmit()" class="premier-form">
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="name">Full Name</label>
+                  <input type="text" id="name" [(ngModel)]="name" name="name" placeholder="John Doe" required />
+                </div>
+                <div class="field-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" [(ngModel)]="email" name="email" placeholder="john@example.com" required />
+                </div>
+              </div>
+              
+              <div class="field-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" [(ngModel)]="message" name="message" placeholder="Tell us how we can help..." rows="5" required></textarea>
+              </div>
 
-    <!-- Contact Info -->
-    <div class="contact-info">
-      <h3>Contact Details</h3>
-      <p>📧 Email: <a href="mailto:support&#64;oglh.com">support&#64;oglh.com</a></p>
-      <p>📍 Location: Bengaluru, India</p>
-      <p>📞 Phone: +91 98765 43210</p>
+              <div class="form-footer">
+                <button type="submit" class="btn-submit" [disabled]="isSending">
+                  <span *ngIf="!isSending">Send Message</span>
+                  <span *ngIf="isSending">Transporting...</span>
+                  <span class="icon">🚀</span>
+                </button>
+                
+                <p *ngIf="formMessage" class="feedback-msg" [ngClass]="{'success': messageColor === 'green', 'error': messageColor === 'red'}">
+                  {{ formMessage }}
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <p>&copy; 2025 OGLH. All rights reserved.</p>
+<footer class="contact-footer minimal-footer">
+  <div class="container">
+    <div class="footer-layout">
+      <div class="footer-copy">&copy; 2026 OGLH Platform. Empowering Excellence.</div>
+      <div class="social-links">
+        <a href="#">TW</a>
+        <a href="#">LN</a>
+        <a href="#">IG</a>
+      </div>
+    </div>
+  </div>
 </footer>

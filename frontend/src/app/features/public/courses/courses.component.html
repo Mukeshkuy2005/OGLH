@@ -1,41 +1,114 @@
-<main class="courses-container">
-    <section class="courses-hero">
-      <h2>Gamified Learning for Grades 6–12</h2>
-      <p>Explore interactive STEM courses designed to make science and technology come alive — even offline.</p>
-    </section>
+<main class="courses-page">
+  <!-- 🌊 Courses Hero -->
+  <header class="courses-hero">
+    <div class="hero-bg"></div>
+    <div class="container animate-slide-down">
+      <span class="badge-premium">Explore Curriculum</span>
+      <h1>Master Skills with <span class="text-gradient">Gamified Courses</span></h1>
+      <p>Dive into interactive STEM modules designed for modern education. Learn through discovery, solve challenges, and earn your place on the leaderboard.</p>
+    </div>
+  </header>
 
-    <!-- Filter Buttons -->
-    <section class="course-filters">
-      <button
-        *ngFor="let btn of gradeButtons"
-        class="filter-btn"
-        [class.active]="selectedGrade() === btn.value"
-        (click)="filterCourses(btn.value)">
-        {{ btn.label }}
-      </button>
-    </section>
-
-    <!-- Course Cards -->
-    <section class="course-list">
-      <div
-        *ngFor="let course of filteredCourses()"
-        class="course-card"
-        [attr.data-grade]="course.grade">
-        <img [src]="course.image" [alt]="course.title">
-        <h3>{{ course.title }}</h3>
-        <p>{{ course.description }}</p>
-        <span class="tag">{{ course.tag }}</span>
+  <!-- 🔍 Course Explorer Section -->
+  <section class="course-explorer">
+    <div class="container">
+      <!-- Sticky Filter Bar -->
+      <div class="filter-bar-sticky glass">
+        <div class="filter-label">Filter by Grade:</div>
+        <div class="filter-actions">
+          <button
+            *ngFor="let btn of gradeButtons"
+            class="filter-pill"
+            [class.active]="selectedGrade() === btn.value"
+            (click)="filterCourses(btn.value)">
+            {{ btn.label }}
+          </button>
+        </div>
+        <div class="search-mini">
+          <input type="text" placeholder="Search courses..." />
+          <span class="icon">🔍</span>
+        </div>
       </div>
-    </section>
 
-    <!-- CTA -->
-    <section class="course-cta">
-      <h3>Want to bring OGLH to your school?</h3>
-      <p>Empower your students with interactive offline learning experiences.</p>
-      <a routerLink="/contact" class="btn-primary">Request a Demo</a>
-    </section>
-  </main>
+      <!-- Course Cards Grid -->
+      <div class="course-grid">
+        <div
+          *ngFor="let course of filteredCourses(); let i = index"
+          class="course-card-premium"
+          [style.animation-delay]="(i * 0.1) + 's'"
+          [attr.data-grade]="course.grade">
+          
+          <div class="card-image-wrapper">
+            <img [src]="course.image" [alt]="course.title" class="card-img" onerror="this.src='https://placehold.co/600x400?text=Course+Preview'">
+            <div class="card-overlay">
+              <button class="btn-secondary-glass">Course Details</button>
+            </div>
+            <div class="grade-tag">{{ course.grade }}</div>
+          </div>
 
-  <footer class="site-footer">
-    <p>&copy; 2025 OGLH. All rights reserved.</p>
-  </footer>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="tag-accent">{{ course.tag }}</span>
+              <div class="rating">⭐ 4.9</div>
+            </div>
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.description }}</p>
+            
+            <div class="card-footer">
+              <div class="info-group">
+                <span class="icon">🕑</span>
+                <span>12+ Modules</span>
+              </div>
+              <div class="info-group">
+                <span class="icon">🎓</span>
+                <span>3.4k Students</span>
+              </div>
+            </div>
+            
+            <button class="btn-enroll">Start Learning</button>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="filteredCourses().length === 0" class="empty-results">
+          <div class="empty-icon">📂</div>
+          <h3>No courses found</h3>
+          <p>Try adjusting your filters or search criteria.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📢 Strategic CTA -->
+  <section class="school-outreach">
+    <div class="container">
+      <div class="outreach-card glass">
+        <div class="outreach-content">
+          <h2>Transform Your School's Digital Education</h2>
+          <p>Join hundreds of forward-thinking institutions using OGLH to deliver world-class learning experiences, even in low-bandwidth environments.</p>
+          <div class="outreach-actions">
+            <a routerLink="/contact" class="btn-primary-glow">Inquiry for Schools</a>
+            <a routerLink="/about" class="btn-text">Learn about our methodology →</a>
+          </div>
+        </div>
+        <div class="outreach-visual">
+          <div class="glow-circle"></div>
+          <div class="icon-stack">✨</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="minimal-footer">
+  <div class="container">
+    <div class="footer-layout">
+      <div class="footer-copy">&copy; 2026 OGLH Platform. Empowering Excellence.</div>
+      <div class="footer-links">
+        <a routerLink="/home">Home</a>
+        <a routerLink="/about">About</a>
+        <a routerLink="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>

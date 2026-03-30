@@ -1,16 +1,98 @@
-<section class="hero">
-  <h1>Online Gamified Learning for Every Student</h1>
-  <p>Empowering schools to deliver engaging lessons anytime — even without internet.</p>
-  <a routerLink="/courses" class="btn-primary">Explore Courses</a>
+<section class="hero-v2">
+  <div class="hero-container">
+    <div class="hero-content animate-slide-up">
+      <div class="badge-accent">✨ The Future of Education</div>
+      <h1 class="text-gradient">Online Gamified Learning<br />for Every Student</h1>
+      <p class="hero-desc">Empowering schools to deliver engaging lessons anytime — even without internet. We turn learning into an interactive adventure that students love.</p>
+      
+      <div class="hero-actions">
+        <a routerLink="/courses" class="btn-hero-primary shimmer-effect">
+          <span>Explore Courses</span>
+          <span class="btn-icon">→</span>
+        </a>
+        <a routerLink="/about" class="btn-hero-secondary">Discover OGLH</a>
+      </div>
+      
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">15K+</span>
+          <span class="stat-label">Students Online</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Schools Joined</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">98%</span>
+          <span class="stat-label">Success Rate</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-visual animate-fade-in-slow">
+      <div class="mockup-frame">
+        <img src="assets/hero-mockup.png" alt="OGLH Dashboard" class="hero-image" />
+        <div class="floating-card offline-badge">
+          <span class="icon">📶</span>
+          <div class="badge-text">
+            <strong>Offline Mode</strong>
+            <span>Active Anywhere</span>
+          </div>
+        </div>
+        <div class="floating-card quiz-badge">
+          <span class="icon">🏆</span>
+          <div class="badge-text">
+            <strong>Top Scorer</strong>
+            <span>+120 XP Points</span>
+          </div>
+        </div>
+      </div>
+      <div class="visual-glow"></div>
+    </div>
+  </div>
 </section>
 
-<section class="features">
-  <h2>Why Choose OGLH?</h2>
-  <div class="feature-grid">
-    <div class="feature-card">🎮 Gamified Lessons</div>
-    <div class="feature-card">📶 Offline Access</div>
-    <div class="feature-card">📊 Real-Time Tracking</div>
-    <div class="feature-card">🌍 Multilingual Support</div>
+<section class="trust-brands">
+  <div class="brands-wrapper">
+    <span class="trust-label">Trusted by Innovation-focused Schools Worldwide</span>
+    <div class="brand-icons">
+      <span class="brand-item">ED-CHAMPIONS</span>
+      <span class="brand-item">GLOBAL-EDU</span>
+      <span class="brand-item">SQUASH-ACADEMY</span>
+      <span class="brand-item">FUTURE-LEADERS</span>
+    </div>
+  </div>
+</section>
+
+<section class="features-enhanced">
+  <div class="section-header">
+    <span class="sub-title">CORE ADVANTAGES</span>
+    <h2>Why Choose OGLH?</h2>
+    <p>Our platform is engineered for engagement and accessibility.</p>
+  </div>
+  <div class="feature-grid-modern">
+    <div class="feature-card-v2">
+        <div class="card-icon">🎮</div>
+        <h3>Gamified Lessons</h3>
+        <p>Interactive levels, badges, and rewards turn studying into playtime.</p>
+    </div>
+    <div class="feature-card-v2">
+        <div class="card-icon">📶</div>
+        <h3>Offline Access</h3>
+        <p>Zero internet? No problem. Full curriculum access anywhere, anytime.</p>
+    </div>
+    <div class="feature-card-v2">
+        <div class="card-icon">📊</div>
+        <h3>Progress Tracking</h3>
+        <p>Real-time analytics for students and detailed insights for teachers.</p>
+    </div>
+    <div class="feature-card-v2">
+        <div class="card-icon">🌍</div>
+        <h3>Global Reach</h3>
+        <p>Multilingual support tailored for diverse educational ecosystems.</p>
+    </div>
   </div>
 </section>
 
@@ -54,62 +136,113 @@
 </div>
    
   </section>
-  <section class="auth-section">
-  <div class="auth-container" [class.flipped]="isFlipped">
-    
-    <!-- Login Form -->
-    <div class="auth-card front">
-      <h2>Login</h2>
-      <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
-        <input formControlName="email" type="email" placeholder="Email" />
-        <input formControlName="password" type="password" placeholder="Password" />
-        <button type="submit" [disabled]="loginForm.invalid">Login</button>
-      </form>
-      <p>Don't have an account? 
-        <a (click)="flipCard()">Register</a>
-      </p>
-    </div>
-
-    <!-- Register Form -->
-    <div class="auth-card back">
-      <h2>Register</h2>
-      <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
-        <input formControlName="name" type="text" placeholder="Full Name" />
-        <input formControlName="email" type="email" placeholder="Email" />
-        <input formControlName="password" type="password" placeholder="Password" />
-        <input formControlName="confirmPassword" type="password" placeholder="Confirm Password" />
-       
-        
-        <input formControlName="schoolName" type="text" placeholder="School Name (optional)" />
-        <button type="submit" [disabled]="registerForm.invalid">Register</button>
-      </form>
-      <p>Already have an account? 
-        <a (click)="flipCard()">Login</a>
-      </p>
-    </div>
-  </div>
-</section>
 
 </main>
 
-<section class="testimonials">
-  <h2>What Our Students Say</h2>
-  <div class="testimonial-grid">
-    <div class="testimonial-card">
-      <p>“The lessons are fun and easy to understand. I’ve improved so much!”</p>
-      <span>- Aditi, Grade 8</span>
+<section class="testimonials-v2">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="sub-title">SUCCESS STORIES</span>
+      <h2>Voice of Our Community</h2>
+      <p>Transforming classrooms, one interaction at a time.</p>
     </div>
-    <div class="testimonial-card">
-      <p>“The offline feature is a lifesaver in our village. Excellent idea!”</p>
-      <span>- Rahul, Teacher</span>
-    </div>
-    <div class="testimonial-card">
-      <p>“Feels like playing a game while learning. 10/10!”</p>
-      <span>- Sneha, Student</span>
+    <div class="tester-grid">
+      <div class="tester-card glass">
+        <div class="tester-meta">
+          <div class="tester-quote">“The offline feature is a life-changer. Our students can finally access high-quality content without needing a router in every room.”</div>
+          <div class="tester-info">
+            <div class="avatar">👨‍🏫</div>
+            <div class="info-text">
+              <strong>Arjun Mehta</strong>
+              <span>Principal, Vidya Academy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tester-card glass">
+        <div class="tester-meta">
+          <div class="tester-quote">“Learning feels like a game now! I’ve never seen my grade 8 students so excited about algebra before. 10/10 platform.”</div>
+          <div class="tester-info">
+            <div class="avatar">👩‍🔬</div>
+            <div class="info-text">
+              <strong>Sneha Kapoor</strong>
+              <span>Science Teacher</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tester-card glass">
+        <div class="tester-meta">
+          <div class="tester-quote">“I love earning XP for every lesson. It makes me want to study more so I can stay at the top of the leaderboard!”</div>
+          <div class="tester-info">
+            <div class="avatar">🎓</div>
+            <div class="info-text">
+              <strong>Rohan S.</strong>
+              <span>Grade 9 Student</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<footer class="site-footer">
-  <p>&copy; 2025 Our School. All rights reserved.</p>
+<section class="faq-section">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-content">
+        <h2>Supporting your journey with <span class="text-gradient">OGLH</span></h2>
+        <p>Common questions about our platform and how we help educational institutions succeed.</p>
+        <div class="faq-cta">
+          <p>Still have questions?</p>
+          <a routerLink="/contact" class="btn-text">Connect with an Expert →</a>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <details>
+            <summary>How does the offline mode work?</summary>
+            <p>Our platform pre-downloads course modules to the device's local storage. Students can interact with lessons, take quizzes, and progress through levels without an active internet connection. Data syncs once a connection is detected.</p>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>What grades do you support?</summary>
+            <p>We provide comprehensive, gamified curriculum for Grades 6 through 12, covering STEM subjects and regional language support.</p>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>Is OGLH free for public schools?</summary>
+            <p>We offer specialized licensing for public institutions through our "Edu-Impact" program. Contact our sales team for dynamic pricing models.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="main-footer minimal-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo-icon">🌻</span>
+        <span class="logo-text">OGLH</span>
+      </div>
+      <div class="footer-nav">
+        <a routerLink="/home">Home</a>
+        <a routerLink="/about">About</a>
+        <a routerLink="/courses">Courses</a>
+        <a routerLink="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 OGLH Educational Platform. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#">X</a>
+        <a href="#">LD</a>
+        <a href="#">GH</a>
+      </div>
+    </div>
+  </div>
 </footer>

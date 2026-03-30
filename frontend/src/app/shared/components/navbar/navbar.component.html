@@ -1,13 +1,56 @@
+<div class="scroll-progress-container">
+  <div class="scroll-progress-bar"></div>
+</div>
+
 <header class="navbar">
-  <a routerLink="/home" class="logo">
-    <span class="logo-icon">🌻</span>
-    <span>OGLH</span>
-  </a>
-  <nav class="nav-links">
-    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
-    <a routerLink="/about" routerLinkActive="active">About</a>
-    <a routerLink="/courses" routerLinkActive="active">Courses</a>
-    <a routerLink="/contact" routerLinkActive="active">Contact</a>
-    <a routerLink="/login" routerLinkActive="active" class="btn-login">Login</a>
-  </nav>
+  <div class="navbar-wrapper">
+    <!-- Logo Section -->
+    <a routerLink="/home" class="logo" (click)="closeMenu()">
+      <div class="logo-icon-wrapper">
+        <span class="logo-icon">🌻</span>
+        <div class="logo-glow"></div>
+      </div>
+      <span class="logo-text">OGLH</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="nav-links" [class.open]="isMenuOpen">
+      <div class="nav-links-inner">
+        <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">
+          <span>Home</span>
+        </a>
+        <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">
+          <span>About</span>
+        </a>
+        <a routerLink="/courses" routerLinkActive="active" (click)="closeMenu()">
+          <span>Courses</span>
+        </a>
+        <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
+          <span>Contact</span>
+        </a>
+        
+        <div class="nav-actions-mobile">
+          <a routerLink="/login" class="btn-login" (click)="closeMenu()">Login</a>
+      
+        </div>
+      </div>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="navbar-actions">
+      <div class="desktop-actions">
+        <a routerLink="/login" class="btn-ghost" routerLinkActive="active">Login</a>
+       
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </button>
+    </div>
+  </div>
 </header>
