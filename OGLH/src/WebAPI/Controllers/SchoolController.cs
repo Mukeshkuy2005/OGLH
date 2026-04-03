@@ -168,14 +168,39 @@ namespace OGLH.WebAPI.Controllers
             if (sid == 0 || !sid.HasValue)
                 return Ok(Array.Empty<object>());
             
-            var users = await _userRepository.GetUsersForSchoolAsync(sid.Value);
-            var response = users.Select(u => new
+            var uList = (await _userRepository.GetUsersForSchoolAsync(sid.Value)).ToList();
+            var allCls = (await _classRepository.GetBySchoolIdWithDetailsAsync(sid.Value)).ToList();
+
+            // Direct lookups
+            var tMap = allCls.Where(c => c.TeacherId > 0).ToDictionary(c => c.TeacherId, c => c.Name);
+            var sMap = new Dictionary<int, string>();
+            foreach (var c in allCls)
             {
-                id = u.Id,
-                name = u.Username,
-                email = u.Email,
-                role = u.Role.ToString()
+                if (c.Enrollments != null)
+                {
+                    foreach (var e in c.Enrollments)
+                    {
+                        if (!sMap.ContainsKey(e.StudentId)) sMap[e.StudentId] = c.Name;
+                    }
+                }
+            }
+
+            var response = uList.Select(u => 
+            {
+                string? cName = null;
+                if (u.Role == Role.Teacher) cName = tMap.GetValueOrDefault(u.Id);
+                else if (u.Role == Role.Student) cName = sMap.GetValueOrDefault(u.Id);
+
+                return new
+                {
+                    id = u.Id,
+                    name = u.Username,
+                    email = u.Email,
+                    role = u.Role.ToString(),
+                    className = cName
+                };
             });
+            
             return Ok(response);
         }
 
@@ -208,25 +233,27 @@ namespace OGLH.WebAPI.Controllers
                 var newUser = result.User;
 
                 // 🏫 Handle Class Assignment / Enrollment according to the Vision
+                string? assignedClassName = null;
+                int? assignedClassId = null;
                 if (dto.ClassId.HasValue && dto.ClassId > 0)
                 {
                     var targetClass = await _classRepository.GetByIdAsync(dto.ClassId.Value);
-                    if (targetClass != null && targetClass.SchoolId == sid.Value)
+                    if (targetClass != null)
                     {
-                        if (newUser.Role == Role.Student)
+                        assignedClassName = targetClass.Name;
+                        assignedClassId = targetClass.Id;
+                        if (targetClass.SchoolId == sid.Value)
                         {
-                            await _enrollmentRepository.AddAsync(new Enrollment 
-                            { 
-                                StudentId = newUser.Id, 
-                                ClassId = targetClass.Id, 
-                                EnrolledAt = DateTime.UtcNow 
-                            });
-                            await _enrollmentRepository.SaveChangesAsync();
-                        }
-                        else if (newUser.Role == Role.Teacher)
-                        {
-                            targetClass.TeacherId = newUser.Id;
-                            await _classRepository.SaveChangesAsync();
+                            if (newUser.Role == Role.Student)
+                            {
+                                await _enrollmentRepository.AddAsync(new Enrollment { StudentId = newUser.Id, ClassId = targetClass.Id, EnrolledAt = DateTime.UtcNow });
+                                await _enrollmentRepository.SaveChangesAsync();
+                            }
+                            else if (newUser.Role == Role.Teacher)
+                            {
+                                targetClass.TeacherId = newUser.Id;
+                                await _classRepository.SaveChangesAsync();
+                            }
                         }
                     }
                 }
@@ -237,7 +264,8 @@ namespace OGLH.WebAPI.Controllers
                     name = newUser.Username,
                     email = newUser.Email,
                     role = newUser.Role.ToString(),
-                    classId = dto.ClassId
+                    className = assignedClassName,
+                    classId = assignedClassId
                 });
             }
             return BadRequest(new { message = result.Message });

@@ -20,7 +20,7 @@ export class UserService {
           name: u.name,
           email: u.email,
           role: this.mapRole(u.role),
-          class: undefined
+          class: u.className
         }));
         this.usersSignal.set(users);
         this.loading.set(false);
@@ -62,7 +62,7 @@ export class UserService {
           name: user.name,
           email: user.email,
           role: this.mapRole(user.role),
-          class: undefined
+          class: user.className
         };
         this.usersSignal.set([mapped, ...current]);
         this.loading.set(false);

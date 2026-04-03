@@ -8,6 +8,7 @@ export interface SchoolUser {
   name: string;
   email: string;
   role: string;
+  className?: string; // class name for display
 }
 
 export interface UpdateProfileDto {
